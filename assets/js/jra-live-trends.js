@@ -7,7 +7,7 @@
   const styleLabels=['逃げ','先行','差し','追込','未判定'];
   const kinds={wide:'ワイド',quinella:'馬連',trio:'三連複'};
   const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+(head.includes('2着内率')&&/^\d+%$/.test(String(v))?'<div style="height:3px;background:#e4eae7"><div style="height:3px;background:#318167;width:'+parseInt(v,10)+'%"></div></div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const time=stamp=>stamp?stamp.slice(11,19)+' JST':'未確認';
   const deadlineFor=race=>Date.parse(race.start_at)-6*60000;
   const deadlineText=race=>new Date(deadlineFor(race)).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false});

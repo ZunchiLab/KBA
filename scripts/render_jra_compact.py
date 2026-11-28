@@ -224,6 +224,10 @@ def render(d,json_name,results):
                     star='★ ' if plan and plan['kind']=='quinella' and a['confidence']=='3/5' else ''
                     text=' ／ '.join('－'.join(map(str,t)) for t in combos)
                     parts.append(f'<section class="field-pick" data-star="{bool(star)}"><small>朝版 · 材料評価 {E({"3/5":"B","2/5":"B","1/5":"C"}.get(a["confidence"],"A"))}</small><h3>{star}{title}流し　{text}</h3><p>{len(combos)}点・計{100*len(combos)}円例　{E(a["win_view"])}</p></section>')
+                    holes=[h for h in r['horses'] if h.get('rank') in (1,2,3) and h.get('hole_candidate') and h['number'] in {n for pair in combos for n in pair} and h.get('status_at_snapshot')=='declared']
+                    if holes and plan:
+                        horse=min(holes,key=lambda h:h['rank'])
+                        parts.append(f'<p class="field-hole">◆ 朝版の穴　{horse["number"]} {E(horse["name"])}（{horse["pop"]}人気） · {E(plan["type"])}の候補</p>')
             parts.append('<div class="payouts">'+payout_html(res)+'</div>')
             if order_view:
                 parts.append(order_panel(r))
