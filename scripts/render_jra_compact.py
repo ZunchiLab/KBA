@@ -215,6 +215,15 @@ def render(d,json_name,results):
             secondary=[]
             if d.get('presentation',{}).get('live_trends'):
                 parts.append('<div class="live-nav" aria-label="レース表示"><button type="button" data-live-view="prediction" aria-pressed="true">予想</button><button type="button" data-live-view="odds" aria-pressed="false">オッズ</button><button type="button" data-live-view="trends" aria-pressed="false">馬場・騎手</button><button type="button" data-live-view="history" aria-pressed="false">変更履歴</button></div><section class="live-panel" hidden></section><section class="live-revision" hidden></section>')
+            if d.get('presentation',{}).get('field_view'):
+                plan=next((p for p in r['bet_plans'] if p['selected_for_example']),None)
+                example=a.get('participation_example',{})
+                combos=[t['numbers'] for t in plan['tickets']] if plan else example.get('tickets',[])
+                if combos:
+                    title=plan['type'] if plan else '参考ワイド'
+                    star='★ ' if plan and plan['kind']=='quinella' and a['confidence']=='3/5' else ''
+                    text=' ／ '.join('－'.join(map(str,t)) for t in combos)
+                    parts.append(f'<section class="field-pick" data-star="{bool(star)}"><small>朝版 · 材料評価 {E({"3/5":"B","2/5":"B","1/5":"C"}.get(a["confidence"],"A"))}</small><h3>{star}{title}流し　{text}</h3><p>{len(combos)}点・計{100*len(combos)}円例　{E(a["win_view"])}</p></section>')
             parts.append('<div class="payouts">'+payout_html(res)+'</div>')
             if order_view:
                 parts.append(order_panel(r))
@@ -364,5 +373,7 @@ def render(d,json_name,results):
     js=(ROOT/'assets/js/jra-day-report.js').read_text(encoding='utf-8')
     if config.get('liveTrends'):
         js+='\n'+(ROOT/'assets/js/jra-live-trends.js').read_text(encoding='utf-8')
+    if d.get('presentation',{}).get('field_view'):
+        js+='\n'+(ROOT/'assets/js/jra-field-view.js').read_text(encoding='utf-8')
     parts.append('<script type="application/json" id="day-forecast">'+safe(config)+'</script><script type="application/json" id="day-results">'+safe(results)+'</script><script>'+js+'</script></main></body></html>')
     return '\n'.join(parts)

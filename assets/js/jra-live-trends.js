@@ -132,13 +132,13 @@
   }
   function stats(label,rows) {
     const placed=rows.filter(h=>Number.isInteger(h.finish)&&h.finish<=3);
-    return [label,rows.filter(h=>h.finish===1).length,placed.length+' / '+rows.length,rows.length?(100*placed.length/rows.length).toFixed(0)+'%':'—',placed.filter(h=>h.pop>=4).length];
+    const rate=n=>rows.length?(100*n/rows.length).toFixed(0)+'%':'—';return [label,rows.length,rate(rows.filter(h=>h.finish===1).length),rate(rows.filter(h=>Number.isInteger(h.finish)&&h.finish<=2).length),rate(placed.length)];
   }
   function trend(race,feed){
-    const selected=(feed?.races||[]).filter(rr=>rr.status==='confirmed'&&config.races.some(r=>r.venue_key===race.venue_key&&r.race===rr.race&&r.surface===surface));
+    const selected=(feed?.races||[]).filter(rr=>rr.status==='confirmed'&&(rr.race??rr.race_no)<race.race&&config.races.some(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no)&&r.surface===surface));
     const rows=[];
     for(const rr of selected){
-      const original=config.races.find(r=>r.venue_key===race.venue_key&&r.race===rr.race);
+      const original=config.races.find(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no));
       const started=rr.rows.filter(h=>!['withdrawn','excluded'].includes(h.runner_status)&&!['取消','除外'].includes(h.finish));
       for(const row of started){
         const horse=original.horses.find(h=>h.number===row.number);
@@ -151,11 +151,11 @@
     const buttons='<div class="live-surface">'+Object.entries(labels).filter(([k])=>k!=='hurdle'||race.surface==='hurdle').map(([k,v])=>'<button type="button" data-live-surface="'+k+'" aria-pressed="'+(surface===k)+'">'+v+'</button>').join('')+'</div>';
     const note='<p class="live-small">'+esc(race.venue)+' '+labels[surface]+'　確定 '+selected.length+'R・延べ'+rows.length+'頭 / 保存 '+time(feed?.updated_at)+'</p>';
     if(!selected.length)return buttons+note+'<p>まだ該当条件の確定結果はありません。</p>';
-    const head=['区分','勝','3着内/出走','3着内率','4人気以下圏内'];
+    const head=['区分','出走','1着率','2着内率','3着内率'];
     const frames=Array.from({length:8},(_,i)=>stats((i+1)+'枠',rows.filter(h=>h.frame===i+1)));
     const frameMissing=rows.filter(h=>!h.frame);
     if(frameMissing.length)frames.push(stats('枠不明',frameMissing));
-    const jockeys=[...new Set(rows.map(h=>h.jockey).filter(Boolean))].map(name=>stats(name,rows.filter(h=>h.jockey===name))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'));
+    const jockeys=[...new Set(race.horses.filter(h=>!['withdrawn','excluded'].includes(h.status_at_snapshot)).map(h=>h.jockey).filter(Boolean))].map(name=>stats(name,rows.filter(h=>h.jockey===name))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'));
     return buttons+note+'<h3>脚質別</h3>'+table(head,styleLabels.map((label,i)=>stats(label,rows.filter(h=>h.style===i))))+
       '<details><summary>脚質の分類</summary><p>実際の最初の通過順位。1番手を逃げ、残りは頭数に対する位置の比率で先行・差し・追込へ分ける推定です。通過順のない馬は未判定。</p></details>'+
       '<h3>枠の傾向</h3>'+table(head,[stats('内 1〜4',rows.filter(h=>h.frame>=1&&h.frame<=4)),stats('外 5〜8',rows.filter(h=>h.frame>=5&&h.frame<=8))])+
@@ -219,3 +219,4 @@
   setInterval(render,30000);
   render();
 })();
+
