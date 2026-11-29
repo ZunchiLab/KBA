@@ -9,7 +9,7 @@
   "forecast_file": "report_20261129_nar_predictions_v1.json",
   "forecast_sha256": "af836d28fb5d36563591fe3238c6b8e5e2f9c3d28f1d089fa4d089813f186844",
   "forecast_digest_method": "UTF-8 without BOM, CRLF normalized to LF",
-  "updated_at": "2026-11-29T20:18:22+09:00",
+  "updated_at": "2026-11-29T20:20:27+09:00",
   "complete": false,
   "refresh_interval_minutes": 2,
   "refresh_status": "continuous",
@@ -18,13 +18,13 @@
       "race": 10,
       "name": "ホトトギス賞Ａ１",
       "start_at": "2026-11-29T20:10:00+09:00",
-      "status": "partial",
+      "status": "confirmed",
       "rows": [
         {
           "number": 4,
           "name": "エイシンテムジン",
           "finish": 1,
-          "time": "",
+          "time": "1:29.1",
           "margin": "",
           "last_3f": "",
           "jockey": "長谷蓮 （佐賀）",
@@ -36,8 +36,8 @@
           "number": 9,
           "name": "デジタルサイオン",
           "finish": 2,
-          "time": "",
-          "margin": "",
+          "time": "1:29.4",
+          "margin": "1.1/2",
           "last_3f": "",
           "jockey": "山口勲 （佐賀）",
           "body_weight": "469(-6)",
@@ -48,13 +48,85 @@
           "number": 1,
           "name": "ダノンミカエル",
           "finish": 3,
-          "time": "",
-          "margin": "",
+          "time": "1:29.7",
+          "margin": "1.1/2",
           "last_3f": "",
           "jockey": "竹吉徹 （佐賀）",
           "body_weight": "429(19)",
           "final_popularity": 5,
           "final_win_odds": "25.0"
+        },
+        {
+          "number": 2,
+          "name": "レディオガガ",
+          "finish": 4,
+          "time": "1:29.9",
+          "margin": "1.1/4",
+          "last_3f": "",
+          "jockey": "山下裕 （佐賀）",
+          "body_weight": "497(4)",
+          "final_popularity": 3,
+          "final_win_odds": "5.2"
+        },
+        {
+          "number": 8,
+          "name": "テイエムヒショウ",
+          "finish": 5,
+          "time": "1:30.2",
+          "margin": "1.1/2",
+          "last_3f": "",
+          "jockey": "石川慎 （佐賀）",
+          "body_weight": "520(6)",
+          "final_popularity": 2,
+          "final_win_odds": "2.8"
+        },
+        {
+          "number": 3,
+          "name": "ハディア",
+          "finish": 6,
+          "time": "1:30.6",
+          "margin": "2",
+          "last_3f": "",
+          "jockey": "金山昇 （佐賀）",
+          "body_weight": "465(3)",
+          "final_popularity": 6,
+          "final_win_odds": "55.1"
+        },
+        {
+          "number": 5,
+          "name": "タイキマクスウェル",
+          "finish": 7,
+          "time": "1:31.6",
+          "margin": "5",
+          "last_3f": "",
+          "jockey": "田中直 （佐賀）",
+          "body_weight": "515(6)",
+          "final_popularity": 7,
+          "final_win_odds": "101.3"
+        },
+        {
+          "number": 6,
+          "name": "ミステリオーソ",
+          "finish": 8,
+          "time": "1:33.2",
+          "margin": "8",
+          "last_3f": "",
+          "jockey": "松井伸 （佐賀）",
+          "body_weight": "476(-1)",
+          "final_popularity": 8,
+          "final_win_odds": "295.3"
+        },
+        {
+          "number": 7,
+          "name": "エスシーアルベル",
+          "finish": "取消",
+          "time": "",
+          "margin": "",
+          "last_3f": "",
+          "jockey": "加茂飛 （佐賀）",
+          "body_weight": "－",
+          "final_popularity": null,
+          "final_win_odds": null
         }
       ],
       "refunds": [
@@ -179,11 +251,11 @@
       ],
       "source": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2F11%2F29&k_babaCode=32&k_raceNo=10",
-        "retrieved_at": "2026-11-29T20:18:21+09:00",
-        "sha256": "8ffff739f43b9a7ae24839648dfc722a178f64d1ba8484de488c78e43d3d5a46",
-        "saved_file": "data/results/sources/2026-11-29/saga/r10_201821_8ffff739f43b.html"
+        "retrieved_at": "2026-11-29T20:20:27+09:00",
+        "sha256": "0aa7a5ff9e7d99c3904e239657e5f833e012b498681f85a14739d53f45421ada",
+        "saved_file": "data/results/sources/2026-11-29/saga/r10_202027_0aa7a5ff9e7d.html"
       },
-      "note": "公式に掲載された速報。全頭の着順・払戻が揃うまで最終集計を保留。"
+      "note": "公式着順と払戻を照合済み。"
     },
     {
       "race": 11,
