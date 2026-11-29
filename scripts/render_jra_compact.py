@@ -213,6 +213,16 @@ def render(d,json_name,results):
             race_class='race buy-first' if buy_first else 'race'
             parts.append(f'<article class="{race_class}" id="{uid}" data-venue="{key}" data-start="{E(r["start_at"])}" data-search="{E(search)}" data-bets="{str(actionable).lower()}"><header class="race-head"><div class="row"><b>{E(v["label"])} {r["race"]}R · {E(r["start"])}</b><span class="decision-badge {"buy" if actionable else "skip"}">{decision}</span></div><h2>{E(r["name"])}</h2><p>{E(level)} · {surface}{r["distance_m"]}m · {E(going)} · {len(r["horses"])}頭 <span class="clock-state"></span></p><div class="badges"><span>自信 {E(confidence)}</span><span>波乱 {E(a["volatility"])}</span><small>主観評価</small></div></header><div class="race-body">')
             secondary=[]
+            if d.get('date_jst')=='2026-11-29' and authority=='jra':
+                supplement_name='report_20261129_jra_afternoon_review_v1'
+                supplement_file=ROOT/'predictions'/(supplement_name+'.json')
+                if supplement_file.exists():
+                    supplement=json.loads(supplement_file.read_text(encoding='utf-8'))
+                    extra=supplement['races'].get(uid)
+                    if extra:
+                        pairs=' ／ '.join('－'.join(map(str,t['numbers'])) for t in extra['tickets'])
+                        odds=' ／ '.join(t['odds']+'倍' for t in extra['tickets'])
+                        parts.append(f'<section style="padding:12px;background:#fff3cc;border-left:5px solid #a77800;margin:8px 0"><small>14:24手動再検討 · ワイド2点 · 各100円例</small><h3>◎{extra["axis"]}　{E(pairs)}</h3><p>{E(extra["reason"])}</p><p>14:21取得 {E(odds)} · 価格条件 {E(extra["price_condition"])}</p><small>朝版・自動確定版とは別の固定案。<a href="{supplement_name}.html#{uid}">再検討記録</a></small></section>')
             if d.get('presentation',{}).get('live_trends'):
                 parts.append('<div class="live-nav" aria-label="レース表示"><button type="button" data-live-view="prediction" aria-pressed="true">予想</button><button type="button" data-live-view="odds" aria-pressed="false">オッズ</button><button type="button" data-live-view="trends" aria-pressed="false">馬場・騎手</button><button type="button" data-live-view="history" aria-pressed="false">変更履歴</button></div><section class="live-panel" hidden></section><section class="live-revision" hidden></section>')
             if d.get('presentation',{}).get('field_view'):
