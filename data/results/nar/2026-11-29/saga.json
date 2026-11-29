@@ -9,7 +9,7 @@
   "forecast_file": "report_20261129_nar_predictions_v1.json",
   "forecast_sha256": "af836d28fb5d36563591fe3238c6b8e5e2f9c3d28f1d089fa4d089813f186844",
   "forecast_digest_method": "UTF-8 without BOM, CRLF normalized to LF",
-  "updated_at": "2026-11-29T20:16:17+09:00",
+  "updated_at": "2026-11-29T20:18:22+09:00",
   "complete": false,
   "refresh_interval_minutes": 2,
   "refresh_status": "continuous",
@@ -18,16 +18,172 @@
       "race": 10,
       "name": "ホトトギス賞Ａ１",
       "start_at": "2026-11-29T20:10:00+09:00",
-      "status": "pending",
-      "rows": [],
-      "refunds": [],
+      "status": "partial",
+      "rows": [
+        {
+          "number": 4,
+          "name": "エイシンテムジン",
+          "finish": 1,
+          "time": "",
+          "margin": "",
+          "last_3f": "",
+          "jockey": "長谷蓮 （佐賀）",
+          "body_weight": "489(4)",
+          "final_popularity": 1,
+          "final_win_odds": "1.9"
+        },
+        {
+          "number": 9,
+          "name": "デジタルサイオン",
+          "finish": 2,
+          "time": "",
+          "margin": "",
+          "last_3f": "",
+          "jockey": "山口勲 （佐賀）",
+          "body_weight": "469(-6)",
+          "final_popularity": 4,
+          "final_win_odds": "8.3"
+        },
+        {
+          "number": 1,
+          "name": "ダノンミカエル",
+          "finish": 3,
+          "time": "",
+          "margin": "",
+          "last_3f": "",
+          "jockey": "竹吉徹 （佐賀）",
+          "body_weight": "429(19)",
+          "final_popularity": 5,
+          "final_win_odds": "25.0"
+        }
+      ],
+      "refunds": [
+        {
+          "kind": "単勝",
+          "combination": "4",
+          "numbers": [
+            4
+          ],
+          "yen_per_100": 190,
+          "popularity": "1人気"
+        },
+        {
+          "kind": "複勝",
+          "combination": "4",
+          "numbers": [
+            4
+          ],
+          "yen_per_100": 150,
+          "popularity": "3人気"
+        },
+        {
+          "kind": "複勝",
+          "combination": "9",
+          "numbers": [
+            9
+          ],
+          "yen_per_100": 180,
+          "popularity": "4人気"
+        },
+        {
+          "kind": "複勝",
+          "combination": "1",
+          "numbers": [
+            1
+          ],
+          "yen_per_100": 480,
+          "popularity": "5人気"
+        },
+        {
+          "kind": "枠連複",
+          "combination": "4-8",
+          "numbers": [
+            4,
+            8
+          ],
+          "yen_per_100": 300,
+          "popularity": "1人気"
+        },
+        {
+          "kind": "馬連複",
+          "combination": "4-9",
+          "numbers": [
+            4,
+            9
+          ],
+          "yen_per_100": 590,
+          "popularity": "5人気"
+        },
+        {
+          "kind": "馬連単",
+          "combination": "4-9",
+          "numbers": [
+            4,
+            9
+          ],
+          "yen_per_100": 820,
+          "popularity": "5人気"
+        },
+        {
+          "kind": "ワイド",
+          "combination": "4-9",
+          "numbers": [
+            4,
+            9
+          ],
+          "yen_per_100": 220,
+          "popularity": "1人気"
+        },
+        {
+          "kind": "ワイド",
+          "combination": "1-4",
+          "numbers": [
+            1,
+            4
+          ],
+          "yen_per_100": 610,
+          "popularity": "8人気"
+        },
+        {
+          "kind": "ワイド",
+          "combination": "1-9",
+          "numbers": [
+            1,
+            9
+          ],
+          "yen_per_100": 1430,
+          "popularity": "15人気"
+        },
+        {
+          "kind": "三連複",
+          "combination": "1-4-9",
+          "numbers": [
+            1,
+            4,
+            9
+          ],
+          "yen_per_100": 2390,
+          "popularity": "9人気"
+        },
+        {
+          "kind": "三連単",
+          "combination": "4-9-1",
+          "numbers": [
+            4,
+            9,
+            1
+          ],
+          "yen_per_100": 7910,
+          "popularity": "32人気"
+        }
+      ],
       "source": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2F11%2F29&k_babaCode=32&k_raceNo=10",
-        "retrieved_at": "2026-11-29T20:16:16+09:00",
-        "sha256": "15fada06378837099cf9f1d1fa4f2f947380bd035c7b90ddda25fc0043691d32",
-        "saved_file": "data/results/sources/2026-11-29/saga/r10_201616_15fada063788.html"
+        "retrieved_at": "2026-11-29T20:18:21+09:00",
+        "sha256": "8ffff739f43b9a7ae24839648dfc722a178f64d1ba8484de488c78e43d3d5a46",
+        "saved_file": "data/results/sources/2026-11-29/saga/r10_201821_8ffff739f43b.html"
       },
-      "note": "公式の確定着順・払戻は未掲載。"
+      "note": "公式に掲載された速報。全頭の着順・払戻が揃うまで最終集計を保留。"
     },
     {
       "race": 11,
