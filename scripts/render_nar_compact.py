@@ -8,6 +8,8 @@ def render(data, json_name, results=None):
     d['authority'] = 'nar'
     d.setdefault('presentation', {}).update(layout='compact-v1', detailed_rank_labels=True,
                                           price_eligible_defaults=True)
+    if d['presentation'].get('field_view'):
+        d['presentation'].update(buy_first=True, live_trends=True)
     for race in d['races']:
         race.setdefault('grade', '')
         for plan in race['bet_plans']:
@@ -15,6 +17,10 @@ def render(data, json_name, results=None):
             plan['all_points_price_condition_at_snapshot'] = all(
                 t.get('price_condition_at_snapshot') is True for t in plan['tickets'])
         for horse in race['horses']:
+            horse.setdefault('market', {})
+            saved_prices = race.get('analysis', {}).get('comparison_baseline', {}).get('win_odds', {})
+            if d['presentation'].get('field_view'):
+                horse['market'].setdefault('win', saved_prices.get(str(horse['number'])))
             original = horse.get('score')
             if ordinal_score(horse) or original is None:
                 horse['score'] = None

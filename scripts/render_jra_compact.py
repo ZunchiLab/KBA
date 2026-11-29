@@ -124,7 +124,8 @@ def card_only(race, result):
 
 def render(d,json_name,results):
     authority=d.get('authority','jra');authority_label='地方' if authority=='nar' else 'JRA'
-    buy_first=authority=='jra' and d.get('presentation',{}).get('buy_first',False)
+    buy_first=d.get('presentation',{}).get('buy_first',False)
+    field_view=d.get('presentation',{}).get('field_view',False)
     index_guide=buy_first and d.get('presentation',{}).get('index_guide',False)
     order_view=buy_first and d.get('presentation',{}).get('purchase_order',False)
     excluded=[r for r in d.get('excluded_races',[]) if r.get('card_only')]
@@ -303,6 +304,9 @@ def render(d,json_name,results):
                     horse_heading='全頭の買い順' if a['purchase_order']['mode']=='purchase' else '全頭の参考順'
                     legend='馬名を開くと順位の理由が読めます。' + (' 新馬の実績順位は父・厩舎・騎手の参考。' if debut_view else ' 連対・3着内は実績順位。同点は同順位。')
                 parts.append('<div class="row horse-toolbar role-toolbar"><h3>'+horse_heading.replace('近走指数','役割別指数')+'</h3>'+control+toggle+'</div><p class="role-legend">'+E(legend)+'</p><p class="race-result-status">'+E(res.get('note','結果待ち') if res else '結果待ち')+'</p><div class="horse-columns role-columns"><span>印 / 馬番・馬名</span>'+labels+'<span>着順</span></div><div class="all-horses role-horses">')
+            elif field_view:
+                control='<select class="horse-sort" aria-label="全頭の並べ替え"><option value="rank">印順</option><option value="number">馬番順</option><option value="market">保存単勝順</option></select>'
+                parts.append('<div class="row horse-toolbar role-toolbar"><h3>全頭の印と評価</h3>'+control+'</div><p class="race-result-status">'+E(res.get('note','結果待ち') if res else '結果待ち')+'</p><div class="horse-columns"><span>印 / 馬番・馬名・騎手</span><span>指数</span><span>着順</span></div><div class="all-horses">')
             else:
                 parts.append('<div class="row horse-toolbar"><h3>'+horse_heading+'</h3><button class="sort-horses" type="button">馬番順</button></div><p class="race-result-status">'+E(res.get('note','結果待ち') if res else '結果待ち')+'</p><div class="horse-columns"><span>印 / 馬番・馬名</span><span>'+('市場参考' if market_reference else '指数')+'</span><span>着順</span></div><div class="all-horses">')
             if a.get('index_note'):
@@ -319,6 +323,9 @@ def render(d,json_name,results):
                 if history:
                     history_html='<details><summary>公式掲載戦歴の確認範囲</summary><p>'+E(history.get('summary',history.get('scope','確認範囲は原文を参照')))+'</p><a href="'+E(history['source']['url'])+'">' +authority_label+'公式掲載履歴</a><p>確認 '+E(history['source']['retrieved_at'])+'。掲載範囲外の経験は断定しません。</p></details>'
                 attrs='';role_detail='';score_html=f'<b class="{score_class}">{E(score)}</b>'
+                if field_view and not role_view:
+                    inactive=h['status_at_snapshot'] in ('withdrawn','excluded')
+                    attrs=f' data-rank="{h["rank"] or ""}" data-market="{E(h.get("market",{}).get("win") or "")}" data-inactive="{str(inactive).lower()}"'
                 if role_view:
                     indices=h.get('role_indices',{});method=indices.get('method');ref=method in ['cross_surface_reference','market_reference','debut_cohort_reference'] or r['surface']=='hurdle'
                     cells=[]
@@ -360,7 +367,8 @@ def render(d,json_name,results):
                                 ' / 3着内 '+(str(order['top3'])+'位' if order['top3'] else '資料不足'))
                     if order['disagreement']:rank_label+=' · 順位差の理由あり'
                     judgment=order['reason']
-                parts.append(f'<details class="horse" data-number="{h["number"]}"{attrs}><summary><span class="mark">{E(mark)}</span><span class="horse-label"><b>{h["number"]} {E(h["name"])} {chip}</b><small>{E(rank_label)} · {E(h["style"])}</small></span>{score_html}<strong class="horse-finish">{E(f)}</strong></summary><div class="horse-detail"><p>{E(h["jockey"])} · {h["weight"]}kg · 馬体重 {E(h["body"] or "未発表")}</p>{legacy_html}<p><b>総合判断</b> {E(judgment)}</p><p><b>根拠</b> {E(h["reason"])}</p><p><b>懸念</b> {E(h["risk"])}</p><p><b>採否</b> {E(h["ticket_review"])}</p><details><summary>過去走と出典</summary><ul>'+''.join(past_item(p) for p in h['past'])+'</ul></details>'+history_html+role_detail+'</div></details>')
+                jockey_line=f'<span class="jockey-name"> {E(h.get("jockey") or "騎手未確認")}</span>' if field_view else ''
+                parts.append(f'<details class="horse" data-number="{h["number"]}"{attrs}><summary><span class="mark">{E(mark)}</span><span class="horse-label"><b>{h["number"]} {E(h["name"])} {chip}</b><small>{E(rank_label)} · {E(h["style"])}</small>{jockey_line}</span>{score_html}<strong class="horse-finish">{E(f)}</strong></summary><div class="horse-detail"><p>{E(h["jockey"])} · {h["weight"]}kg · 馬体重 {E(h["body"] or "未発表")}</p>{legacy_html}<p><b>総合判断</b> {E(judgment)}</p><p><b>根拠</b> {E(h["reason"])}</p><p><b>懸念</b> {E(h["risk"])}</p><p><b>採否</b> {E(h["ticket_review"])}</p><details><summary>過去走と出典</summary><ul>'+''.join(past_item(p) for p in h['past'])+'</ul></details>'+history_html+role_detail+'</div></details>')
             parts.append('</div>'+''.join(secondary))
             parts.append(comparison_table(r)+formation_section(r))
             parts.append('<details class="sources"><summary>出馬表・確認時刻</summary><a href="'+E(r['source']['url'])+'">' +authority_label+'公式出馬表</a><p>出馬表 '+E(r['source']['retrieved_at'])+'／価格 '+E(r['source_checked_at'])+'</p><p>馬場は出馬表取得時点。取消・馬場・状態・価格は直前再確認。</p></details></div></article>')
@@ -378,7 +386,7 @@ def render(d,json_name,results):
             race['distance']=original.get('distance_m')
             for h in race['horses']:
                 source=next(x for x in original['horses'] if x['number']==h['number'])
-                h.update(frame=source.get('frame'),style=source.get('style'),jockey=source.get('jockey'),win=source.get('odds'),market_at=source.get('market',{}).get('checked_at'))
+                h.update(frame=source.get('frame'),style=source.get('style'),jockey=source.get('jockey'),win=source.get('odds') if authority=='jra' else source.get('market',{}).get('win'),body=source.get('body'),market_at=source.get('market',{}).get('checked_at'))
     digests={value.get('forecast_sha256') for value in results.values()}
     if len(digests)==1:config['forecastSha256']=next(iter(digests))
     ref=d.get('revision',{}).get('results_source')

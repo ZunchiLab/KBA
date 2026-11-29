@@ -10,12 +10,14 @@
   if(jumps&&box.dataset.star==='True')jumps.append('★');
   for(const h of race.horses){
    const el=card.querySelector('.horse[data-number="'+h.number+'"] .horse-label');
-   if(el){const line=document.createElement('span');line.className='jockey-name';line.textContent=' '+h.jockey;el.append(line)}
+   if(el&&!el.querySelector('.jockey-name')){const line=document.createElement('span');line.className='jockey-name';line.textContent=' '+(h.jockey||'騎手未確認');el.append(line)}
   }
   const select=card.querySelector('.horse-sort');
   if(!select)continue;
   const bar=document.createElement('div');bar.className='field-sort';select.after(bar);select.hidden=true;
+  const available=new Set([...select.options].map(option=>option.value));
   for(const [key,label] of Object.entries({rank:'印順',number:'馬番',first:'1着',second:'2着',top2:'連対',top3:'3着内',market:'人気',jockey:'騎手',name:'馬名'})){
+   if(!available.has(key)&&key!=='jockey'&&key!=='name')continue;
    const b=document.createElement('button');b.textContent=label;bar.append(b);
    b.onclick=()=>{const reverse=b.dataset.asc==='true';for(const x of bar.children){x.dataset.asc='false';x.setAttribute('aria-pressed','false')}b.setAttribute('aria-pressed','true');b.dataset.asc=String(!reverse);
     const list=card.querySelector('.all-horses');

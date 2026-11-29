@@ -3,6 +3,7 @@
   const config=JSON.parse(document.getElementById('day-forecast').textContent);
   if(!config.liveTrends)return;
   const feeds=JSON.parse(document.getElementById('day-results').textContent);
+  const nar=config.authority==='nar';
   const labels={turf:'芝',dirt:'ダート',hurdle:'障害'};
   const styleLabels=['逃げ','先行','差し','追込','未判定'];
   const kinds={wide:'ワイド',quinella:'馬連',trio:'三連複'};
@@ -149,7 +150,7 @@
       : c.ratio===null?'—':c.ratio.toFixed(2)+'× ('+c.hits.toFixed(1)+'/'+c.expected.toFixed(1)+')')];
   }
   function trend(race,feed){
-    const cutoff=Math.min(Date.now(),deadlineFor(race));
+    const cutoff=nar?Date.parse(config.fixedAt):Math.min(Date.now(),deadlineFor(race));
     const selected=(feed?.races||[]).filter(rr=>rr.status==='confirmed'&&(rr.race??rr.race_no)<race.race
       &&Date.parse(rr.source?.retrieved_at||rr.source_checked_at)<=cutoff
       &&config.races.some(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no)&&r.surface===surface));
@@ -170,11 +171,11 @@
         rows.push({...row,frame:row.frame??horse?.frame,style,pop:Number(row.final_popularity)||null,jockey:(row.jockey||'').replace(/\s/g,''),expected,weight});
       }
     }
-    const buttons='<div class="live-surface">'+Object.entries(labels).filter(([k])=>k!=='hurdle'||race.surface==='hurdle').map(([k,v])=>'<button type="button" data-live-surface="'+k+'" aria-pressed="'+(surface===k)+'">'+v+'</button>').join('')+'</div>';
+    const buttons='<div class="live-surface">'+Object.entries(labels).filter(([k])=>nar?k===race.surface:k!=='hurdle'||race.surface==='hurdle').map(([k,v])=>'<button type="button" data-live-surface="'+k+'" aria-pressed="'+(surface===k)+'">'+v+'</button>').join('')+'</div>';
     const metrics='<div class="live-surface"><button type="button" data-trend-metric="adjusted" aria-pressed="'+(trendMetric==='adjusted')+'">頭数調整</button><button type="button" data-trend-metric="rate" aria-pressed="'+(trendMetric==='rate')+'">実績率</button></div>';
     const modes='<div class="live-surface">'+[['near','今回距離の推定'],['exact','同距離'],['all','全距離']].map(([k,v])=>'<button type="button" data-trend-distance="'+k+'" aria-pressed="'+(distanceMode===k)+'">'+v+'</button>').join('')+'</div>';
     const note='<p class="live-small">'+esc(race.venue)+' '+labels[surface]+' '+esc(race.distance)+'m　使用 '+used.length+'R・延べ'+rows.length+'頭 / 保存 '+time(feed?.updated_at)+'</p><p class="live-small">'+used.map(r=>r.no+'R '+r.distance+'m ×'+r.weight.toFixed(2)).join(' ／ ')+'</p>';
-    if(!used.length)return buttons+modes+metrics+note+'<p>この距離条件で利用できる確定結果はありません。</p>';
+    if(!used.length)return buttons+modes+metrics+note+'<p>'+ (nar?'このページの対象レースに、予想固定時点で集計できる同場の確定結果はありません。':'この距離条件で利用できる確定結果はありません。')+'</p>';
     const head=trendMetric==='rate'?['区分','出走','1着率','2着内率','3着内率']:['区分','出走','1着期待比','2着内期待比','3着内期待比'];
     const trendTable=(data)=>table(head,data);
     const frames=Array.from({length:8},(_,i)=>trendStats((i+1)+'枠',rows.filter(h=>h.frame===i+1)));
@@ -195,6 +196,19 @@
     if(race)button.closest('.live-panel').innerHTML=trend(race,feeds[race.venue_key]);
   });
   function market(race,feed,history=false){
+    if(nar){
+      const plan=race.bet_plans.find(p=>p.selected_for_example);
+      const tickets=(plan?.tickets||[]).map(t=>[t.numbers.join('−'),t.price.raw,t.minimum_odds,t.snapshot_label]);
+      const summary='<p class="live-small">予想固定 '+time(config.fixedAt)+' / 発走前に保存した情報</p>';
+      if(history){
+        const changes=race.horses.filter(h=>['withdrawn','excluded'].includes(h.status_at_snapshot));
+        return summary+'<h3>予想と出走変更の記録</h3><p>発走前固定版 v'+esc(String(config.version).replace(/^v/,''))+'。当日の変更履歴は固定時点の記録です。</p>'+
+          (changes.length?table(['馬番・馬名','変更'],changes.map(h=>[horseName(race,h.number),h.status_at_snapshot==='withdrawn'?'取消':'除外'])):'<p>固定時点の取消・除外はありません。</p>');
+      }
+      const rows=race.horses.map(h=>[horseName(race,h.number),h.jockey,h.status_at_snapshot==='withdrawn'?'取消':h.status_at_snapshot==='excluded'?'除外':h.win,h.body]);
+      return summary+'<h3>本線の保存オッズ</h3>'+table(['組合せ','保存オッズ','下限','公式表示時刻'],tickets)+
+        '<h3>全頭の保存単勝と馬体重</h3>'+table(['馬番・馬名','騎手','単勝','馬体重'],rows);
+    }
     const record=feed?.market?.[String(race.race)];
     const final=record?.final;
     const snaps=record?.snapshots||[];
@@ -228,7 +242,7 @@
       const body=document.getElementById(r.race_uid)?.querySelector('.race-body');
       if(!body?.querySelector('.live-nav'))continue;
       const panel=body.querySelector('.live-panel');
-      renderRevision(r,body,feeds[r.venue_key]);
+      if(!nar)renderRevision(r,body,feeds[r.venue_key]);
       const visible=r.race_uid===activeRace&&view!=='prediction';
       body.classList.toggle('live-mode',visible);
       panel.hidden=!visible;
