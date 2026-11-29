@@ -1,0 +1,693 @@
+{
+  "version": "jra-simulation-pace-v3",
+  "train_through": "2026-11-23",
+  "training_races": 146,
+  "feature_names": [
+    "first",
+    "second",
+    "top2",
+    "top3",
+    "rank",
+    "near",
+    "rest",
+    "missing",
+    "front",
+    "close",
+    "pressure_front",
+    "pressure_close",
+    "distance_front",
+    "distance_close"
+  ],
+  "coefficients": [
+    0.4351816694130148,
+    -0.2968296109159959,
+    0.4302623901234754,
+    0.11281819651899953,
+    1.3051557827778264,
+    -0.18202452784643766,
+    0.3719956477842726,
+    -0.0128874604236328,
+    0.06581398327491468,
+    -0.03554159814619859,
+    -0.22214095608903675,
+    0.09879519387372993,
+    -0.11174759085833262,
+    -0.10526187379302981
+  ],
+  "simple_coefficients": [
+    0.43731305620059935,
+    -0.29308577872711683,
+    0.4500564517949882,
+    0.10044461276571597,
+    1.3081795574486157,
+    -0.1800026288324797,
+    0.37939900190171116,
+    -0.013583495945010937
+  ],
+  "evaluation": [
+    {
+      "method": "従来",
+      "group": "11/28",
+      "n": 23,
+      "brier": [
+        0.06274292784247756,
+        0.11259689640611566,
+        0.15116348774133356
+      ],
+      "winner_capture": [
+        7.0,
+        10.0,
+        13.0
+      ],
+      "top5_all3": 8
+    },
+    {
+      "method": "従来",
+      "group": "11/29",
+      "n": 22,
+      "brier": [
+        0.0657046824380434,
+        0.12104810902641093,
+        0.1591653334634748
+      ],
+      "winner_capture": [
+        8.0,
+        11.0,
+        14.0
+      ],
+      "top5_all3": 5
+    },
+    {
+      "method": "従来",
+      "group": "合計",
+      "n": 45,
+      "brier": [
+        0.0641908967558653,
+        0.11672860035381556,
+        0.15507550120549152
+      ],
+      "winner_capture": [
+        15.0,
+        21.0,
+        27.0
+      ],
+      "top5_all3": 13
+    },
+    {
+      "method": "展開なし学習",
+      "group": "11/28",
+      "n": 23,
+      "brier": [
+        0.058733908706176674,
+        0.10182247449283324,
+        0.1364899230118782
+      ],
+      "winner_capture": [
+        7.0,
+        14.0,
+        19.0
+      ],
+      "top5_all3": 10
+    },
+    {
+      "method": "展開なし学習",
+      "group": "11/29",
+      "n": 22,
+      "brier": [
+        0.06203293652354982,
+        0.12003640194580857,
+        0.15864582652026288
+      ],
+      "winner_capture": [
+        8.0,
+        11.0,
+        13.0
+      ],
+      "top5_all3": 6
+    },
+    {
+      "method": "展開なし学習",
+      "group": "合計",
+      "n": 45,
+      "brier": [
+        0.06034676675022577,
+        0.11072706124762118,
+        0.14732169806042184
+      ],
+      "winner_capture": [
+        15.0,
+        25.0,
+        32.0
+      ],
+      "top5_all3": 16
+    },
+    {
+      "method": "展開あり",
+      "group": "11/28",
+      "n": 23,
+      "brier": [
+        0.058866708879837554,
+        0.10195707456957055,
+        0.13644458958513828
+      ],
+      "winner_capture": [
+        8.0,
+        13.0,
+        18.0
+      ],
+      "top5_all3": 9
+    },
+    {
+      "method": "展開あり",
+      "group": "11/29",
+      "n": 22,
+      "brier": [
+        0.06184777836126055,
+        0.119689206637208,
+        0.15962030937307564
+      ],
+      "winner_capture": [
+        8.0,
+        11.0,
+        13.0
+      ],
+      "top5_all3": 4
+    },
+    {
+      "method": "展開あり",
+      "group": "合計",
+      "n": 45,
+      "brier": [
+        0.060324120626311026,
+        0.11062611691374881,
+        0.14777494148146322
+      ],
+      "winner_capture": [
+        16.0,
+        24.0,
+        31.0
+      ],
+      "top5_all3": 13
+    }
+  ],
+  "scenario_sd": 0.15,
+  "inputs": [
+    {
+      "path": "predictions/report_20261101_jra_predictions_v1.json",
+      "sha256": "6cf3549e563ca0bfdcf8fefcc90256ce569c18c3c45c82f9a936e8f9fe812cdf"
+    },
+    {
+      "path": "data/results/jra/2026-11-01/v1/kyoto.json",
+      "sha256": "be7e15d0fdb7f62b042fdd8c869c9c075d2354775a0041460008fe4b7e260dee"
+    },
+    {
+      "path": "data/results/jra/2026-11-01/v1/tokyo.json",
+      "sha256": "a3e42fabd5fe3d540faa91a58ce09cb170e1555d5c71e7bf56445d61e536d284"
+    },
+    {
+      "path": "predictions/report_20261107_jra_predictions_v1.json",
+      "sha256": "ea664839c55be4b81f99dea76fc06b2ee915f8a10d383cf3fd2609c74dd9c313"
+    },
+    {
+      "path": "data/results/jra/2026-11-07/v1/fukushima.json",
+      "sha256": "0f9261dc5fe6e89d81868c0a11d7a8603fdeda84c25e7a02425e4832ffc8c804"
+    },
+    {
+      "path": "data/results/jra/2026-11-07/v1/kyoto.json",
+      "sha256": "de32f8d8402c9f3d7040cd8b1ffd54be5d165251f8ed54393899b762c055b5fd"
+    },
+    {
+      "path": "data/results/jra/2026-11-07/v1/tokyo.json",
+      "sha256": "9629896f56279110bacaa218fad7b3c79b217134c32d399ebd669880da6f039c"
+    },
+    {
+      "path": "predictions/report_20261108_jra_predictions_v1.json",
+      "sha256": "b26d3b2f9e67a822a80bd2398da2d4de0b28b3d273fedbb71b7d7bb6d7a0c717"
+    },
+    {
+      "path": "data/results/jra/2026-11-08/v1/fukushima.json",
+      "sha256": "4bdb12d2ba84f15d8bca41f31aa165b62886e5a95433340bf5e9e5fa12e58e1c"
+    },
+    {
+      "path": "data/results/jra/2026-11-08/v1/kyoto.json",
+      "sha256": "94cbdef34989d4ed69e2f98ed9feec08f33fba458f8e728c4304c0cb4d542f56"
+    },
+    {
+      "path": "data/results/jra/2026-11-08/v1/tokyo.json",
+      "sha256": "864a0710d97fc065d1b8503283e606e555af1f6aeb2699c479e522946b796b11"
+    },
+    {
+      "path": "predictions/report_20261121_jra_predictions_v1.json",
+      "sha256": "378fbe9ddc343c4e09314e722cd0bd412f28aa5c83e5c767c90a021910dfb8c2"
+    },
+    {
+      "path": "data/results/jra/2026-11-21/v1/fukushima.json",
+      "sha256": "ff39f7bb866736fc6fa48de307e2bb225eae22d80133a7ce7c4e0dd2d5188c11"
+    },
+    {
+      "path": "data/results/jra/2026-11-21/v1/kyoto.json",
+      "sha256": "bf4145d2ecb4839ac816f66e6234645ab4719ae9f8248e08360afca012513633"
+    },
+    {
+      "path": "predictions/report_20261122_jra_predictions_v1.json",
+      "sha256": "1a302247f04be8adbae3f952b7f8bf1a287b451c8dba6fbcabb3a0a230c65ede"
+    },
+    {
+      "path": "data/results/jra/2026-11-22/v1/kyoto.json",
+      "sha256": "d9e8bc65e892b682bdfe67be16e75eeaa764af8ea5b9ac65146369746d918742"
+    },
+    {
+      "path": "data/results/jra/2026-11-22/v1/tokyo.json",
+      "sha256": "eb3b07bcc2afc5243518b9168f799b598a55b37bd6d8bf2b722784bede6be768"
+    },
+    {
+      "path": "predictions/report_20261123_jra_predictions_v1.json",
+      "sha256": "c7f86259030d6a442608b5da6bd9d19d098b4322c573d20b840166c9d109ddb1"
+    },
+    {
+      "path": "data/results/jra/2026-11-23/v1/fukushima.json",
+      "sha256": "0c520727f127f8803f5ef69f71237f3f29fcc676f42af05b38847a126f06b40f"
+    },
+    {
+      "path": "data/results/jra/2026-11-23/v1/tokyo.json",
+      "sha256": "1ed4c17031c545b9841abc0ca1d00f66b7fe025de0594965c87f56f2ac64cdbd"
+    },
+    {
+      "path": "predictions/report_20261128_jra_predictions_v1.json",
+      "sha256": "4a200754d00348c0316071d2a34f269d5751f791fbfb085a2bd74f4402cc33e6"
+    },
+    {
+      "path": "data/results/jra/2026-11-28/v1/kyoto.json",
+      "sha256": "c60b73d2572a0ff6c8b3e89b081ccd810e23edf8a0f43178361e3e01cce50c8c"
+    },
+    {
+      "path": "data/results/jra/2026-11-28/v1/tokyo.json",
+      "sha256": "a61e042f5c142a50b257ac7744e71c252663bf72bb58ae9f048db7147cc7bb42"
+    },
+    {
+      "path": "predictions/report_20261129_jra_predictions_v1.json",
+      "sha256": "11eaec9b7c41293c58a0b20cbb1c18ab4277df906a8f705de0573d64e0a78a7e"
+    },
+    {
+      "path": "data/results/jra/2026-11-29/v1/kyoto.json",
+      "sha256": "01b8030373633498e2f24ebd05a645697eed88a0a302a82a1552f954fbea4e77"
+    },
+    {
+      "path": "data/results/jra/2026-11-29/v1/tokyo.json",
+      "sha256": "b522a4f3ef6e57fc327d362a1cec0db91d815b47d74876eb68e7750d1eae185d"
+    }
+  ],
+  "training_race_uids": [
+    "jra-2026-11-01-tokyo-r1",
+    "jra-2026-11-01-tokyo-r2",
+    "jra-2026-11-01-tokyo-r3",
+    "jra-2026-11-01-tokyo-r5",
+    "jra-2026-11-01-tokyo-r6",
+    "jra-2026-11-01-tokyo-r8",
+    "jra-2026-11-01-tokyo-r9",
+    "jra-2026-11-01-tokyo-r10",
+    "jra-2026-11-01-tokyo-r11",
+    "jra-2026-11-01-tokyo-r12",
+    "jra-2026-11-01-kyoto-r1",
+    "jra-2026-11-01-kyoto-r2",
+    "jra-2026-11-01-kyoto-r3",
+    "jra-2026-11-01-kyoto-r5",
+    "jra-2026-11-01-kyoto-r6",
+    "jra-2026-11-01-kyoto-r7",
+    "jra-2026-11-01-kyoto-r8",
+    "jra-2026-11-01-kyoto-r9",
+    "jra-2026-11-01-kyoto-r10",
+    "jra-2026-11-01-kyoto-r11",
+    "jra-2026-11-01-kyoto-r12",
+    "jra-2026-11-07-tokyo-r1",
+    "jra-2026-11-07-tokyo-r2",
+    "jra-2026-11-07-tokyo-r3",
+    "jra-2026-11-07-tokyo-r4",
+    "jra-2026-11-07-tokyo-r5",
+    "jra-2026-11-07-tokyo-r6",
+    "jra-2026-11-07-tokyo-r7",
+    "jra-2026-11-07-tokyo-r8",
+    "jra-2026-11-07-tokyo-r9",
+    "jra-2026-11-07-tokyo-r10",
+    "jra-2026-11-07-tokyo-r11",
+    "jra-2026-11-07-tokyo-r12",
+    "jra-2026-11-07-kyoto-r1",
+    "jra-2026-11-07-kyoto-r2",
+    "jra-2026-11-07-kyoto-r3",
+    "jra-2026-11-07-kyoto-r4",
+    "jra-2026-11-07-kyoto-r5",
+    "jra-2026-11-07-kyoto-r6",
+    "jra-2026-11-07-kyoto-r7",
+    "jra-2026-11-07-kyoto-r9",
+    "jra-2026-11-07-kyoto-r10",
+    "jra-2026-11-07-kyoto-r11",
+    "jra-2026-11-07-kyoto-r12",
+    "jra-2026-11-07-fukushima-r1",
+    "jra-2026-11-07-fukushima-r2",
+    "jra-2026-11-07-fukushima-r3",
+    "jra-2026-11-07-fukushima-r4",
+    "jra-2026-11-07-fukushima-r5",
+    "jra-2026-11-07-fukushima-r6",
+    "jra-2026-11-07-fukushima-r7",
+    "jra-2026-11-07-fukushima-r8",
+    "jra-2026-11-07-fukushima-r9",
+    "jra-2026-11-07-fukushima-r10",
+    "jra-2026-11-07-fukushima-r11",
+    "jra-2026-11-07-fukushima-r12",
+    "jra-2026-11-08-tokyo-r1",
+    "jra-2026-11-08-tokyo-r2",
+    "jra-2026-11-08-tokyo-r3",
+    "jra-2026-11-08-tokyo-r4",
+    "jra-2026-11-08-tokyo-r5",
+    "jra-2026-11-08-tokyo-r6",
+    "jra-2026-11-08-tokyo-r7",
+    "jra-2026-11-08-tokyo-r8",
+    "jra-2026-11-08-tokyo-r9",
+    "jra-2026-11-08-tokyo-r10",
+    "jra-2026-11-08-tokyo-r11",
+    "jra-2026-11-08-tokyo-r12",
+    "jra-2026-11-08-kyoto-r1",
+    "jra-2026-11-08-kyoto-r2",
+    "jra-2026-11-08-kyoto-r3",
+    "jra-2026-11-08-kyoto-r4",
+    "jra-2026-11-08-kyoto-r5",
+    "jra-2026-11-08-kyoto-r6",
+    "jra-2026-11-08-kyoto-r7",
+    "jra-2026-11-08-kyoto-r9",
+    "jra-2026-11-08-kyoto-r10",
+    "jra-2026-11-08-kyoto-r11",
+    "jra-2026-11-08-kyoto-r12",
+    "jra-2026-11-08-fukushima-r1",
+    "jra-2026-11-08-fukushima-r2",
+    "jra-2026-11-08-fukushima-r3",
+    "jra-2026-11-08-fukushima-r6",
+    "jra-2026-11-08-fukushima-r7",
+    "jra-2026-11-08-fukushima-r8",
+    "jra-2026-11-08-fukushima-r9",
+    "jra-2026-11-08-fukushima-r10",
+    "jra-2026-11-08-fukushima-r11",
+    "jra-2026-11-08-fukushima-r12",
+    "jra-2026-11-21-kyoto-r4",
+    "jra-2026-11-21-kyoto-r5",
+    "jra-2026-11-21-kyoto-r6",
+    "jra-2026-11-21-kyoto-r7",
+    "jra-2026-11-21-kyoto-r8",
+    "jra-2026-11-21-kyoto-r10",
+    "jra-2026-11-21-kyoto-r12",
+    "jra-2026-11-21-fukushima-r6",
+    "jra-2026-11-21-fukushima-r7",
+    "jra-2026-11-21-fukushima-r8",
+    "jra-2026-11-21-fukushima-r9",
+    "jra-2026-11-21-fukushima-r10",
+    "jra-2026-11-21-fukushima-r12",
+    "jra-2026-11-22-tokyo-r1",
+    "jra-2026-11-22-tokyo-r2",
+    "jra-2026-11-22-tokyo-r3",
+    "jra-2026-11-22-tokyo-r4",
+    "jra-2026-11-22-tokyo-r5",
+    "jra-2026-11-22-tokyo-r6",
+    "jra-2026-11-22-tokyo-r7",
+    "jra-2026-11-22-tokyo-r8",
+    "jra-2026-11-22-tokyo-r10",
+    "jra-2026-11-22-tokyo-r11",
+    "jra-2026-11-22-kyoto-r1",
+    "jra-2026-11-22-kyoto-r2",
+    "jra-2026-11-22-kyoto-r3",
+    "jra-2026-11-22-kyoto-r4",
+    "jra-2026-11-22-kyoto-r6",
+    "jra-2026-11-22-kyoto-r7",
+    "jra-2026-11-22-kyoto-r8",
+    "jra-2026-11-22-kyoto-r9",
+    "jra-2026-11-22-kyoto-r10",
+    "jra-2026-11-22-kyoto-r11",
+    "jra-2026-11-22-kyoto-r12",
+    "jra-2026-11-23-tokyo-r1",
+    "jra-2026-11-23-tokyo-r2",
+    "jra-2026-11-23-tokyo-r3",
+    "jra-2026-11-23-tokyo-r4",
+    "jra-2026-11-23-tokyo-r5",
+    "jra-2026-11-23-tokyo-r6",
+    "jra-2026-11-23-tokyo-r7",
+    "jra-2026-11-23-tokyo-r8",
+    "jra-2026-11-23-tokyo-r9",
+    "jra-2026-11-23-tokyo-r10",
+    "jra-2026-11-23-tokyo-r11",
+    "jra-2026-11-23-tokyo-r12",
+    "jra-2026-11-23-fukushima-r1",
+    "jra-2026-11-23-fukushima-r2",
+    "jra-2026-11-23-fukushima-r3",
+    "jra-2026-11-23-fukushima-r5",
+    "jra-2026-11-23-fukushima-r6",
+    "jra-2026-11-23-fukushima-r7",
+    "jra-2026-11-23-fukushima-r8",
+    "jra-2026-11-23-fukushima-r9",
+    "jra-2026-11-23-fukushima-r10",
+    "jra-2026-11-23-fukushima-r11",
+    "jra-2026-11-23-fukushima-r12"
+  ],
+  "evaluation_race_uids": [
+    "jra-2026-11-28-tokyo-r1",
+    "jra-2026-11-28-tokyo-r2",
+    "jra-2026-11-28-tokyo-r3",
+    "jra-2026-11-28-tokyo-r4",
+    "jra-2026-11-28-tokyo-r5",
+    "jra-2026-11-28-tokyo-r6",
+    "jra-2026-11-28-tokyo-r7",
+    "jra-2026-11-28-tokyo-r8",
+    "jra-2026-11-28-tokyo-r9",
+    "jra-2026-11-28-tokyo-r10",
+    "jra-2026-11-28-tokyo-r11",
+    "jra-2026-11-28-tokyo-r12",
+    "jra-2026-11-28-kyoto-r1",
+    "jra-2026-11-28-kyoto-r2",
+    "jra-2026-11-28-kyoto-r3",
+    "jra-2026-11-28-kyoto-r5",
+    "jra-2026-11-28-kyoto-r6",
+    "jra-2026-11-28-kyoto-r7",
+    "jra-2026-11-28-kyoto-r8",
+    "jra-2026-11-28-kyoto-r9",
+    "jra-2026-11-28-kyoto-r10",
+    "jra-2026-11-28-kyoto-r11",
+    "jra-2026-11-28-kyoto-r12",
+    "jra-2026-11-29-tokyo-r1",
+    "jra-2026-11-29-tokyo-r2",
+    "jra-2026-11-29-tokyo-r3",
+    "jra-2026-11-29-tokyo-r4",
+    "jra-2026-11-29-tokyo-r5",
+    "jra-2026-11-29-tokyo-r6",
+    "jra-2026-11-29-tokyo-r7",
+    "jra-2026-11-29-tokyo-r8",
+    "jra-2026-11-29-tokyo-r10",
+    "jra-2026-11-29-tokyo-r11",
+    "jra-2026-11-29-tokyo-r12",
+    "jra-2026-11-29-kyoto-r1",
+    "jra-2026-11-29-kyoto-r2",
+    "jra-2026-11-29-kyoto-r3",
+    "jra-2026-11-29-kyoto-r4",
+    "jra-2026-11-29-kyoto-r6",
+    "jra-2026-11-29-kyoto-r7",
+    "jra-2026-11-29-kyoto-r8",
+    "jra-2026-11-29-kyoto-r9",
+    "jra-2026-11-29-kyoto-r10",
+    "jra-2026-11-29-kyoto-r11",
+    "jra-2026-11-29-kyoto-r12"
+  ],
+  "market_study": [
+    {
+      "day": "2026-11-21",
+      "mode": "現行学習特徴",
+      "train": 89,
+      "n": 13,
+      "brier": [
+        0.7772674172335163,
+        1.4371031556758243,
+        1.9486058311309524
+      ],
+      "cover": 3,
+      "axis2": 4
+    },
+    {
+      "day": "2026-11-21",
+      "mode": "学習＋市場半分",
+      "train": 89,
+      "n": 13,
+      "brier": [
+        0.7405762184798534,
+        1.3128553560302199,
+        1.777155224962454
+      ],
+      "cover": 2,
+      "axis2": 8
+    },
+    {
+      "day": "2026-11-21",
+      "mode": "市場比較",
+      "train": 89,
+      "n": 13,
+      "brier": [
+        0.7190723936895604,
+        1.2444519129285714,
+        1.7033874755521978
+      ],
+      "cover": 4,
+      "axis2": 6
+    },
+    {
+      "day": "2026-11-22",
+      "mode": "現行学習特徴",
+      "train": 102,
+      "n": 21,
+      "brier": [
+        1.2709619398153236,
+        2.1357000461752134,
+        2.7250976568400485
+      ],
+      "cover": 8,
+      "axis2": 9
+    },
+    {
+      "day": "2026-11-22",
+      "mode": "学習＋市場半分",
+      "train": 102,
+      "n": 21,
+      "brier": [
+        1.249823923667277,
+        2.025288570539683,
+        2.528715407553418
+      ],
+      "cover": 8,
+      "axis2": 11
+    },
+    {
+      "day": "2026-11-22",
+      "mode": "市場比較",
+      "train": 102,
+      "n": 21,
+      "brier": [
+        1.2565828122252745,
+        1.9735277930781443,
+        2.451679217180708
+      ],
+      "cover": 9,
+      "axis2": 13
+    },
+    {
+      "day": "2026-11-23",
+      "mode": "現行学習特徴",
+      "train": 123,
+      "n": 23,
+      "brier": [
+        1.4099136746021625,
+        2.1849758243022417,
+        2.957486563812166
+      ],
+      "cover": 5,
+      "axis2": 12
+    },
+    {
+      "day": "2026-11-23",
+      "mode": "学習＋市場半分",
+      "train": 123,
+      "n": 23,
+      "brier": [
+        1.3806806379643053,
+        2.0980764970682895,
+        2.8427513501387827
+      ],
+      "cover": 5,
+      "axis2": 14
+    },
+    {
+      "day": "2026-11-23",
+      "mode": "市場比較",
+      "train": 123,
+      "n": 23,
+      "brier": [
+        1.3646378132255752,
+        2.077968943250517,
+        2.8413294592058316
+      ],
+      "cover": 7,
+      "axis2": 15
+    },
+    {
+      "day": "2026-11-28",
+      "mode": "現行学習特徴",
+      "train": 146,
+      "n": 23,
+      "brier": [
+        1.3537602966688036,
+        2.342697731180403,
+        3.14346319790812
+      ],
+      "cover": 10,
+      "axis2": 11
+    },
+    {
+      "day": "2026-11-28",
+      "mode": "学習＋市場半分",
+      "train": 146,
+      "n": 23,
+      "brier": [
+        1.345156368715812,
+        2.283879848041819,
+        2.9917041599887066
+      ],
+      "cover": 10,
+      "axis2": 14
+    },
+    {
+      "day": "2026-11-28",
+      "mode": "市場比較",
+      "train": 146,
+      "n": 23,
+      "brier": [
+        1.3593289357655678,
+        2.286967515264652,
+        2.9363569154942004
+      ],
+      "cover": 11,
+      "axis2": 12
+    },
+    {
+      "day": "2026-11-29",
+      "mode": "現行学習特徴",
+      "train": 169,
+      "n": 22,
+      "brier": [
+        1.359585787225452,
+        2.638817325929403,
+        3.4841724754549293
+      ],
+      "cover": 6,
+      "axis2": 9
+    },
+    {
+      "day": "2026-11-29",
+      "mode": "学習＋市場半分",
+      "train": 169,
+      "n": 22,
+      "brier": [
+        1.290904504417473,
+        2.4105458607630363,
+        3.126781378906544
+      ],
+      "cover": 8,
+      "axis2": 11
+    },
+    {
+      "day": "2026-11-29",
+      "mode": "市場比較",
+      "train": 169,
+      "n": 22,
+      "brier": [
+        1.2885526482404068,
+        2.3237365397611414,
+        2.973460944976443
+      ],
+      "cover": 6,
+      "axis2": 11
+    }
+  ],
+  "hybrid_market_weight": 0.5
+}

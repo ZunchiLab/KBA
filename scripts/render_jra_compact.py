@@ -389,7 +389,7 @@ def render(d,json_name,results):
         config['liveTrends']=True
         config['fixedAt']=d['fixed_at']
         if authority=='jra' and (d['date_jst']>'2026-11-29' or d.get('presentation',{}).get('simulation_research_preview')):
-            model_path=ROOT/'data/models/jra-simulation-pace-v2.json'
+            model_path=ROOT/'data/models/jra-simulation-pace-v3.json'
             if model_path.exists():
                 config['simulationModel']=json.loads(model_path.read_text(encoding='utf-8'))
 
