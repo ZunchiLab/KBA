@@ -62,7 +62,7 @@
     return counts;
   }
   const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let trials=1000, sort='top3', ascending=false,mode='hybrid';
+  let trials=10000, sort='top3', ascending=false,mode='hybrid';
   function render(race,feed,fixedAt,model=null){
     const cutoff=Math.min(Date.now(),Date.parse(race.start_at)-6*60000);
     const snapshot=(feed?.market?.[String(race.race)]?.snapshots||[]).filter(s=>Date.parse(s.checked_at)<=cutoff).slice().sort((a,b)=>Date.parse(a.checked_at)-Date.parse(b.checked_at)).at(-1);
@@ -101,4 +101,5 @@
   }
   globalThis.KbaRaceSimulation={simulate,seedFor,render,control,validModel};
 })();
+
 
