@@ -388,6 +388,11 @@ def render(d,json_name,results):
     if d.get('presentation',{}).get('live_trends'):
         config['liveTrends']=True
         config['fixedAt']=d['fixed_at']
+        if authority=='jra' and (d['date_jst']>'2026-11-29' or d.get('presentation',{}).get('simulation_research_preview')):
+            model_path=ROOT/'data/models/jra-simulation-pace-v2.json'
+            if model_path.exists():
+                config['simulationModel']=json.loads(model_path.read_text(encoding='utf-8'))
+
         if authority=='nar':
             trend_path=ROOT/'data/results/nar'/d['date_jst']/'earlier-races.json'
             if trend_path.exists():
@@ -406,6 +411,12 @@ def render(d,json_name,results):
                     role=source.get('role_indices',{})
                     h['simulation']={k:(role.get(k) or {}).get('value') for k in ('first','second','top2','top3')}
                     h['simulation']['method']={'debut_cohort_reference':'新馬参考','same_surface_history':'実績比較','cross_surface_reference':'条件替参考'}.get(role.get('method'),'資料不足')
+                    if config.get('simulationModel') and original.get('surface') in ('turf','dirt') and source.get('rank'):
+                        from jra_simulation_features import simulation_features
+                        active=[x for x in original['horses'] if x.get('rank') and x.get('status_at_snapshot')=='declared']
+                        if active and source in active:
+                            h['simulation']['features']=simulation_features(source,original,active)
+
 
     digests={value.get('forecast_sha256') for value in results.values()}
     if len(digests)==1:config['forecastSha256']=next(iter(digests))
