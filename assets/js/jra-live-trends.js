@@ -312,8 +312,8 @@
     }
   }
   document.addEventListener('click',e=>{
-    const sim=e.target.closest('[data-sim-trials],[data-sim-sort],[data-sim-mode]');
-    if(sim&&globalThis.KbaRaceSimulation?.control(sim)){render();return;}
+    const sim=e.target.closest('[data-sim-trials],[data-sim-sort],[data-sim-mode],[data-sim-source],[data-sim-run]');
+    if(sim){const r=current();if(globalThis.KbaRaceSimulation?.control(sim,r,r&&feeds[r.venue_key],config.fixedAt,config.simulationModel)){render();return;}}
     const button=e.target.closest('[data-live-view],[data-live-surface]');
     if(button){
       if(button.dataset.liveView)view=button.dataset.liveView;
