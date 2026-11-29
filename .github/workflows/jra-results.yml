@@ -15,6 +15,7 @@ on:
       - assets/css/jra-compact.css
       - assets/js/jra-day-report.js
       - assets/js/jra-live-trends.js
+      - assets/js/jra-race-simulation.js
       - data/results/jra-targets.json
   workflow_dispatch:
   # November 29 meeting; an active job polls every two minutes.
@@ -61,3 +62,4 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           python3 -u scripts/watch_jra_results.py --publish --state-file .git/jra-results-cloud.health.json
+

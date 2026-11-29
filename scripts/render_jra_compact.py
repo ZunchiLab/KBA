@@ -229,7 +229,7 @@ def render(d,json_name,results):
                         odds=' ／ '.join(t['odds']+'倍' for t in extra['tickets'])
                         parts.append(f'<section style="padding:12px;background:#fff3cc;border-left:5px solid #a77800;margin:8px 0"><small>14:24手動再検討 · ワイド2点 · 各100円例</small><h3>◎{extra["axis"]}　{E(pairs)}</h3><p>{E(extra["reason"])}</p><p>14:21取得 {E(odds)} · 価格条件 {E(extra["price_condition"])}</p><small>朝版・自動確定版とは別の固定案。<a href="{supplement_name}.html#{uid}">再検討記録</a></small></section>')
             if d.get('presentation',{}).get('live_trends'):
-                parts.append('<div class="live-nav" aria-label="レース表示"><button type="button" data-live-view="prediction" aria-pressed="true">予想</button><button type="button" data-live-view="odds" aria-pressed="false">オッズ</button><button type="button" data-live-view="trends" aria-pressed="false">馬場・騎手</button><button type="button" data-live-view="history" aria-pressed="false">変更履歴</button></div><section class="live-panel" hidden></section><section class="live-revision" hidden></section>')
+                parts.append('<div class="live-nav" aria-label="レース表示"><button type="button" data-live-view="prediction" aria-pressed="true">予想</button><button type="button" data-live-view="odds" aria-pressed="false">オッズ</button><button type="button" data-live-view="trends" aria-pressed="false">馬場・騎手</button>' + ('<button type="button" data-live-view="simulation" aria-pressed="false">シミュレーション</button>' if authority=='jra' else '') + '<button type="button" data-live-view="history" aria-pressed="false">変更履歴</button></div><section class="live-panel" hidden></section><section class="live-revision" hidden></section>')
             if d.get('presentation',{}).get('field_view'):
                 plan=next((p for p in r['bet_plans'] if p['selected_for_example']),None)
                 example=a.get('participation_example',{})
@@ -402,6 +402,11 @@ def render(d,json_name,results):
             for h in race['horses']:
                 source=next(x for x in original['horses'] if x['number']==h['number'])
                 h.update(frame=source.get('frame'),style=source.get('style'),jockey=source.get('jockey'),win=source.get('odds') if authority=='jra' else source.get('market',{}).get('win'),body=source.get('body'),market_at=source.get('market',{}).get('checked_at'))
+                if authority=='jra':
+                    role=source.get('role_indices',{})
+                    h['simulation']={k:(role.get(k) or {}).get('value') for k in ('first','second','top2','top3')}
+                    h['simulation']['method']={'debut_cohort_reference':'新馬参考','same_surface_history':'実績比較','cross_surface_reference':'条件替参考'}.get(role.get('method'),'資料不足')
+
     digests={value.get('forecast_sha256') for value in results.values()}
     if len(digests)==1:config['forecastSha256']=next(iter(digests))
     ref=d.get('revision',{}).get('results_source')
@@ -411,6 +416,7 @@ def render(d,json_name,results):
     parts.append('<footer><details><summary>評価方法・未確認事項・JSON</summary><p>'+E(d['model']['definition'])+'</p><ul>'+''.join('<li>'+E(x)+'</li>' for x in d['model']['limitations'])+'</ul><p>自信・波乱は主観。荒れ確率は未校正のため未算定。事前予想は固定し、結果のみ別更新。</p><p>固定 '+E(d['fixed_at'])+' · '+E(d['forecast_version'])+'</p><a id="forecast-link" href="'+E(json_name)+'">全頭・買い目・比較記録JSON</a>'+extras+'</details><noscript>JavaScript無効時は全レースを表示します。</noscript></footer>')
     js=(ROOT/'assets/js/jra-day-report.js').read_text(encoding='utf-8')
     if config.get('liveTrends'):
+        if authority=='jra':js+='\n'+(ROOT/'assets/js/jra-race-simulation.js').read_text(encoding='utf-8')
         js+='\n'+(ROOT/'assets/js/jra-live-trends.js').read_text(encoding='utf-8')
     if d.get('presentation',{}).get('field_view'):
         js+='\n'+(ROOT/'assets/js/jra-field-view.js').read_text(encoding='utf-8')

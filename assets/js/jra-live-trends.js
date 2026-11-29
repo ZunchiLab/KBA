@@ -308,10 +308,12 @@
       body.classList.toggle('live-mode',visible);
       panel.hidden=!visible;
       for(const button of body.querySelectorAll('[data-live-view]'))button.setAttribute('aria-pressed',String(button.dataset.liveView===(r.race_uid===activeRace?view:'prediction')));
-      if(visible)panel.innerHTML=view==='trends'?trend(r,feeds[r.venue_key]):market(r,feeds[r.venue_key],view==='history');
+      if(visible)panel.innerHTML=view==='simulation'?globalThis.KbaRaceSimulation.render(r,feeds[r.venue_key],config.fixedAt):view==='trends'?trend(r,feeds[r.venue_key]):market(r,feeds[r.venue_key],view==='history');
     }
   }
   document.addEventListener('click',e=>{
+    const sim=e.target.closest('[data-sim-trials],[data-sim-sort]');
+    if(sim&&globalThis.KbaRaceSimulation?.control(sim)){render();return;}
     const button=e.target.closest('[data-live-view],[data-live-surface]');
     if(button){
       if(button.dataset.liveView)view=button.dataset.liveView;
