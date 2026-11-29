@@ -26,9 +26,12 @@ def report(path):
     name_lower = path.name.lower()
     is_review = data.get('document_type') == 'review'
     category = 'review' if is_review else 'nar' if '_nar_' in name_lower or data.get('baba_code') else 'overseas' if '凱旋門' in path.name else 'jra' if 'jra' in name_lower else 'other'
+    races = data.get('races', [])
+    if isinstance(races, dict):
+        races = races.values()
     venues = [v['label'] for v in data.get('venues', []) if v.get('label')]
     if not venues and category in ('jra', 'nar'):
-        venues = list(dict.fromkeys(r['venue'] for r in data.get('races', []) if r.get('venue')))
+        venues = list(dict.fromkeys(r['venue'] for r in races if r.get('venue')))
     venue = data.get('venue') or '・'.join(venues) or {'nar':'地方競馬','jra':'JRA','overseas':'凱旋門賞','other':'競馬予想','review':'開催後の振り返り'}[category]
     scope = data.get('prediction_scope')
     scope_text = f'{min(scope)}〜{max(scope)}R 再評価' if scope else ''
@@ -42,7 +45,7 @@ def report(path):
     if 'スマホ' in path.name:note+=' · スマホ版'
     elif '印付き' in path.name:note+=' · 印・得点順'
     elif 'pedigree_training' in name_lower:note+=' · 血統・調教'
-    horse_names=[h['name'] for race in data.get('races',[]) for h in race.get('horses',[])]
+    horse_names=[h['name'] for race in races for h in race.get('horses',[])]
     if is_review:horse_names=[h['name'] for race in data.get('results',[]) for h in race.get('rows',[])]
     return {'file':path.name,'href':'predictions/'+quote(path.name),'date':date,'category':category,'venue':venue,
             'title':title,'heading':heading,'note':note,'version':version,'group':group,'fixed_at':data.get('fixed_at') or data.get('generated_at'),
