@@ -9,8 +9,8 @@
   "forecast_file": "report_20261129_nar_predictions_v1.json",
   "forecast_sha256": "af836d28fb5d36563591fe3238c6b8e5e2f9c3d28f1d089fa4d089813f186844",
   "forecast_digest_method": "UTF-8 without BOM, CRLF normalized to LF",
-  "updated_at": "2026-11-29T21:04:05+09:00",
-  "complete": false,
+  "updated_at": "2026-11-29T21:06:10+09:00",
+  "complete": true,
   "refresh_interval_minutes": 2,
   "refresh_status": "continuous",
   "races": [
@@ -297,13 +297,13 @@
       "race": 12,
       "name": "ファイナルレースＣ３－６記者選抜",
       "start_at": "2026-11-29T20:50:00+09:00",
-      "status": "partial",
+      "status": "confirmed",
       "rows": [
         {
           "number": 3,
           "name": "マツリダショパン",
           "finish": 1,
-          "time": "",
+          "time": "1:47.9",
           "margin": "",
           "last_3f": "",
           "jockey": "畑中信 （高知）",
@@ -315,8 +315,8 @@
           "number": 9,
           "name": "ルナヴェローチェ",
           "finish": 2,
-          "time": "",
-          "margin": "",
+          "time": "1:47.9",
+          "margin": "アタマ",
           "last_3f": "",
           "jockey": "岡遼太 （高知）",
           "body_weight": "472(7)",
@@ -327,13 +327,109 @@
           "number": 4,
           "name": "ブランカアンヘル",
           "finish": 3,
-          "time": "",
-          "margin": "",
+          "time": "1:48.0",
+          "margin": "クビ",
           "last_3f": "",
           "jockey": "多田誠 （高知）",
           "body_weight": "431(3)",
           "final_popularity": 8,
           "final_win_odds": "11.6"
+        },
+        {
+          "number": 6,
+          "name": "カズラポニアン",
+          "finish": 4,
+          "time": "1:48.7",
+          "margin": "3",
+          "last_3f": "",
+          "jockey": "山崎雅 （高知）",
+          "body_weight": "493(3)",
+          "final_popularity": 4,
+          "final_win_odds": "6.7"
+        },
+        {
+          "number": 2,
+          "name": "ノアプレスリー",
+          "finish": 5,
+          "time": "1:48.7",
+          "margin": "アタマ",
+          "last_3f": "",
+          "jockey": "郷間勇 （高知）",
+          "body_weight": "475(2)",
+          "final_popularity": 2,
+          "final_win_odds": "4.8"
+        },
+        {
+          "number": 7,
+          "name": "ダノンルミエール",
+          "finish": 6,
+          "time": "1:48.8",
+          "margin": "1/2",
+          "last_3f": "",
+          "jockey": "上田将 （高知）",
+          "body_weight": "463(6)",
+          "final_popularity": 3,
+          "final_win_odds": "6.3"
+        },
+        {
+          "number": 1,
+          "name": "チークタイム",
+          "finish": 7,
+          "time": "1:49.7",
+          "margin": "4",
+          "last_3f": "",
+          "jockey": "城野慈 （高知）",
+          "body_weight": "481(-10)",
+          "final_popularity": 11,
+          "final_win_odds": "63.1"
+        },
+        {
+          "number": 10,
+          "name": "マイネルサンテ",
+          "finish": 8,
+          "time": "1:49.8",
+          "margin": "クビ",
+          "last_3f": "",
+          "jockey": "◇濱尚美 （高知）",
+          "body_weight": "537(1)",
+          "final_popularity": 7,
+          "final_win_odds": "8.6"
+        },
+        {
+          "number": 11,
+          "name": "サノノビスケッツ",
+          "finish": 9,
+          "time": "1:50.0",
+          "margin": "1",
+          "last_3f": "",
+          "jockey": "木村直 （高知）",
+          "body_weight": "462(1)",
+          "final_popularity": 9,
+          "final_win_odds": "27.0"
+        },
+        {
+          "number": 5,
+          "name": "アルデココ",
+          "finish": 10,
+          "time": "1:51.3",
+          "margin": "6",
+          "last_3f": "",
+          "jockey": "☆阿部基 （高知）",
+          "body_weight": "462(2)",
+          "final_popularity": 10,
+          "final_win_odds": "59.2"
+        },
+        {
+          "number": 8,
+          "name": "ヴィクトリーナイト",
+          "finish": 11,
+          "time": "1:52.1",
+          "margin": "4",
+          "last_3f": "",
+          "jockey": "☆近藤翔 （高知）",
+          "body_weight": "480(-4)",
+          "final_popularity": 5,
+          "final_win_odds": "7.3"
         }
       ],
       "refunds": [
@@ -458,11 +554,11 @@
       ],
       "source": {
         "url": "https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceMarkTable?k_raceDate=2026%2F11%2F29&k_babaCode=31&k_raceNo=12",
-        "retrieved_at": "2026-11-29T21:04:05+09:00",
-        "sha256": "097e177c4c777f163bcedd560c410b876e1eddd45376c11135fd67e44ffccd7e",
-        "saved_file": "data/results/sources/2026-11-29/kochi/r12_210405_097e177c4c77.html"
+        "retrieved_at": "2026-11-29T21:06:10+09:00",
+        "sha256": "b8e84d568375d75825c0bca9d78793beecd3b6de1f374c41140174d9191cc3c3",
+        "saved_file": "data/results/sources/2026-11-29/kochi/r12_210610_b8e84d568375.html"
       },
-      "note": "公式に掲載された速報。全頭の着順・払戻が揃うまで最終集計を保留。"
+      "note": "公式着順と払戻を照合済み。"
     }
   ],
   "actual_purchase": null,
