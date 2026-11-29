@@ -380,10 +380,17 @@ def render(d,json_name,results):
     if d.get('presentation',{}).get('live_trends'):
         config['liveTrends']=True
         config['fixedAt']=d['fixed_at']
+        if authority=='nar':
+            trend_path=ROOT/'data/results/nar'/d['date_jst']/'earlier-races.json'
+            if trend_path.exists():
+                context=json.loads(trend_path.read_text(encoding='utf8'))
+                if context['date_jst']==d['date_jst']:
+                    config['narTrendContext']=context
         for race in races:
             original=next(r for r in all_races if r['race_uid']==race['race_uid'])
             race['surface']=original.get('surface')
             race['distance']=original.get('distance_m')
+            if authority=='nar':race['going']=original.get('going')
             for h in race['horses']:
                 source=next(x for x in original['horses'] if x['number']==h['number'])
                 h.update(frame=source.get('frame'),style=source.get('style'),jockey=source.get('jockey'),win=source.get('odds') if authority=='jra' else source.get('market',{}).get('win'),body=source.get('body'),market_at=source.get('market',{}).get('checked_at'))

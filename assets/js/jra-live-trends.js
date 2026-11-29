@@ -150,13 +150,15 @@
       : c.ratio===null?'—':c.ratio.toFixed(2)+'× ('+c.hits.toFixed(1)+'/'+c.expected.toFixed(1)+')')];
   }
   function trend(race,feed){
-    const cutoff=nar?Date.parse(config.fixedAt):Math.min(Date.now(),deadlineFor(race));
-    const selected=(feed?.races||[]).filter(rr=>rr.status==='confirmed'&&(rr.race??rr.race_no)<race.race
+    const cutoff=Math.min(Date.now(),deadlineFor(race));
+    const historical=nar?config.narTrendContext:null;
+    const selected=nar?(historical?.venues?.[race.venue_key]||[]).filter(rr=>rr.status==='confirmed'&&rr.race<race.race&&rr.surface===surface&&rr.going===race.going):
+      (feed?.races||[]).filter(rr=>rr.status==='confirmed'&&(rr.race??rr.race_no)<race.race
       &&Date.parse(rr.source?.retrieved_at||rr.source_checked_at)<=cutoff
       &&config.races.some(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no)&&r.surface===surface));
     const rows=[], used=[];
     for(const rr of selected){
-      const original=config.races.find(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no));
+      const original=nar?rr:config.races.find(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no));
       const weight=distanceWeight(Number(race.distance),Number(original.distance),distanceMode);
       if(weight<=0)continue;
       const started=rr.rows.filter(h=>!['withdrawn','excluded'].includes(h.runner_status)&&!['取消','除外'].includes(h.finish));
@@ -164,7 +166,7 @@
       used.push({no:rr.race??rr.race_no,distance:original.distance,weight});
       const expected=[1,2,3].map(k=>started.filter(h=>Number.isInteger(h.finish)&&h.finish>=1&&h.finish<=k).length/started.length);
       for(const row of started){
-        const horse=original.horses.find(h=>h.number===row.number);
+        const horse=original.horses?.find(h=>h.number===row.number);
         const first=row.corners?.[0];
         const position=Number.isInteger(first)&&first>=1&&first<=started.length?(first-1)/Math.max(1,started.length-1):null;
         const style=position===null?4:first===1?0:position<=.38?1:position<=.7?2:3;
@@ -174,14 +176,16 @@
     const buttons='<div class="live-surface">'+Object.entries(labels).filter(([k])=>nar?k===race.surface:k!=='hurdle'||race.surface==='hurdle').map(([k,v])=>'<button type="button" data-live-surface="'+k+'" aria-pressed="'+(surface===k)+'">'+v+'</button>').join('')+'</div>';
     const metrics='<div class="live-surface"><button type="button" data-trend-metric="adjusted" aria-pressed="'+(trendMetric==='adjusted')+'">頭数調整</button><button type="button" data-trend-metric="rate" aria-pressed="'+(trendMetric==='rate')+'">実績率</button></div>';
     const modes='<div class="live-surface">'+[['near','今回距離の推定'],['exact','同距離'],['all','全距離']].map(([k,v])=>'<button type="button" data-trend-distance="'+k+'" aria-pressed="'+(distanceMode===k)+'">'+v+'</button>').join('')+'</div>';
-    const note='<p class="live-small">'+esc(race.venue)+' '+labels[surface]+' '+esc(race.distance)+'m　使用 '+used.length+'R・延べ'+rows.length+'頭 / 保存 '+time(feed?.updated_at)+'</p><p class="live-small">'+used.map(r=>r.no+'R '+r.distance+'m ×'+r.weight.toFixed(2)).join(' ／ ')+'</p>';
-    if(!used.length)return buttons+modes+metrics+note+'<p>'+ (nar?'このページの対象レースに、予想固定時点で集計できる同場の確定結果はありません。':'この距離条件で利用できる確定結果はありません。')+'</p>';
+    const reference=nar&&historical?'<p class="live-small">予想固定後に追加した参考集計。対象レースより前の公式結果のみ。出典 '+(historical.venues[race.venue_key]||[]).filter(r=>used.some(u=>u.no===r.race)).map(r=>'<a href="'+esc(r.source.url)+'">'+r.race+'R</a>').join('・')+'</p>':'';
+    const note='<p class="live-small">'+esc(race.venue)+' '+labels[surface]+' '+(nar?esc(race.going)+' ':'')+esc(race.distance)+'m　使用 '+used.length+'R・延べ'+rows.length+'頭 / 確認 '+time(nar?historical?.checked_at:feed?.updated_at)+'</p><p class="live-small">'+used.map(r=>r.no+'R '+r.distance+'m ×'+r.weight.toFixed(2)).join(' ／ ')+'</p>'+reference;
+    if(!used.length)return buttons+modes+metrics+note+'<p>この距離・馬場条件で利用できる確定結果はありません。</p>';
     const head=trendMetric==='rate'?['区分','出走','1着率','2着内率','3着内率']:['区分','出走','1着期待比','2着内期待比','3着内期待比'];
     const trendTable=(data)=>table(head,data);
     const frames=Array.from({length:8},(_,i)=>trendStats((i+1)+'枠',rows.filter(h=>h.frame===i+1)));
     const frameMissing=rows.filter(h=>!h.frame);
     if(frameMissing.length)frames.push(trendStats('枠不明',frameMissing));
-    const jockeys=[...new Set(race.horses.filter(h=>!['withdrawn','excluded'].includes(h.status_at_snapshot)).map(h=>(h.jockey||'').replace(/\s/g,'')).filter(Boolean))].map(name=>trendStats(name,rows.filter(h=>h.jockey===name))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'));
+    const jockeyKey=name=>nar?(name||'').replace(/[（(].*$/,'').replace(/^[☆▲△◇★△]/,'').replace(/\s/g,''):(name||'').replace(/\s/g,'');
+    const jockeys=[...new Set(race.horses.filter(h=>!['withdrawn','excluded'].includes(h.status_at_snapshot)).map(h=>jockeyKey(h.jockey)).filter(Boolean))].map(name=>trendStats(name,rows.filter(h=>jockeyKey(h.jockey)===name))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'));
     return buttons+modes+metrics+note+'<p class="live-small">1.00×＝頭数から期待される水準。括弧内は実績頭数／期待頭数。小標本は (実績＋3)/(期待＋3) で1に寄せる。人気・級・コース形状は未調整。距離推定は仮の重み（距離差200mごとに0.2減、1000m以上は除外）。括弧内も距離加重。'+(used.length<3?' 使用3R未満のため参考。':'')+'</p><h3>脚質別</h3>'+trendTable(styleLabels.map((label,i)=>trendStats(label,rows.filter(h=>h.style===i))))+
       '<details><summary>脚質の分類</summary><p>実際の初回通過順位による分類。発走前に想定する脚質とは異なる場合があります。通過順のない馬は未判定。</p></details>'+
       '<h3>枠の傾向</h3>'+trendTable([trendStats('内 1〜4',rows.filter(h=>h.frame>=1&&h.frame<=4)),trendStats('外 5〜8',rows.filter(h=>h.frame>=5&&h.frame<=8))])+
