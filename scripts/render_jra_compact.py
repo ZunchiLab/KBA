@@ -125,6 +125,7 @@ def card_only(race, result):
 def render(d,json_name,results):
     authority=d.get('authority','jra');authority_label='地方' if authority=='nar' else 'JRA'
     buy_first=d.get('presentation',{}).get('buy_first',False)
+    nar_live=d.get('authority')=='nar' and d.get('presentation',{}).get('nar_live',False)
     field_view=d.get('presentation',{}).get('field_view',False)
     index_guide=buy_first and d.get('presentation',{}).get('index_guide',False)
     order_view=buy_first and d.get('presentation',{}).get('purchase_order',False)
@@ -211,6 +212,9 @@ def render(d,json_name,results):
             going=r['going'].replace('ダート','').replace('芝','').replace('：','').strip()
             level=r['grade'] or r['class_text']
             actionable=main_ready if buy_first else bool(main)
+            if nar_live:
+                actionable=False
+                if main:decision='直前の価格確認待ち'
             race_class='race buy-first' if buy_first else 'race'
             parts.append(f'<article class="{race_class}" id="{uid}" data-venue="{key}" data-start="{E(r["start_at"])}" data-search="{E(search)}" data-bets="{str(actionable).lower()}"><header class="race-head"><div class="row"><b>{E(v["label"])} {r["race"]}R · {E(r["start"])}</b><span class="decision-badge {"buy" if actionable else "skip"}">{decision}</span></div><h2>{E(r["name"])}</h2><p>{E(level)} · {surface}{r["distance_m"]}m · {E(going)} · {len(r["horses"])}頭 <span class="clock-state"></span></p><div class="badges"><span>自信 {E(confidence)}</span><span>波乱 {E(a["volatility"])}</span><small>主観評価</small></div></header><div class="race-body">')
             secondary=[]
@@ -278,7 +282,7 @@ def render(d,json_name,results):
                     coverage_html=''.join('<p>'+role_labels.get(k,k)+'候補：'+E('・'.join(map(str,v)))+'</p>' for k,v in coverage.get('candidate_groups',{}).items())
                     coverage_html+=''.join('<p>'+E(s['name'])+'：'+E('・'.join(map(str,s['numbers'])))+' / '+E(s['reason'])+'</p>' for s in coverage.get('scenario_groups',[]))
                 secondary.append('<details class="mark-selection"><summary>印'+str(count)+'頭の選定理由</summary><p>出走予定'+str(marks['field_size_at_review'])+'頭 / 印の目安'+str(marks['suggested_limit'])+limit_note+'</p><p>'+E(marks['reason'])+'</p>'+exception+coverage_html+reviews+'<p>確認 '+E(marks['reviewed_at'])+'。印数の目安は的中確率や最適頭数の推定ではありません。全頭の順位・指数は保持。</p></details>')
-            role_view=authority=='jra' and any(h.get('role_indices') for h in r['horses'])
+            role_view=any(h.get('role_indices') for h in r['horses'])
             if role_view:
                 debut_view=any(h.get('role_indices',{}).get('method')=='debut_cohort_reference' for h in r['horses'])
                 if debut_view:horse_heading=horse_heading.replace('全頭の市場参考（能力指数ではありません）','全頭の新馬参考（関連実績）')
@@ -289,12 +293,14 @@ def render(d,json_name,results):
                     options[2]=('score','旧指数順（参考）')
                     options[5]=('top2','連対順（馬連）')
                     options[6]=('top3','3着内順（ワイド・三連複）')
+                if authority=='nar':
+                    options=[option for option in options if option[0]!='score']
                 control='<select class="horse-sort" aria-label="指標の並べ替え">'+''.join('<option value="'+k+'">'+v+'</option>' for k,v in options)+'</select>'
                 labels='<span class="role-scores"><span>1着</span><span>2着</span><span>連対</span><span>3着内</span></span>'
-                relative_view=any(h.get('role_indices',{}).get('version')=='jra-role-relative-v2' for h in r['horses'])
+                relative_view=nar_live or any(h.get('role_indices',{}).get('version')=='jra-role-relative-v2' for h in r['horses'])
                 legend='同一レース・同一役割の相対実績比較（基準50）。確率ではありません。2着＝ちょうど2着、連対＝2着以内。参考と資料量は馬名の下に表示。' if relative_view else '2着＝ちょうど2着、連対＝2着以内。0〜100の実績比較・確率ではありません。~は条件替わり等の参考。'
                 if debut_view:legend='新馬は父・厩舎・騎手の関連実績参考（基準50）。本人の実走評価・確率ではありません。2着＝ちょうど2着、連対＝2着以内。調教は未採点。'
-                toggle='<label class="index-control"><input type="checkbox" class="show-indices">4指標を表示</label>' if buy_first else ''
+                toggle=('<label class="index-control"><input type="checkbox" class="show-indices"'+(' checked' if authority=='nar' else '')+'>4指標を表示</label>') if buy_first else ''
                 if buy_first:
                     horse_heading='全頭の印と評価'
                     legend='同じレース内で高いほど上位、基準は50。馬連は「連対（2着以内）」、ワイド・三連複は「3着内」が目安。2着はちょうど2着。新馬は父・厩舎・騎手の関連実績。' if debut_view else '同じレース内で高いほど上位、基準は50。馬連は「連対（2着以内）」、ワイド・三連複は「3着内」が目安。2着はちょうど2着。着順の確率とは別の実績比較です。'
@@ -351,6 +357,7 @@ def render(d,json_name,results):
                     role_detail=role_detail.replace('新馬の4指標は空欄、市場参考は能力指数と分離。','単勝人気は4指標から独立した市場の参考値です。')
                 chip=f'<em class="ticket-horse">{E(buy_roles[h["number"]])}</em>' if main_ready and h['number'] in buy_roles else ''
                 legacy_html=f'<p>{ref_label} {E(score)} · 勝比較 {E(h["win"] if h["win"] is not None else "未算定")} / 圏内比較 {E(h["place"] if h["place"] is not None else "未算定")}</p>'
+                if authority=='nar' and role_view:legacy_html=''
                 if index_guide:
                     if h.get('score_method')=='market_reference':
                         legacy_html=''
@@ -377,6 +384,7 @@ def render(d,json_name,results):
     races=[{k:r[k] for k in ['race_uid','venue_key','venue','race','start_at','bet_plans']}|{'horses':[{k:h[k] for k in ['number','name','rank','status_at_snapshot']} for h in r['horses']]} for r in all_races]
     config=dict(authority=authority,date=d['date_jst'],version=d['forecast_version'],jsonFile=json_name,venues=d['venues'],races=races,budget=b,compact=True,storageNamespace=d.get('presentation',{}).get('storage_namespace',''))
     if buy_first:config['buyFirst']=True
+    if nar_live:config['narLive']=True
     if d.get('presentation',{}).get('live_trends'):
         config['liveTrends']=True
         config['fixedAt']=d['fixed_at']

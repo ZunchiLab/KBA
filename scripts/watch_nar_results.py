@@ -121,9 +121,12 @@ def run_worker(local=False, state_file=None):
             now, until, targets, allowed = meeting(config, local, deadline)
             if not allowed:
                 continue
-            starts = [datetime.fromisoformat(r['start_at']) for target in targets
-                      for r in json.loads((ROOT/target['forecast']).read_text(encoding='utf-8-sig'))['races']
-                      if r.get('venue_key', target['venue']) == target['venue']]
+            starts = []
+            for target in targets:
+                forecast = json.loads((ROOT/target['forecast']).read_text(encoding='utf-8-sig'))
+                lead = timedelta(minutes=90 if forecast.get('presentation', {}).get('nar_live') else 0)
+                starts.extend(datetime.fromisoformat(r['start_at'])-lead for r in forecast['races']
+                              if r.get('venue_key', target['venue']) == target['venue'])
             if starts and min(starts) > now:
                 delay = min(interval*60, max(1, (min(until, min(starts))-now).total_seconds()))
                 health(state_file, 'waiting_for_start', next_start_at=min(starts).isoformat())

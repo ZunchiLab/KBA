@@ -221,6 +221,11 @@ def update(target, now, force=False, refresh_status='manual_pending_workflow_per
                    refresh_interval_minutes=(refresh_interval or 10) if refresh_status in ('scheduled', 'continuous') else None,
                    refresh_status=refresh_status, races=results,
                    actual_purchase=None, note='結果専用データ。事前予想・価格・採否を変更しない。')
+    if forecast.get('presentation', {}).get('nar_live'):
+        from nar_live import update_live
+        payload.update(update_live(forecast, previous, now))
+        payload['updated_at'] = datetime.now(JST).isoformat(timespec='seconds')
+        payload['note'] = '着順・当日情報は別保存。固定した印・買い目は変更しない。'
     write_atomic(out, payload)
     render_snapshot(target, forecast, payload)
     counts = {status: sum(r['status'] == status for r in results) for status in ('confirmed', 'partial', 'pending', 'not_started', 'error', 'cancelled')}

@@ -6,7 +6,7 @@
   const nar=config.authority==='nar';
   const labels={turf:'芝',dirt:'ダート',hurdle:'障害'};
   const styleLabels=['逃げ','先行','差し','追込','未判定'];
-  const kinds={wide:'ワイド',quinella:'馬連',trio:'三連複'};
+  const kinds={wide:'ワイド',quinella:'馬連',trio:'三連複',trifecta:'三連単',exacta:'馬単'};
   const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+(head.includes('2着内期待比')&&/^\d+(?:\.\d+)?×/.test(String(v))?'<div style="height:4px;background:linear-gradient(to right,#e3e9e5 49%,#666 49%,#666 51%,#e3e9e5 51%)"><div style="height:4px;position:relative;margin-left:'+Math.min(50,parseFloat(v)*50)+'%;width:'+Math.min(50,Math.abs(parseFloat(v)-1)*50)+'%;background:'+(parseFloat(v)>=1?'#288365':'#b68f40')+'"></div></div>':head.includes('2着内率')&&/^\d+%$/.test(String(v))?'<div style="height:3px;background:#e4eae7"><div style="height:3px;background:#318167;width:'+parseInt(v,10)+'%"></div></div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const time=stamp=>stamp?stamp.slice(11,19)+' JST':'未確認';
@@ -150,9 +150,13 @@
       : c.ratio===null?'—':c.ratio.toFixed(2)+'× ('+c.hits.toFixed(1)+'/'+c.expected.toFixed(1)+')')];
   }
   function trend(race,feed){
-    const cutoff=Math.min(Date.now(),deadlineFor(race));
+    const liveNar=nar&&config.narLive;
+    const latest=feed?.market?.[String(race.race)]?.snapshots?.at(-1);
+    const cutoff=Math.min(Date.now(),liveNar?Math.min(Date.parse(race.start_at),Date.parse(latest?.official_start_at||race.start_at)):deadlineFor(race));
     const historical=nar?config.narTrendContext:null;
-    const selected=nar?(historical?.venues?.[race.venue_key]||[]).filter(rr=>rr.status==='confirmed'&&rr.race<race.race&&rr.surface===surface&&rr.going===race.going):
+    const going=liveNar?(latest?.going||race.going):race.going;
+    const selected=nar?(liveNar?feed?.trend_races||[]:historical?.venues?.[race.venue_key]||[]).filter(rr=>rr.status==='confirmed'&&rr.race<race.race&&rr.surface===surface&&rr.going===going
+      &&(!liveNar||Date.parse(rr.source?.retrieved_at)<=cutoff)):
       (feed?.races||[]).filter(rr=>rr.status==='confirmed'&&(rr.race??rr.race_no)<race.race
       &&Date.parse(rr.source?.retrieved_at||rr.source_checked_at)<=cutoff
       &&config.races.some(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no)&&r.surface===surface));
@@ -176,8 +180,8 @@
     const buttons='<div class="live-surface">'+Object.entries(labels).filter(([k])=>nar?k===race.surface:k!=='hurdle'||race.surface==='hurdle').map(([k,v])=>'<button type="button" data-live-surface="'+k+'" aria-pressed="'+(surface===k)+'">'+v+'</button>').join('')+'</div>';
     const metrics='<div class="live-surface"><button type="button" data-trend-metric="adjusted" aria-pressed="'+(trendMetric==='adjusted')+'">頭数調整</button><button type="button" data-trend-metric="rate" aria-pressed="'+(trendMetric==='rate')+'">実績率</button></div>';
     const modes='<div class="live-surface">'+[['near','今回距離の推定'],['exact','同距離'],['all','全距離']].map(([k,v])=>'<button type="button" data-trend-distance="'+k+'" aria-pressed="'+(distanceMode===k)+'">'+v+'</button>').join('')+'</div>';
-    const reference=nar&&historical?'<p class="live-small">予想固定後に追加した参考集計。対象レースより前の公式結果のみ。出典 '+(historical.venues[race.venue_key]||[]).filter(r=>used.some(u=>u.no===r.race)).map(r=>'<a href="'+esc(r.source.url)+'">'+r.race+'R</a>').join('・')+'</p>':'';
-    const note='<p class="live-small">'+esc(race.venue)+' '+labels[surface]+' '+(nar?esc(race.going)+' ':'')+esc(race.distance)+'m　使用 '+used.length+'R・延べ'+rows.length+'頭 / 確認 '+time(nar?historical?.checked_at:feed?.updated_at)+'</p><p class="live-small">'+used.map(r=>r.no+'R '+r.distance+'m ×'+r.weight.toFixed(2)).join(' ／ ')+'</p>'+reference;
+    const reference=nar&&used.length?'<p class="live-small">'+(liveNar?'発走時刻より前に取得した公式確定結果。':'予想固定後に追加した参考集計。')+' 出典 '+selected.filter(r=>used.some(u=>u.no===r.race)).map(r=>'<a href="'+esc(r.source.url)+'">'+r.race+'R</a>').join('・')+'</p>':'';
+    const note='<p class="live-small">'+esc(race.venue)+' '+labels[surface]+' '+(nar?esc(going)+' ':'')+esc(race.distance)+'m　使用 '+used.length+'R・延べ'+rows.length+'頭 / 確認 '+time(nar&&!liveNar?historical?.checked_at:feed?.updated_at)+'</p><p class="live-small">'+used.map(r=>r.no+'R '+r.distance+'m ×'+r.weight.toFixed(2)).join(' ／ ')+'</p>'+reference;
     if(!used.length)return buttons+modes+metrics+note+'<p>この距離・馬場条件で利用できる確定結果はありません。</p>';
     const head=trendMetric==='rate'?['区分','出走','1着率','2着内率','3着内率']:['区分','出走','1着期待比','2着内期待比','3着内期待比'];
     const trendTable=(data)=>table(head,data);
@@ -200,6 +204,7 @@
     if(race)button.closest('.live-panel').innerHTML=trend(race,feeds[race.venue_key]);
   });
   function market(race,feed,history=false){
+    if(nar&&config.narLive)return narMarket(race,feed,history);
     if(nar){
       const plan=race.bet_plans.find(p=>p.selected_for_example);
       const tickets=(plan?.tickets||[]).map(t=>[t.numbers.join('−'),t.price.raw,t.minimum_odds,t.snapshot_label]);
@@ -237,6 +242,57 @@
     return summary+main+(cautions.length?'<p>変更確認：'+esc(cautions.join(' / '))+(final?'。印・組合せは確定済み。取消対象は見送り。':'。印・買い目の再評価が必要です。')+'</p>':'')+
       '<h3>全頭の単勝推移</h3>'+table(['馬番・馬名','朝','最新','馬体重'],rows);
   }
+  function narCheck(race,feed){
+    const record=feed?.market?.[String(race.race)];
+    const snaps=record?.snapshots||[];
+    const latest=snaps.at(-1);
+    const now=Date.now();
+    const start=Math.min(Date.parse(race.start_at),Date.parse(latest?.official_start_at||race.start_at));
+    const plans=race.bet_plans.filter(p=>p.selected_for_example);
+    const tickets=latest?.tickets||[];
+    const retired=new Set((latest?.runners||[]).filter(h=>h.status!=='出走').map(h=>h.number));
+    const recent=stamp=>Boolean(stamp&&now-Date.parse(stamp)>=0&&now-Date.parse(stamp)<=12*60000);
+    const fresh=Boolean(latest&&!record.error&&recent(latest.checked_at)&&recent(latest.official_price_at));
+    const changes=(latest?.runners||[]).filter(h=>h.change||h.status!=='出走');
+    const conditionChanged=Boolean(latest?.going&&race.going&&latest.going!==race.going);
+    const changed=new Set(changes.map(h=>h.number));
+    const passing=t=>recent(t.official_price_at)&&t.lower!==null&&t.lower>=t.minimum&&!t.numbers.some(n=>retired.has(n)||changed.has(n));
+    const checked=plans.map(p=>{
+      const own=tickets.filter(t=>t.plan_id===p.plan_id);
+      const count=own.filter(passing).length;
+      return {plan:p, count, eligible:p.price_rule==='individual'?count>0:count===p.tickets.length&&count>0};
+    });
+    const eligible=fresh&&!conditionChanged?checked.find(p=>p.eligible):null;
+    const status=now>=start?'発走済み':!plans.length?'本線なし':!fresh?'直前価格の取得待ち・要確認':conditionChanged?'馬場状態変更・要再確認':eligible?eligible.count+'/'+eligible.plan.tickets.length+'点の価格条件を達成':'価格未達・未取得・出走変更を確認';
+    return {record,snaps,latest,tickets,changes,ready:Boolean(eligible&&now<start),status};
+  }
+  function narMarket(race,feed,history){
+    const {record,snaps,latest,tickets,changes,status}=narCheck(race,feed);
+    const summary='<p class="live-small">取得 '+time(latest?.checked_at)+' / '+esc(latest?.page_time||'公式価格未取得')+(record?.error?' / 一部の取得に失敗':'')+'</p>';
+    if(history)return summary+'<h3>発走前の取得履歴</h3>'+table(['取得','出走変更','本線価格'],[...snaps].reverse().map(s=>[time(s.checked_at),s.runners.filter(h=>h.change||h.status!=='出走').map(h=>h.number+' '+(h.change||h.status)).join(' / '),s.tickets.map(t=>t.numbers.join('-')+' '+(t.lower??'未取得')).join(' / ')]));
+    const rows=race.horses.map(h=>{
+      const fresh=latest?.runners.find(x=>x.number===h.number);
+      return [horseName(race,h.number),h.win,fresh?.status==='出走'?fresh.win:fresh?.status,fresh?.jockey||h.jockey,fresh?.body||h.body];
+    });
+    return summary+'<h3>本線の価格条件</h3><p>'+esc(status)+'</p>'+(tickets.length?table(['組合せ','最新価格','必要下限'],tickets.map(t=>[(kinds[t.kind]||t.kind)+' '+t.numbers.join(t.kind==='exacta'||t.kind==='trifecta'?'→':'−'),t.lower===null?'未取得':t.lower===t.upper?t.lower:t.lower+'〜'+t.upper,t.minimum])):'')+
+      (changes.length?'<p>出走変更 '+esc(changes.map(h=>h.number+'番 '+(h.change||h.status)).join(' ／ '))+'</p>':'')+'<h3>全頭の単勝・騎手・馬体重</h3>'+table(['馬番・馬名','固定','最新','騎手','馬体重'],rows);
+  }
+  function renderNarCheck(race,body,feed){
+    const {latest,ready,status}=narCheck(race,feed);
+    const target=body.querySelector('.live-revision');
+    const card=body.closest('.race');
+    const badge=card.querySelector('.decision-badge');
+    card.dataset.bets=String(ready);
+    if(badge){badge.textContent=status;badge.classList.toggle('buy',ready);badge.classList.toggle('skip',!ready);}
+    const compared=(latest?.runners||[]).filter(h=>h.status==='出走'&&h.win>0).map(h=>[h,race.horses.find(r=>r.number===h.number)]).filter(([,r])=>r?.win>0);
+    const before=compared.reduce((sum,[,r])=>sum+1/r.win,0);
+    const after=compared.reduce((sum,[h])=>sum+1/h.win,0);
+    const movers=compared.length>=4?compared.map(([h,r])=>[r,r.win/h.win*before/after-1]).filter(([,diff])=>Math.abs(diff)>=.25).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3):[];
+    const sample=(feed?.trend_races||[]).filter(r=>r.race<race.race&&r.surface===race.surface&&r.going===(latest?.going||race.going)&&r.distance===race.distance&&Date.parse(r.source?.retrieved_at)<=Math.min(Date.now(),Date.parse(race.start_at),Date.parse(latest?.official_start_at||race.start_at)));
+    const moves=movers.length?'<p>保存時から相対的な支持が動いた馬 '+esc(movers.map(([h,d])=>h.number+'番 '+(d>0?'+':'')+Math.round(d*100)+'%').join(' ／ '))+'</p>':'';
+    target.hidden=false;
+    target.innerHTML='<div class="live-revision-title"><b>当日の価格・出走確認</b><small>'+time(latest?.checked_at)+'</small></div><p>'+esc(status)+'</p>'+moves+'<p class="live-small">同じ距離・馬場状態の確定 '+sample.length+'R。枠・脚質の内訳は「馬場・騎手」で確認できます。印・買い目は発走前に保存した版です。</p>';
+  }
   function render(){
     const race=current();
     if(!race)return;
@@ -247,6 +303,7 @@
       if(!body?.querySelector('.live-nav'))continue;
       const panel=body.querySelector('.live-panel');
       if(!nar)renderRevision(r,body,feeds[r.venue_key]);
+      else if(config.narLive)renderNarCheck(r,body,feeds[r.venue_key]);
       const visible=r.race_uid===activeRace&&view!=='prediction';
       body.classList.toggle('live-mode',visible);
       panel.hidden=!visible;

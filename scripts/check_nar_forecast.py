@@ -1,8 +1,38 @@
 """Check future NAR publication records; this does not predict outcomes."""
 from argparse import ArgumentParser
+from copy import deepcopy
 from datetime import datetime
 import json, math
 from nar_display import ordinal_score
+from nar_role_indices import VERSION, apply_document
+
+
+def audit_roles(data):
+    by_time = {}
+    fixed = datetime.fromisoformat(data['fixed_at'])
+    for race in data['races']:
+        stamp = race['horses'][0].get('role_indices', {}).get('computed_at') if race['horses'] else None
+        if not stamp:
+            yield race['race_uid']+': 4役割指数と計算時刻が必要です。'
+            continue
+        try:
+            if datetime.fromisoformat(stamp)>fixed:
+                raise ValueError('固定時刻より後に計算されています')
+        except (TypeError, ValueError) as error:
+            yield race['race_uid']+': '+str(error)
+            continue
+        by_time.setdefault(stamp, []).append(race)
+    for stamp, races in by_time.items():
+        expected = deepcopy(dict(data, races=races))
+        try:
+            apply_document(expected, computed_at=stamp)
+        except (TypeError, ValueError, KeyError) as error:
+            yield '4役割指数の入力を再現できません: '+str(error)
+            continue
+        for actual_race, expected_race in zip(races, expected['races']):
+            for actual, calculated in zip(actual_race['horses'], expected_race['horses']):
+                if actual.get('role_indices') != calculated['role_indices']:
+                    yield f'{actual_race["race_uid"]}/{actual["number"]}: {VERSION} の4値・根拠走・時刻を再現できません。'
 
 def audit(data):
     findings=[]
@@ -12,6 +42,10 @@ def audit(data):
         return findings  # Preserve historical forecasts under their original contract.
     if data.get('presentation',{}).get('layout')!='compact-v1':
         findings.append('次回の地方HTMLはJRA共通のcompact-v1を指定してください。')
+    if data.get('date_jst','') >= '2026-11-30' or data.get('presentation',{}).get('nar_live'):
+        if not data.get('presentation',{}).get('nar_live') or not data.get('presentation',{}).get('live_trends'):
+            findings.append('地方の当日オッズ・馬場傾向の表示を有効にしてください。')
+        findings.extend(audit_roles(data))
     for race in data.get('races',[]):
         uid=race['race_uid']
         if datetime.fromisoformat(data['fixed_at'])>=datetime.fromisoformat(race['start_at']):

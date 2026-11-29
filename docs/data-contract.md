@@ -212,6 +212,10 @@ JRAの `tierce` は三連単、地方の旧 `refunds` は**払戻金**。名称�
 
 ## 2026-10-18追加：地方の指数と共通compact表示
 
+2026-11-30以降の新規地方では `presentation.nar_live` と `presentation.live_trends` を有効にし、`horses[].role_indices` に `nar-role-relative-v1` を保存する。`first/second/top2/top3` の `value`（資料不足・対象外はnull）、`computed_at`、`input_cutoff_at`、`source`、`source_refs`、`components`（根拠走ID・日付・着順・頭数・着差・距離・馬場・級原文・重み・役割別寄与）、`omitted_runs`、`reliability_weight`、`method`、`reason` を記録する。`check_nar_forecast.py --strict` が発走前の計算時点と4値・根拠の再現を確認。従来の `score`、印、予想順位と別項目。
+
+可変のNAR結果JSONは `races`（予想対象の着順・払戻）を維持し、`market[レース番号].snapshots` と `trend_races` を任意追加する。価格記録は取得・公式表示時刻、競走条件、全頭の単勝・状態・騎手・馬体重、本線の券種と組合せ別価格・下限・取得元を含む。`trend_races` は予想対象外の先行レースも含み、取得時刻が対象発走より前の公式確定結果だけを当日傾向に使う。これらの取得内容を固定JSONへ逆流させない。
+
 10/19以降の新規地方は `presentation.layout: compact-v1` を必須とする。`default_race_mode: single`・`details_collapsed: true` を基本とし、JRA共通の描画・操作を利用。旧地方schema_version:1の結果は表示アダプターで変換し、原本を書き換えない。枠連複→枠連、馬連複→馬連、馬連単→馬単、枠連単→枠単の名称対応は、番号種別と着順指定を保持する。
 
 - 総合印・`rank`は比較上の評価順位。`score`と独立し、順位から等間隔に変換した数値を能力指数へ用いない。
