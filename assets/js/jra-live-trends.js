@@ -7,7 +7,7 @@
   const styleLabels=['逃げ','先行','差し','追込','未判定'];
   const kinds={wide:'ワイド',quinella:'馬連',trio:'三連複'};
   const esc=value=>String(value??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+(head.includes('2着内率')&&/^\d+%$/.test(String(v))?'<div style="height:3px;background:#e4eae7"><div style="height:3px;background:#318167;width:'+parseInt(v,10)+'%"></div></div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const table=(head,rows)=>'<table><thead><tr>'+head.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+(head.includes('2着内期待比')&&/^\d+(?:\.\d+)?×/.test(String(v))?'<div style="height:4px;background:linear-gradient(to right,#e3e9e5 49%,#666 49%,#666 51%,#e3e9e5 51%)"><div style="height:4px;position:relative;margin-left:'+Math.min(50,parseFloat(v)*50)+'%;width:'+Math.min(50,Math.abs(parseFloat(v)-1)*50)+'%;background:'+(parseFloat(v)>=1?'#288365':'#b68f40')+'"></div></div>':head.includes('2着内率')&&/^\d+%$/.test(String(v))?'<div style="height:3px;background:#e4eae7"><div style="height:3px;background:#318167;width:'+parseInt(v,10)+'%"></div></div>':'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
   const time=stamp=>stamp?stamp.slice(11,19)+' JST':'未確認';
   const deadlineFor=race=>Date.parse(race.start_at)-6*60000;
   const deadlineText=race=>new Date(deadlineFor(race)).toLocaleTimeString('ja-JP',{timeZone:'Asia/Tokyo',hour:'2-digit',minute:'2-digit',hour12:false});
@@ -130,38 +130,59 @@
   function current(){
     return config.races.find(r=>'#'+r.race_uid===location.hash)||config.races.find(r=>!document.getElementById(r.race_uid).hidden);
   }
-  function stats(label,rows) {
-    const placed=rows.filter(h=>Number.isInteger(h.finish)&&h.finish<=3);
-    const rate=n=>rows.length?(100*n/rows.length).toFixed(0)+'%':'—';return [label,rows.length,rate(rows.filter(h=>h.finish===1).length),rate(rows.filter(h=>Number.isInteger(h.finish)&&h.finish<=2).length),rate(placed.length)];
+  let trendMetric='adjusted';
+  function trendStats(label,rows) {
+    const counts=[1,2,3].map(k=>{
+      const hits=rows.filter(h=>Number.isInteger(h.finish)&&h.finish>=1&&h.finish<=k).length;
+      const expected=rows.reduce((sum,h)=>sum+h.expected[k-1],0);
+      const ratio=expected>0?(hits+3)/(expected+3):null;
+      return {hits,expected,ratio,rate:rows.length?hits/rows.length:null};
+    });
+    return [label,rows.length,...counts.map(c=>trendMetric==='rate'
+      ? c.rate===null?'—':(100*c.rate).toFixed(0)+'%'
+      : c.ratio===null?'—':c.ratio.toFixed(2)+'× ('+c.hits+'/'+c.expected.toFixed(1)+')')];
   }
   function trend(race,feed){
-    const selected=(feed?.races||[]).filter(rr=>rr.status==='confirmed'&&(rr.race??rr.race_no)<race.race&&config.races.some(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no)&&r.surface===surface));
+    const cutoff=Math.min(Date.now(),deadlineFor(race));
+    const selected=(feed?.races||[]).filter(rr=>rr.status==='confirmed'&&(rr.race??rr.race_no)<race.race
+      &&Date.parse(rr.source?.retrieved_at||rr.source_checked_at)<=cutoff
+      &&config.races.some(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no)&&r.surface===surface));
     const rows=[];
     for(const rr of selected){
       const original=config.races.find(r=>r.venue_key===race.venue_key&&r.race===(rr.race??rr.race_no));
       const started=rr.rows.filter(h=>!['withdrawn','excluded'].includes(h.runner_status)&&!['取消','除外'].includes(h.finish));
+      if(!started.length)continue;
+      const expected=[1,2,3].map(k=>started.filter(h=>Number.isInteger(h.finish)&&h.finish>=1&&h.finish<=k).length/started.length);
       for(const row of started){
         const horse=original.horses.find(h=>h.number===row.number);
         const first=row.corners?.[0];
-        const position=Number.isInteger(first)?(first-1)/Math.max(1,started.length-1):null;
+        const position=Number.isInteger(first)&&first>=1&&first<=started.length?(first-1)/Math.max(1,started.length-1):null;
         const style=position===null?4:first===1?0:position<=.38?1:position<=.7?2:3;
-        rows.push({...row,frame:row.frame??horse?.frame,style,pop:Number(row.final_popularity)||null,jockey:row.jockey||null});
+        rows.push({...row,frame:row.frame??horse?.frame,style,pop:Number(row.final_popularity)||null,jockey:(row.jockey||'').replace(/\s/g,''),expected});
       }
     }
     const buttons='<div class="live-surface">'+Object.entries(labels).filter(([k])=>k!=='hurdle'||race.surface==='hurdle').map(([k,v])=>'<button type="button" data-live-surface="'+k+'" aria-pressed="'+(surface===k)+'">'+v+'</button>').join('')+'</div>';
+    const metrics='<div class="live-surface"><button type="button" data-trend-metric="adjusted" aria-pressed="'+(trendMetric==='adjusted')+'">頭数調整</button><button type="button" data-trend-metric="rate" aria-pressed="'+(trendMetric==='rate')+'">実績率</button></div>';
     const note='<p class="live-small">'+esc(race.venue)+' '+labels[surface]+'　確定 '+selected.length+'R・延べ'+rows.length+'頭 / 保存 '+time(feed?.updated_at)+'</p>';
     if(!selected.length)return buttons+note+'<p>まだ該当条件の確定結果はありません。</p>';
-    const head=['区分','出走','1着率','2着内率','3着内率'];
-    const frames=Array.from({length:8},(_,i)=>stats((i+1)+'枠',rows.filter(h=>h.frame===i+1)));
+    const head=trendMetric==='rate'?['区分','出走','1着率','2着内率','3着内率']:['区分','出走','1着期待比','2着内期待比','3着内期待比'];
+    const trendTable=(data)=>table(head,data);
+    const frames=Array.from({length:8},(_,i)=>trendStats((i+1)+'枠',rows.filter(h=>h.frame===i+1)));
     const frameMissing=rows.filter(h=>!h.frame);
-    if(frameMissing.length)frames.push(stats('枠不明',frameMissing));
-    const jockeys=[...new Set(race.horses.filter(h=>!['withdrawn','excluded'].includes(h.status_at_snapshot)).map(h=>h.jockey).filter(Boolean))].map(name=>stats(name,rows.filter(h=>h.jockey===name))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'));
-    return buttons+note+'<h3>脚質別</h3>'+table(head,styleLabels.map((label,i)=>stats(label,rows.filter(h=>h.style===i))))+
-      '<details><summary>脚質の分類</summary><p>実際の最初の通過順位。1番手を逃げ、残りは頭数に対する位置の比率で先行・差し・追込へ分ける推定です。通過順のない馬は未判定。</p></details>'+
-      '<h3>枠の傾向</h3>'+table(head,[stats('内 1〜4',rows.filter(h=>h.frame>=1&&h.frame<=4)),stats('外 5〜8',rows.filter(h=>h.frame>=5&&h.frame<=8))])+
-      '<details><summary>1〜8枠の内訳を見る</summary>'+table(head,frames)+'</details><h3>騎手別（'+labels[surface]+'）</h3>'+table(head,jockeys)+
-      '<p class="live-small">距離・級の異なる当日レースを含みます。資料量と人気帯を確認した場合だけ試験的な順位補正を行います。</p>';
+    if(frameMissing.length)frames.push(trendStats('枠不明',frameMissing));
+    const jockeys=[...new Set(race.horses.filter(h=>!['withdrawn','excluded'].includes(h.status_at_snapshot)).map(h=>(h.jockey||'').replace(/\s/g,'')).filter(Boolean))].map(name=>trendStats(name,rows.filter(h=>h.jockey===name))).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'ja'));
+    return buttons+metrics+note+'<p class="live-small">1.00×＝頭数から期待される水準。括弧内は実績頭数／期待頭数。小標本は (実績＋3)/(期待＋3) で1に寄せる。人気・距離・級は未調整。'+(selected.length<3?' 同馬場3R未満のため参考。':'')+'</p><h3>脚質別</h3>'+trendTable(styleLabels.map((label,i)=>trendStats(label,rows.filter(h=>h.style===i))))+
+      '<details><summary>脚質の分類</summary><p>実際の初回通過順位による分類。発走前に想定する脚質とは異なる場合があります。通過順のない馬は未判定。</p></details>'+
+      '<h3>枠の傾向</h3>'+trendTable([trendStats('内 1〜4',rows.filter(h=>h.frame>=1&&h.frame<=4)),trendStats('外 5〜8',rows.filter(h=>h.frame>=5&&h.frame<=8))])+
+      '<h3>1〜8枠</h3>'+trendTable(frames)+'<h3>出走騎手別（'+labels[surface]+'）</h3>'+trendTable(jockeys);
   }
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('[data-trend-metric]');
+    if(!button)return;
+    trendMetric=button.dataset.trendMetric;
+    const race=current();
+    if(race)button.closest('.live-panel').innerHTML=trend(race,feeds[race.venue_key]);
+  });
   function market(race,feed,history=false){
     const record=feed?.market?.[String(race.race)];
     const final=record?.final;

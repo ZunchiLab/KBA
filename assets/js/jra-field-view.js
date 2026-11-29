@@ -29,6 +29,7 @@
   const th=e.target.closest('.live-panel th');if(!th)return;
   const t=th.closest('table'),i=th.cellIndex,dir=th.dataset.desc==='yes'?1:-1;th.dataset.desc=dir===1?'no':'yes';
   const val=row=>row.cells[i].textContent;
-  const rows=[...t.tBodies[0].rows];rows.sort((a,b)=>{const x=parseFloat(val(a)),y=parseFloat(val(b));return dir*(Number.isFinite(x)&&Number.isFinite(y)?x-y:val(a).localeCompare(val(b),'ja',{numeric:true}))}).forEach(row=>t.tBodies[0].append(row));
+  const rows=[...t.tBodies[0].rows];rows.sort((a,b)=>{const x=parseFloat(val(a)),y=parseFloat(val(b));if(i>0&&Number.isFinite(x)!==Number.isFinite(y))return Number(!Number.isFinite(x))-Number(!Number.isFinite(y));return dir*(Number.isFinite(x)&&Number.isFinite(y)?x-y:val(a).localeCompare(val(b),'ja',{numeric:true}))}).forEach(row=>t.tBodies[0].append(row));
  });
 })();
+
