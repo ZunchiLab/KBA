@@ -233,7 +233,9 @@ def render(d,json_name,results):
                     title=plan['type'] if plan else '参考ワイド'
                     star='★ ' if plan and plan['kind']=='quinella' and a['confidence']=='3/5' else ''
                     text=' ／ '.join('－'.join(map(str,t)) for t in combos)
-                    parts.append(f'<section class="field-pick" data-star="{bool(star)}"><small>朝版 · 材料評価 {E({"3/5":"B","2/5":"B","1/5":"C"}.get(a["confidence"],"A"))}</small><h3>{star}{title}流し　{text}</h3><p>{len(combos)}点・計{100*len(combos)}円例　{E(a["win_view"])}</p></section>')
+                    edition = '発走前版' if authority == 'nar' and d.get('phase') == 'remaining_races' else '朝版'
+                    method_label = '流し' if len(combos) > 1 else ''
+                    parts.append(f'<section class="field-pick" data-star="{bool(star)}"><small>{edition} · 材料評価 {E({"3/5":"B","2/5":"B","1/5":"C"}.get(a["confidence"],"A"))}</small><h3>{star}{title}{method_label}　{text}</h3><p>{len(combos)}点・計{100*len(combos)}円例　{E(a["win_view"])}</p></section>')
                     holes=[h for h in r['horses'] if h.get('rank') in (1,2,3) and h.get('hole_candidate') and h['number'] in {n for pair in combos for n in pair} and h.get('status_at_snapshot')=='declared']
                     if holes and plan:
                         horse=min(holes,key=lambda h:h['rank'])
