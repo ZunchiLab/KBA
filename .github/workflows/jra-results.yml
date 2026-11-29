@@ -18,10 +18,10 @@ on:
       - assets/js/jra-race-simulation.js
       - data/results/jra-targets.json
   workflow_dispatch:
-  # November 29 meeting; an active job polls every two minutes.
+  # November 30 meeting; an active job polls every two minutes.
   # Hourly backups resume after a hosted runner's six-hour lifetime.
   schedule:
-    - cron: '7 0-8 29 11 *'
+    - cron: '7 0-8 30 11 *'
 
 permissions:
   contents: write
