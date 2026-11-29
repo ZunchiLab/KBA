@@ -232,7 +232,7 @@ def render(d,json_name,results):
                 combos=[t['numbers'] for t in plan['tickets']] if plan else example.get('tickets',[])
                 if combos:
                     title=plan['type'] if plan else '参考ワイド'
-                    star='★ ' if plan and plan['kind']=='quinella' and a['confidence']=='3/5' else ''
+                    star='★ ' if authority=='jra' and plan and plan['kind']=='quinella' and a['confidence']=='3/5' else ''
                     text=' ／ '.join('－'.join(map(str,t)) for t in combos)
                     edition = '発走前版' if authority == 'nar' and d.get('phase') == 'remaining_races' else '朝版'
                     method_label = '流し' if len(combos) > 1 else ''

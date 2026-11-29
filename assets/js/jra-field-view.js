@@ -21,9 +21,13 @@
    const b=document.createElement('button');b.textContent=label;bar.append(b);
    b.onclick=()=>{const reverse=b.dataset.asc==='true';for(const x of bar.children){x.dataset.asc='false';x.setAttribute('aria-pressed','false')}b.setAttribute('aria-pressed','true');b.dataset.asc=String(!reverse);
     const list=card.querySelector('.all-horses');
-    if(key==='jockey'||key==='name'){const lookup=new Map(race.horses.map(h=>[h.number,h[key]]));[...list.children].sort((a,b)=>String(lookup.get(+a.dataset.number)).localeCompare(String(lookup.get(+b.dataset.number)),'ja')).forEach(x=>list.append(x))}
+    if(key==='jockey'||key==='name'){const lookup=new Map(race.horses.map(h=>[h.number,h[key]]));[...list.children].sort((a,b)=>String(lookup.get(+a.dataset.number)||'').localeCompare(String(lookup.get(+b.dataset.number)||''),'ja')).forEach(x=>list.append(x))}
     else{select.value=key;select.dispatchEvent(new Event('change'))}
-    if(reverse)[...list.children].reverse().forEach(x=>list.append(x));
+    const rows=[...list.children];
+    const active=rows.filter(x=>x.dataset.inactive!=='true');
+    const inactive=rows.filter(x=>x.dataset.inactive==='true');
+    if(reverse)active.reverse();
+    for(const row of [...active,...inactive])list.append(row);
    };
   }
  }
