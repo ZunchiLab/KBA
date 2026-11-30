@@ -19,7 +19,7 @@ on:
       - data/results/jra-targets.json
   workflow_dispatch:
   # November 30 meeting; an active job polls every two minutes.
-  # Hourly backups resume after a hosted runner's six-hour lifetime.
+  # A bounded worker dispatches its successor before the hosted-runner limit; cron is a backup.
   schedule:
     - cron: '7 0-8 30 11 *'
 
@@ -32,6 +32,9 @@ concurrency:
 
 jobs:
   update:
+    permissions:
+      contents: write
+      actions: write
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
@@ -61,5 +64,20 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          python3 -u scripts/watch_jra_results.py --publish --state-file .git/jra-results-cloud.health.json
+          python3 -u scripts/watch_jra_results.py --publish --max-runtime-minutes 300 --state-file .git/jra-results-cloud.health.json
+      - name: Continue collection before hosted runner expires
+        if: steps.meeting.outputs.active == 'true' && success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from watch_jra_results import meeting_active, saved_complete
+          config=json.loads(Path('data/results/jra-targets.json').read_text())
+          if meeting_active(config) and not saved_complete(config):
+              subprocess.run(['gh','workflow','run','jra-results.yml','--ref','main'],check=True)
+          PY
+
 

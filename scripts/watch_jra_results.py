@@ -171,19 +171,21 @@ def state_path(args,config):
 
 def run(args):
     config=load_config(args);state=state_path(args,config);until=datetime.fromisoformat(config['active_until'])
-    while meeting_active(config):
+    budget=getattr(args,'max_runtime_minutes',None)
+    stop_run=time.monotonic()+budget*60 if budget else float('inf')
+    while meeting_active(config) and time.monotonic()<stop_run:
         try:
             complete,changed=update(config,args.recheck)
             if args.publish:publish(config)
             atomic(state,dict(at=now(),state='complete' if complete else 'waiting_or_collecting',pid=os.getpid(),last_cycle_ok=True,changed=changed,stop_at=config['active_until']))
             print(now(),'complete',complete,'changed',len(changed),flush=True)
             if complete or args.once:return
-            time.sleep(min(120,max(1,(until-datetime.now(JST)).total_seconds())))
+            time.sleep(max(0,min(120,(until-datetime.now(JST)).total_seconds(),stop_run-time.monotonic())))
         except Exception as e:
             atomic(state,dict(at=now(),state='retrying',pid=os.getpid(),error=str(e),stop_at=config['active_until']));print(now(),str(e),flush=True)
             if args.once:raise
-            time.sleep(15)
-    atomic(state,dict(at=now(),state='stopped_outside_meeting',pid=os.getpid(),stop_at=config['active_until']))
+            time.sleep(max(0,min(15,stop_run-time.monotonic())))
+    atomic(state,dict(at=now(),state='handoff_due' if meeting_active(config) else 'stopped_outside_meeting',pid=os.getpid(),stop_at=config['active_until']))
 
 def saved_complete(config):
     text=(ROOT/config['forecast']).read_text(encoding='utf-8-sig').replace('\r\n','\n')
@@ -233,7 +235,8 @@ def lock():
         yield
     finally:f.close()
 def main():
-    ap=ArgumentParser();ap.add_argument('--config',default='data/results/jra-targets.json');mode=ap.add_mutually_exclusive_group();mode.add_argument('--once',action='store_true');mode.add_argument('--supervise',action='store_true');ap.add_argument('--publish',action='store_true');ap.add_argument('--recheck',action='store_true');ap.add_argument('--state-file');ap.add_argument('--worker',action='store_true',help=SUPPRESS);args=ap.parse_args()
+    ap=ArgumentParser();ap.add_argument('--config',default='data/results/jra-targets.json');mode=ap.add_mutually_exclusive_group();mode.add_argument('--once',action='store_true');mode.add_argument('--supervise',action='store_true');ap.add_argument('--publish',action='store_true');ap.add_argument('--recheck',action='store_true');ap.add_argument('--state-file');ap.add_argument('--max-runtime-minutes',type=int,help='Stop between cycles before hosted runner timeout');ap.add_argument('--worker',action='store_true',help=SUPPRESS);args=ap.parse_args()
+    if args.max_runtime_minutes is not None and args.max_runtime_minutes<=0:ap.error('--max-runtime-minutes must be positive')
     if args.worker:run(args)
     else:
         with lock():
