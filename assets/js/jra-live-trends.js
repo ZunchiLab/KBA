@@ -177,7 +177,7 @@
     if(toolbar){
       let note=body.querySelector('.inline-sim-note');
       if(!note){note=document.createElement('p');note.className='inline-sim-note';toolbar.after(note);}
-      note.textContent=result?'自動試行 1万回｜勝=1着・連=2着内・圏=3着内｜'+result.priceNote+' '+time(result.priceAt)+'｜未校正':'自動試行：資料不足';
+      note.textContent=result?'自動試行 1万回｜勝=1着・連=2着内・圏=3着内｜'+result.priceNote+' '+time(result.priceAt)+(result.statusNote.includes('前回確認')?'｜出走情報も前回確認':result.statusNote.includes('データなし')?'｜出走情報は朝版':'')+'｜未校正':'自動試行：資料不足';
     }
   }
   function renderRevision(race,body,feed){

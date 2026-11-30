@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict');
+require('../assets/js/jra-race-simulation.js');
+const E=global.KbaRaceSimulation;
+const race={race_uid:'fixture',race:1,start_at:'2026-12-05T10:00:00+09:00',horses:[1,2,3,4].map(number=>({number,win:10+number,status_at_snapshot:'declared',simulation:{first:50,top2:50,top3:50}}))};
+const fixed='2026-12-05T08:00:00+09:00',now=Date.parse('2026-12-05T09:55:00+09:00');
+const snap=(minute,prices,status=[])=>({checked_at:'2026-12-05T09:'+minute+':00+09:00',runners:prices.map((win,i)=>({number:i+1,win,status:status[i]||'出走'}))});
+const full=snap('30',[5,8,11,20]),partial=snap('40',[6,9]),missingPrice=snap('42',[null,9,11,20]),late=snap('55',[1,1,1,1]);
+const input=(...snapshots)=>E.inputs(race,{market:{1:{snapshots}}},fixed,null,'live','hybrid',now);
+let a=input(full,partial,late);assert.equal(a.priceAt,full.checked_at);assert.equal(a.runnerAt,full.checked_at);assert.match(a.statusNote,/前回確認/);
+a=input(full,missingPrice,late);assert.equal(a.priceAt,full.checked_at);assert.equal(a.runnerAt,missingPrice.checked_at);assert.equal(a.priceNote,'前回確認単勝');
+const cancelled=snap('43',[null,9,11,null],['出走','出走','出走','取消']);
+a=input(full,cancelled,late);assert.equal(a.horses.length,3);assert.equal(a.priceNote,'朝単勝へ代用');assert.equal(a.horses[0].win,11);
+const usable=snap('41',[6,9,11,null],['出走','出走','出走','取消']);
+a=input(full,usable,cancelled,late);assert.equal(a.horses.length,3);assert.equal(a.priceAt,usable.checked_at);assert.equal(a.horses[0].win,6);
+a=input(partial,late);assert.equal(a.horses.length,4);assert.equal(a.priceNote,'朝単勝へ代用');
+console.log('PASS full-field fallback, missing quotes, changed field, cutoff and cancellations');
