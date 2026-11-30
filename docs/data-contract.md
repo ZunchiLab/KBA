@@ -253,3 +253,6 @@ JRAの `tierce` は三連単、地方の旧 `refunds` は**払戻金**。名称�
 ## 2026-10-31 新馬の関連実績参考
 
 `horses[].role_indices.method: debut_cohort_reference`、`estimator_version: jra-debut-cohort-v1`。親のversionはjra-role-relative-v2を維持し、4項目のvalueとreference、本人runs=0、matched_starters、weighted_sample_mass、effective_runs、reliability_weight、training_status、missing、target_card_source、components（observation_id/date/name/horse_id/sire/trainer/jockey/surface/distance_m/field/finish/matched_features/weight/residuals/card_source/result_source）を保存。入力のコーパスSHAは別保存。`analysis.debut_index_review`へ使用定義・入力時点・市場未使用・調教未採点を記録。対象日以前の同種馬場・時点付き確定資料だけを使用。資料なしは理由付き50で差を作らず、指標順の利用不可として事後集計。取得済み市場を4項目へコピーしない。詳細[jra-debut-indices.md](jra-debut-indices.md)。
+
+## 2026-11-30 当日傾向ラベル
+既存のmarket.final.revision（ない場合は期限内保存revision）のhorse_evidence[].factors[]を利用。field=style/jockey/frame/sideかつweight>0の場合だけ表示。group, starts, races, placed, expected_placed, difference, weight, calculated_atを根拠にする。後発結果から遡及再計算しない。新しいデータ項目はない。

@@ -34,6 +34,58 @@
       return label+' '+f.group+' '+f.placed+'/'+f.starts+'頭、人気帯比較 '+(f.difference>=0?'+':'')+Math.round(f.difference*100)+'pt';
     }).join('／')||'近接候補の比較または取消による順位変化';
   }
+  // Display only the positive, actually saved pre-race correction factors.
+  // Do not recompute historical evidence from results published after the cutoff.
+  const trendFields={style:'脚質',jockey:'騎手',frame:'枠',side:'枠（内外）'};
+  function trendBadgeText(f){
+    return trendFields[f.field]+' '+(f.field==='frame'?f.group+'枠':f.group);
+  }
+  function positiveTrends(entry){
+    return (entry?.factors||[]).filter(f=>Object.hasOwn(trendFields,f.field)&&Number.isFinite(f.weight)&&f.weight>0);
+  }
+  function renderHorseTrends(horse,entry,revision,race){
+    horse.querySelector('.horse-trend-badges')?.remove();
+    const factors=positiveTrends(entry);
+    const label=horse.querySelector('.horse-label');
+    if(!label||!factors.length)return;
+    const chips=document.createElement('span');
+    chips.className='horse-trend-badges';
+    for(const f of factors){
+      const button=document.createElement('button');
+      button.type='button';button.className='horse-trend-chip';
+      button.textContent='＋'+trendBadgeText(f);
+      button.setAttribute('aria-label',trendBadgeText(f)+'の当日傾向の根拠を表示');
+      button.addEventListener('click',event=>{
+        event.preventDefault();event.stopPropagation();
+        let dialog=document.getElementById('horse-trend-dialog');
+        if(!dialog){
+          dialog=document.createElement('dialog');dialog.id='horse-trend-dialog';
+          dialog.className='horse-trend-dialog';
+          document.body.append(dialog);
+        }
+        const diff=Number(f.difference);
+        const expected=Number(f.expected_placed);
+        const title=horseName(race,entry.number)+' ／ '+trendBadgeText(f);
+        dialog.innerHTML='<h3>'+esc(title)+'</h3><p><b>予想の順位補正に使用したプラス材料</b></p>'+
+          '<dl><dt>同場・同馬場の対象</dt><dd>'+esc(revision.same_surface_results?.length)+'R（対象グループ '+esc(f.races)+'R）</dd>'+
+          '<dt>3着内</dt><dd>'+esc(f.placed)+' / '+esc(f.starts)+'頭</dd>'+
+          '<dt>人気帯からの期待頭数</dt><dd>'+esc(Number.isFinite(expected)?expected.toFixed(2):'未確認')+'頭</dd>'+
+          '<dt>期待との差</dt><dd>'+esc(Number.isFinite(diff)?(diff*100).toFixed(1):'未確認')+'ポイント</dd>'+
+          '<dt>順位比較の補正</dt><dd>+'+esc(f.weight)+'（確率ではありません）</dd>'+
+          '<dt>予想データ時刻</dt><dd>'+esc(time(revision.calculated_at))+'</dd></dl>'+
+          '<p class="live-small">同場・同じ芝/ダートの発走前確定結果を人気帯（上位3人気／その他）で比較。距離・級・馬場状態は未調整。少数標本の試験補正で、的中向上は未検証。</p>'+
+          '<form method="dialog"><button type="submit">閉じる</button></form>';
+        if(!dialog.open)dialog.showModal();
+      });
+      chips.append(button);
+    }
+    label.append(chips);
+  }
+  if(!nar){
+    const css=document.createElement('style');
+    css.textContent='.horse-trend-badges{display:flex;gap:3px;flex-wrap:wrap;margin-top:3px}.horse-trend-chip{border:1px solid #b8d9c4;background:#eaf5ed;color:#23613e;border-radius:5px;padding:2px 5px;font-size:.68rem;line-height:1.35;white-space:normal;text-align:left;cursor:pointer}.horse-trend-dialog{width:min(90vw,420px);max-height:80vh;overflow:auto;border:1px solid #b8d9c4;border-radius:12px;padding:16px;color:#20372a;background:#fff}.horse-trend-dialog::backdrop{background:#0006}.horse-trend-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.horse-trend-dialog dt{font-weight:bold}.horse-trend-dialog dd{margin:0}.horse-trend-dialog form button{width:100%;min-height:42px}.horse-trend-dialog h3{margin-top:0}';
+    document.head.append(css);
+  }
   function renderRevision(race,body,feed){
     const target=body.querySelector('.live-revision');
     if(!target)return;
@@ -48,6 +100,7 @@
     target.classList.toggle('live-final',Boolean(final));
     const revision=revisionFor(race,feed);
     if(!revision){
+      body.querySelectorAll('.horse-trend-badges').forEach(el=>el.remove());
       target.hidden=false;
       target.innerHTML='<div class="live-revision-title"><b>'+phase+'</b><small>朝版</small></div><p class="live-small">'+esc(schedule)+'</p>';
       if(awaitingFinal){
@@ -110,6 +163,7 @@
         if(sub)sub.textContent='直前情報で取消・除外';
       }
       horse.classList.toggle('live-rank-changed',changed.some(c=>c.number===n));
+      renderHorseTrends(horse,newRank>0?revision.horse_evidence?.find(e=>e.number===n):null,revision,race);
       const chip=horse.querySelector('.ticket-horse');
       if(chip&&!chip.textContent.startsWith('朝'))chip.textContent='朝 '+chip.textContent;
     }
