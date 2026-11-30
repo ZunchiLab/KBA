@@ -258,3 +258,5 @@ JRAの `tierce` は三連単、地方の旧 `refunds` は**払戻金**。名称�
 既存のmarket.final.revision（ない場合は期限内保存revision）のhorse_evidence[].factors[]を利用。field=style/jockey/frame/sideかつweight>0の場合だけ表示。group, starts, races, placed, expected_placed, difference, weight, calculated_atを根拠にする。後発結果から遡及再計算しない。新しいデータ項目はない。
 
 追記：参考ラベルは新規保存項目ではなく、期限内公式確定成績・朝版の脚質／枠／騎手（保存snapshotの騎手を優先）から表示時算出。対象区分2R以上、頭数補正期待比1.08以上。予想補正の保存値を優先し重複なし。前提の期限・入力時刻制限は維持。
+
+2026-11-30 単勝変動ラベル：朝版horses[].win / market_at と market[].snapshots[].runners[].win/status、checked_at の保存値を使用。新規保存項目なし。発走予定時刻を超えるスナップショットを除外、最新保存値のみ比較。価格の上昇・下落の方向を示し、支持確率の変動とは区別する。

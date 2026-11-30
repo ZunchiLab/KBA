@@ -79,6 +79,41 @@
       });
     };
   }
+  function oddsSnapshot(race,feed,now=Date.now()){
+    const cutoff=Math.min(now,Date.parse(race.start_at));
+    return (feed?.market?.[String(race.race)]?.snapshots||[]).filter(s=>Number.isFinite(Date.parse(s.checked_at))&&Date.parse(s.checked_at)<=cutoff)
+      .slice().sort((a,b)=>Date.parse(a.checked_at)-Date.parse(b.checked_at)).at(-1);
+  }
+  function oddsChange(horse,snapshot){
+    const fresh=snapshot?.runners?.find(h=>h.number===horse?.number);
+    const before=horse?.win, after=fresh?.win;
+    if(fresh?.status!=='出走'||!Number.isFinite(before)||before<=0||!Number.isFinite(after)||after<=0)return null;
+    return {before,after,direction:after>before?'up':after<before?'down':'flat',percent:(after/before-1)*100,at:snapshot.checked_at,morningAt:horse.market_at};
+  }
+  function renderHorseOdds(horse,race,snapshot){
+    horse.querySelector('.horse-odds-chip')?.remove();
+    const h=race.horses.find(h=>h.number===Number(horse.dataset.number));
+    const data=oddsChange(h,snapshot),label=horse.querySelector('.horse-label');
+    if(!data||!label)return;
+    const arrow={up:'↑',down:'↓',flat:'→'}[data.direction];
+    const direction={up:'上昇',down:'下落',flat:'変化なし'}[data.direction];
+    const fmt=n=>Number(n).toFixed(1);
+    const button=document.createElement('button');button.type='button';button.className='horse-odds-chip odds-'+data.direction;
+    button.textContent='単 '+fmt(data.after)+arrow;button.setAttribute('aria-label','単勝オッズ '+fmt(data.before)+'から'+fmt(data.after)+'倍、'+direction+'。詳細を表示');
+    button.addEventListener('click',event=>{
+      event.preventDefault();event.stopPropagation();
+      let dialog=document.getElementById('horse-trend-dialog');
+      if(!dialog){dialog=document.createElement('dialog');dialog.id='horse-trend-dialog';dialog.className='horse-trend-dialog';document.body.append(dialog);}
+      dialog.innerHTML='<h3>'+esc(horseName(race,h.number))+' ／ 単勝オッズ</h3><dl>'+
+        '<dt>朝の保存オッズ</dt><dd>'+fmt(data.before)+'倍<br>'+esc(time(data.morningAt))+'</dd>'+
+        '<dt>最新の発走前保存</dt><dd>'+fmt(data.after)+'倍 '+arrow+'<br>'+esc(time(data.at))+'</dd>'+
+        '<dt>変化</dt><dd>'+direction+' '+(data.percent>0?'+':'')+data.percent.toFixed(1)+'%</dd></dl>'+
+        '<p class="live-small">朝版からの単勝オッズの変化。下落は単勝価格が安くなったことを示します。支持の増減の参考であり、好走の保証や順位の変更ではありません。確定予想は固定します。</p>'+
+        '<form method="dialog"><button type="submit">閉じる</button></form>';
+      if(!dialog.open)dialog.showModal();
+    });
+    (label.querySelector('.jockey-name')||label).append(button);
+  }
   function renderHorseTrends(horse,entry,revision,race,references=[]){
     horse.querySelector('.horse-trend-badges')?.remove();
     const actual=positiveTrends(entry);
@@ -119,7 +154,7 @@
   }
   if(!nar){
     const css=document.createElement('style');
-    css.textContent='.horse-trend-badges{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:baseline;margin-left:4px}.horse-trend-chip{border:0;background:transparent;color:#24744f;border-radius:2px;padding:1px 2px;font-size:.65rem;line-height:1.4;white-space:nowrap;text-align:left;cursor:pointer;font-weight:600}.horse-trend-chip.trend-reference{color:#688b75;font-weight:400}.horse-trend-dialog{width:min(90vw,420px);max-height:80vh;overflow:auto;border:1px solid #b8d9c4;border-radius:12px;padding:16px;color:#20372a;background:#fff}.horse-trend-dialog::backdrop{background:#0006}.horse-trend-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.horse-trend-dialog dt{font-weight:bold}.horse-trend-dialog dd{margin:0}.horse-trend-dialog form button{width:100%;min-height:42px}.horse-trend-dialog h3{margin-top:0}';
+    css.textContent='.horse-trend-badges{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:baseline;margin-left:4px}.horse-trend-chip{border:0;background:transparent;color:#24744f;border-radius:2px;padding:1px 2px;font-size:.65rem;line-height:1.4;white-space:nowrap;text-align:left;cursor:pointer;font-weight:600}.horse-trend-chip.trend-reference{color:#688b75;font-weight:400}.horse-odds-chip{border:0;background:transparent;font-size:.66rem;font-weight:600;padding:1px 3px;margin-left:4px;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}.horse-odds-chip.odds-down{color:#24744f}.horse-odds-chip.odds-up{color:#986b39}.horse-odds-chip.odds-flat{color:#758079;font-weight:400}.horse-trend-dialog{width:min(90vw,420px);max-height:80vh;overflow:auto;border:1px solid #b8d9c4;border-radius:12px;padding:16px;color:#20372a;background:#fff}.horse-trend-dialog::backdrop{background:#0006}.horse-trend-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.horse-trend-dialog dt{font-weight:bold}.horse-trend-dialog dd{margin:0}.horse-trend-dialog form button{width:100%;min-height:42px}.horse-trend-dialog h3{margin-top:0}';
     document.head.append(css);
   }
   function renderRevision(race,body,feed){
@@ -135,6 +170,8 @@
       afterStart?'発走済み':awaitingFinal?'締切前の確定情報を確認中。購入保留。':'確定予定 '+deadlineText(race)+'まで（即PAT基準）';
     target.classList.toggle('live-final',Boolean(final));
     const revision=revisionFor(race,feed);
+    const odds=oddsSnapshot(race,feed);
+    for(const horse of body.querySelectorAll('.horse'))renderHorseOdds(horse,race,odds);
     if(!revision){
       body.querySelectorAll('.horse-trend-badges').forEach(el=>el.remove());
       target.hidden=false;
