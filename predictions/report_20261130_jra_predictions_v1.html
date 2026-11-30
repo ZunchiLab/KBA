@@ -765,25 +765,28 @@
       statusNote:sourceMode==='morning'?'朝版登録馬で比較':useLive?'直近取消・除外反映':'直近の全頭照合済みデータなし・朝版登録馬',
       latestNote:liveMarket?'最新の保存価格':sourceMode==='live'?'直近の全頭価格が未確認':'朝版'};
   }
-  function run(race,feed,fixedAt,model){
-    const info=inputs(race,feed,fixedAt,model,source,mode);
-    if(info.horses.length<3||!info.horses.some(h=>['first','second','top2','top3'].some(k=>Number.isFinite(h.simulation?.[k]))))return;
-    // Same random stream for a given race/mode/field, so market changes are comparable.
+  function autoRun(race,feed,fixedAt,model,sourceMode='live',requestedMode='hybrid',count=10000){
+    const info=inputs(race,feed,fixedAt,model,sourceMode,requestedMode);
+    const key=JSON.stringify([race.race_uid,fixedAt,sourceMode,requestedMode,count,model?.version,info.actualMode,info.priceAt,info.runnerAt,info.horses.map(h=>[h.number,h.win])]);
+    const slot=JSON.stringify([race.race_uid,sourceMode,requestedMode,count]);
+    if(runs.get(slot)?.key===key)return runs.get(slot);
+    if(info.horses.length<3||!info.horses.some(h=>['first','second','top2','top3'].some(k=>Number.isFinite(h.simulation?.[k])))){runs.delete(slot);return null;}
     const seed=seedFor(JSON.stringify([race.race_uid,fixedAt,info.actualMode,model?.version,info.horses.map(h=>h.number)]));
-    const counts=simulate(info.horses,trials,seed,model,info.actualMode);
-    runs.set(race.race_uid,{...info,counts,trials,source,requestedMode:mode,ranAt:new Date().toISOString()});
+    const counts=simulate(info.horses,count,seed,model,info.actualMode);
+    const result={...info,key,counts,trials:count,source:sourceMode,requestedMode,ranAt:new Date().toISOString()};
+    runs.set(slot,result);
+    return result;
   }
   function render(race,feed,fixedAt,model=null){
     const current=inputs(race,feed,fixedAt,model,source,mode);
-    const saved=runs.get(race.race_uid);
+    const saved=autoRun(race,feed,fixedAt,model,source,mode,trials);
     const fmt=stamp=>stamp?new Date(stamp).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false}):'未取得';
     const modeNames={hybrid:'複合モデル',learned:'独自学習',pace:'展開試験',legacy:'旧方式'};
     const controls=(current.modelAvailable?'<div class="sim-controls">'+(current.marketAvailable?[['hybrid','複合モデル']]:[]).concat([['learned','独自学習'],['pace','展開試験'],['legacy','旧方式']]).map(([k,v])=>'<button type="button" data-sim-mode="'+k+'" aria-pressed="'+(current.actualMode===k)+'">'+v+'</button>').join('')+'</div>':'')+
       '<div class="sim-controls">'+[['live','直近データ'],['morning','朝版比較']].map(([k,v])=>'<button type="button" data-sim-source="'+k+'" aria-pressed="'+(source===k)+'">'+v+'</button>').join('')+'</div>'+
       '<div class="sim-controls">'+[1000,10000].map(n=>'<button type="button" data-sim-trials="'+n+'" aria-pressed="'+(trials===n)+'">'+n.toLocaleString('ja-JP')+'回</button>').join('')+'</div>'+
-      '<button type="button" class="sim-run" data-sim-run="true">▶ '+trials.toLocaleString('ja-JP')+'回 シミュレーション実行</button>'+
-      '<p class="live-small">次回入力：'+esc(current.priceNote)+' '+fmt(current.priceAt)+' JST ／ '+esc(current.statusNote)+'。価格は複合モデルのみ使用。</p>';
-    let output='<p>実行ボタンを押すと試行結果が表示されます。</p>';
+      '<p class="live-small">自動更新入力：'+esc(current.priceNote)+' '+fmt(current.priceAt)+' JST ／ '+esc(current.statusNote)+'。価格は複合モデルのみ使用。</p>';
+    let output='<p>自動計算結果がありません。</p>';
     if(current.horses.length<3||!current.horses.some(h=>['first','second','top2','top3'].some(k=>Number.isFinite(h.simulation?.[k]))))output='<p>有効な出走馬・比較指数が不足しているため試行できません。</p>';
     if(saved){
       const data=saved.horses.map((h,i)=>{
@@ -799,18 +802,18 @@
         data.map(h=>'<tr><td>'+h.number+' '+esc(h.name)+'<small>'+esc(h.simulation?.method||'資料なし')+(saved.actualMode==='hybrid'?' · 単'+esc(h.win)+'倍':'')+'</small></td>'+columns.map(([k])=>cell(h[k])).join('')+'</tr>').join('')+'</tbody></table></section>';
     }
     return '<section class="simulation-view"><style>.simulation-view table{table-layout:fixed;width:100%;font-size:.72rem}.simulation-view th button{font:inherit;padding:3px;white-space:nowrap}.simulation-view th:first-child{width:28%}.simulation-view td small{display:block;font-size:.65rem;color:#53675c}.simulation-view td b{white-space:nowrap}.sim-track{height:3px;background:#e1eae4}.sim-track i{display:block;height:100%;background:#278469}.simulation-view .sim-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.simulation-view .sim-controls button{flex:1 1 auto;padding:6px}.simulation-view .sim-controls button[aria-pressed=true],.sim-run{background:#17634c;color:white}.sim-run{width:100%;min-height:44px;font-weight:bold;border-radius:8px}.simulation-view td:first-child{overflow-wrap:anywhere}.sim-stale{background:#fff1c6;padding:8px;border-radius:6px}</style>'+
-      '<h3>レースシミュレーション</h3><p class="live-small">取得済みの入力で実行。指数・印は朝版固定。直近の馬場・騎手傾向や馬体重を確率へ直接反映する効果は未検証。結果は押下時点で保持します。</p>'+controls+output+
+      '<h3>レースシミュレーション</h3><p class="live-small">取得済みの入力で実行。指数・印は朝版固定。直近の馬場・騎手傾向や馬体重を確率へ直接反映する効果は未検証。入力更新時に自動再計算。予想確定期限後の情報は使いません。</p>'+controls+output+
       '<details><summary>試行方法・注意点</summary><p>学習モデルは過去の役割指数、順位、距離・休養・資料量を使用。複合モデルは独自評価と単勝オッズを等重みで合成。直近データでは未発走時点の価格と取消を使用し、発走6分前より後の取得は使用対象外。オッズの全頭照合に失敗した場合は朝版価格を使用。試行結果は実際の確率・期待値の校正済み値ではありません。直近オッズへの適用は今後の検証対象です。</p></details></section>';
   }
   function control(target,race,feed,fixedAt,model){
-    if(target.dataset.simRun){if(race)run(race,feed,fixedAt,model);return true;}
+    if(target.dataset.simRun){return true;}
     if(target.dataset.simSource){source=target.dataset.simSource;return true;}
     if(target.dataset.simMode){mode=target.dataset.simMode;return true;}
     if(target.dataset.simTrials){trials=Number(target.dataset.simTrials);return true;}
     if(target.dataset.simSort){const next=target.dataset.simSort;ascending=next===sort?!ascending:next==='number';sort=next;return true;}
     return false;
   }
-  globalThis.KbaRaceSimulation={simulate,seedFor,render,control,validModel,inputs};
+  globalThis.KbaRaceSimulation={simulate,seedFor,render,control,validModel,inputs,autoRun};
 })();
 
 
@@ -970,12 +973,36 @@
   }
   if(!nar){
     const css=document.createElement('style');
-    css.textContent='.horse-trend-badges{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:baseline;margin-left:4px}.horse-trend-chip{border:0;background:transparent;color:#24744f;border-radius:2px;padding:1px 2px;font-size:.65rem;line-height:1.4;white-space:nowrap;text-align:left;cursor:pointer;font-weight:600}.horse-trend-chip.trend-reference{color:#688b75;font-weight:400}.horse-odds-chip{border:0;background:transparent;font-size:.66rem;font-weight:600;padding:1px 3px;margin-left:4px;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}.horse-odds-chip.odds-down{color:#24744f}.horse-odds-chip.odds-up{color:#986b39}.horse-odds-chip.odds-flat{color:#758079;font-weight:400}.horse-trend-dialog{width:min(90vw,420px);max-height:80vh;overflow:auto;border:1px solid #b8d9c4;border-radius:12px;padding:16px;color:#20372a;background:#fff}.horse-trend-dialog::backdrop{background:#0006}.horse-trend-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.horse-trend-dialog dt{font-weight:bold}.horse-trend-dialog dd{margin:0}.horse-trend-dialog form button{width:100%;min-height:42px}.horse-trend-dialog h3{margin-top:0}';
+    css.textContent='.inline-simulation{display:block;color:#466d82;font-size:.65rem;line-height:1.3;font-variant-numeric:tabular-nums}.inline-sim-note{font-size:.68rem;color:#466d82;margin:3px 0}.horse-trend-badges{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:baseline;margin-left:4px}.horse-trend-chip{border:0;background:transparent;color:#24744f;border-radius:2px;padding:1px 2px;font-size:.65rem;line-height:1.4;white-space:nowrap;text-align:left;cursor:pointer;font-weight:600}.horse-trend-chip.trend-reference{color:#688b75;font-weight:400}.horse-odds-chip{border:0;background:transparent;font-size:.66rem;font-weight:600;padding:1px 3px;margin-left:4px;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}.horse-odds-chip.odds-down{color:#24744f}.horse-odds-chip.odds-up{color:#986b39}.horse-odds-chip.odds-flat{color:#758079;font-weight:400}.horse-trend-dialog{width:min(90vw,420px);max-height:80vh;overflow:auto;border:1px solid #b8d9c4;border-radius:12px;padding:16px;color:#20372a;background:#fff}.horse-trend-dialog::backdrop{background:#0006}.horse-trend-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.horse-trend-dialog dt{font-weight:bold}.horse-trend-dialog dd{margin:0}.horse-trend-dialog form button{width:100%;min-height:42px}.horse-trend-dialog h3{margin-top:0}';
     document.head.append(css);
+  }
+  function renderInlineSimulation(race,body,feed){
+    const engine=globalThis.KbaRaceSimulation;
+    if(!engine?.autoRun)return;
+    const result=engine.autoRun(race,feed,config.fixedAt,config.simulationModel);
+    const values=new Map((result?.horses||[]).map((h,i)=>[h.number,result.counts[i]]));
+    for(const horse of body.querySelectorAll('.horse')){
+      const label=horse.querySelector('.horse-label');if(!label)continue;
+      let line=label.querySelector('.inline-simulation');
+      const counts=values.get(Number(horse.dataset.number));
+      if(!counts){line?.remove();continue;}
+      if(!line){line=document.createElement('span');line.className='inline-simulation';label.append(line);}
+      const pct=n=>(100*n/result.trials).toFixed(1)+'%';
+      const [first,second,third]=counts;
+      line.textContent='試行 勝 '+pct(first)+' · 連 '+pct(first+second)+' · 圏 '+pct(first+second+third);
+      line.title='10,000回のモデル内割合（未校正）／'+result.priceNote+' '+time(result.priceAt)+'。詳細はシミュレーションタブ';
+    }
+    const toolbar=body.querySelector('.horse-toolbar');
+    if(toolbar){
+      let note=body.querySelector('.inline-sim-note');
+      if(!note){note=document.createElement('p');note.className='inline-sim-note';toolbar.after(note);}
+      note.textContent=result?'自動試行 1万回｜勝=1着・連=2着内・圏=3着内｜'+result.priceNote+' '+time(result.priceAt)+'｜未校正':'自動試行：資料不足';
+    }
   }
   function renderRevision(race,body,feed){
     const target=body.querySelector('.live-revision');
     if(!target)return;
+    renderInlineSimulation(race,body,feed);
     const existingFeed=feed?.market?.[String(race.race)];
     const final=existingFeed?.final;
     const latest=existingFeed?.snapshots?.at(-1);

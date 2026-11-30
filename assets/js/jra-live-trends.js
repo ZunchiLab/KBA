@@ -154,12 +154,36 @@
   }
   if(!nar){
     const css=document.createElement('style');
-    css.textContent='.horse-trend-badges{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:baseline;margin-left:4px}.horse-trend-chip{border:0;background:transparent;color:#24744f;border-radius:2px;padding:1px 2px;font-size:.65rem;line-height:1.4;white-space:nowrap;text-align:left;cursor:pointer;font-weight:600}.horse-trend-chip.trend-reference{color:#688b75;font-weight:400}.horse-odds-chip{border:0;background:transparent;font-size:.66rem;font-weight:600;padding:1px 3px;margin-left:4px;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}.horse-odds-chip.odds-down{color:#24744f}.horse-odds-chip.odds-up{color:#986b39}.horse-odds-chip.odds-flat{color:#758079;font-weight:400}.horse-trend-dialog{width:min(90vw,420px);max-height:80vh;overflow:auto;border:1px solid #b8d9c4;border-radius:12px;padding:16px;color:#20372a;background:#fff}.horse-trend-dialog::backdrop{background:#0006}.horse-trend-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.horse-trend-dialog dt{font-weight:bold}.horse-trend-dialog dd{margin:0}.horse-trend-dialog form button{width:100%;min-height:42px}.horse-trend-dialog h3{margin-top:0}';
+    css.textContent='.inline-simulation{display:block;color:#466d82;font-size:.65rem;line-height:1.3;font-variant-numeric:tabular-nums}.inline-sim-note{font-size:.68rem;color:#466d82;margin:3px 0}.horse-trend-badges{display:inline-flex;gap:4px;flex-wrap:wrap;vertical-align:baseline;margin-left:4px}.horse-trend-chip{border:0;background:transparent;color:#24744f;border-radius:2px;padding:1px 2px;font-size:.65rem;line-height:1.4;white-space:nowrap;text-align:left;cursor:pointer;font-weight:600}.horse-trend-chip.trend-reference{color:#688b75;font-weight:400}.horse-odds-chip{border:0;background:transparent;font-size:.66rem;font-weight:600;padding:1px 3px;margin-left:4px;white-space:nowrap;cursor:pointer;font-variant-numeric:tabular-nums}.horse-odds-chip.odds-down{color:#24744f}.horse-odds-chip.odds-up{color:#986b39}.horse-odds-chip.odds-flat{color:#758079;font-weight:400}.horse-trend-dialog{width:min(90vw,420px);max-height:80vh;overflow:auto;border:1px solid #b8d9c4;border-radius:12px;padding:16px;color:#20372a;background:#fff}.horse-trend-dialog::backdrop{background:#0006}.horse-trend-dialog dl{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0}.horse-trend-dialog dt{font-weight:bold}.horse-trend-dialog dd{margin:0}.horse-trend-dialog form button{width:100%;min-height:42px}.horse-trend-dialog h3{margin-top:0}';
     document.head.append(css);
+  }
+  function renderInlineSimulation(race,body,feed){
+    const engine=globalThis.KbaRaceSimulation;
+    if(!engine?.autoRun)return;
+    const result=engine.autoRun(race,feed,config.fixedAt,config.simulationModel);
+    const values=new Map((result?.horses||[]).map((h,i)=>[h.number,result.counts[i]]));
+    for(const horse of body.querySelectorAll('.horse')){
+      const label=horse.querySelector('.horse-label');if(!label)continue;
+      let line=label.querySelector('.inline-simulation');
+      const counts=values.get(Number(horse.dataset.number));
+      if(!counts){line?.remove();continue;}
+      if(!line){line=document.createElement('span');line.className='inline-simulation';label.append(line);}
+      const pct=n=>(100*n/result.trials).toFixed(1)+'%';
+      const [first,second,third]=counts;
+      line.textContent='試行 勝 '+pct(first)+' · 連 '+pct(first+second)+' · 圏 '+pct(first+second+third);
+      line.title='10,000回のモデル内割合（未校正）／'+result.priceNote+' '+time(result.priceAt)+'。詳細はシミュレーションタブ';
+    }
+    const toolbar=body.querySelector('.horse-toolbar');
+    if(toolbar){
+      let note=body.querySelector('.inline-sim-note');
+      if(!note){note=document.createElement('p');note.className='inline-sim-note';toolbar.after(note);}
+      note.textContent=result?'自動試行 1万回｜勝=1着・連=2着内・圏=3着内｜'+result.priceNote+' '+time(result.priceAt)+'｜未校正':'自動試行：資料不足';
+    }
   }
   function renderRevision(race,body,feed){
     const target=body.querySelector('.live-revision');
     if(!target)return;
+    renderInlineSimulation(race,body,feed);
     const existingFeed=feed?.market?.[String(race.race)];
     const final=existingFeed?.final;
     const latest=existingFeed?.snapshots?.at(-1);
