@@ -9,8 +9,8 @@
     "sha256": "5d3747fd429737ae697d9ae4c6c5737bed334ffed294fd118f23f645f25a5c21",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-11-30T12:23:34+09:00",
-  "last_poll_at": "2026-11-30T12:23:34+09:00",
+  "updated_at": "2026-11-30T12:25:42+09:00",
+  "last_poll_at": "2026-11-30T12:25:42+09:00",
   "published_at": null,
   "races": [
     {
@@ -1553,16 +1553,231 @@
       "race_uid": "jra-2026-11-30-tokyo-r5",
       "race_no": 5,
       "start_at": "2026-11-30T12:15:00+09:00",
-      "status": "pending",
+      "status": "partial",
       "official_confirmed": false,
-      "source": null,
-      "source_checked_at": null,
+      "source": {
+        "provider": "JRA",
+        "url": "https://jra.jp/JRADB/accessS.html",
+        "method": "POST",
+        "request_fields": {
+          "cname": "pw01sde0105202605090520261130/EE"
+        },
+        "retrieved_at": "2026-11-30T12:25:45+09:00",
+        "raw_sha256": "8d001e8dc9a9d94d6bb6460359ba1dee5ecb2917e39c7b661d16604981448a3b",
+        "raw_file": "data/results/sources/jra/2026-11-30/tokyo/8d001e8dc9a9d94d6bb6460359ba1dee5ecb2917e39c7b661d16604981448a3b.raw.html",
+        "encoding": "cp932"
+      },
+      "source_checked_at": "2026-11-30T12:25:45+09:00",
       "rows_complete": false,
-      "rows": [],
-      "payouts": [],
-      "payouts_status": {},
+      "rows": [
+        {
+          "number": 16,
+          "name": "シーアンドパールズ",
+          "finish": 1,
+          "runner_status": "finished",
+          "official_status_text": "1",
+          "time": "1:49.7",
+          "margin": "",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 8,
+          "jockey": "A.プーシャン",
+          "corners": []
+        },
+        {
+          "number": 2,
+          "name": "ブルーマーブル",
+          "finish": 2,
+          "runner_status": "finished",
+          "official_status_text": "2",
+          "time": "",
+          "margin": "１ 1/2",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 1,
+          "jockey": "C.デムーロ",
+          "corners": []
+        },
+        {
+          "number": 11,
+          "name": "ニジイロバタフライ",
+          "finish": 3,
+          "runner_status": "finished",
+          "official_status_text": "3",
+          "time": "",
+          "margin": "１ 1/2",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 6,
+          "jockey": "菊沢 一樹",
+          "corners": []
+        },
+        {
+          "number": 3,
+          "name": "リテラルヴァース",
+          "finish": 4,
+          "runner_status": "finished",
+          "official_status_text": "4",
+          "time": "",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 2,
+          "jockey": "戸崎 圭太",
+          "corners": []
+        },
+        {
+          "number": 6,
+          "name": "アルコデラルーナ",
+          "finish": 5,
+          "runner_status": "finished",
+          "official_status_text": "5",
+          "time": "",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "C.ルメール",
+          "corners": []
+        }
+      ],
+      "payouts": [
+        {
+          "kind": "win",
+          "number_type": "horse",
+          "numbers": [
+            16
+          ],
+          "yen_per_100": 810,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            16
+          ],
+          "yen_per_100": 220,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            2
+          ],
+          "yen_per_100": 370,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            11
+          ],
+          "yen_per_100": 780,
+          "popularity": null
+        },
+        {
+          "kind": "bracket_quinella",
+          "number_type": "bracket",
+          "numbers": [
+            1,
+            8
+          ],
+          "yen_per_100": 4050,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            16
+          ],
+          "yen_per_100": 1300,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            11,
+            16
+          ],
+          "yen_per_100": 2260,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            11
+          ],
+          "yen_per_100": 4310,
+          "popularity": null
+        },
+        {
+          "kind": "quinella",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            16
+          ],
+          "yen_per_100": 5110,
+          "popularity": null
+        },
+        {
+          "kind": "exacta",
+          "number_type": "horse",
+          "numbers": [
+            16,
+            2
+          ],
+          "yen_per_100": 10130,
+          "popularity": null
+        },
+        {
+          "kind": "trio",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            11,
+            16
+          ],
+          "yen_per_100": 36200,
+          "popularity": null
+        },
+        {
+          "kind": "trifecta",
+          "number_type": "horse",
+          "numbers": [
+            16,
+            2,
+            11
+          ],
+          "yen_per_100": 157430,
+          "popularity": null
+        }
+      ],
+      "payouts_status": {
+        "win": "confirmed",
+        "place": "confirmed",
+        "bracket_quinella": "confirmed",
+        "quinella": "confirmed",
+        "wide": "confirmed",
+        "exacta": "confirmed",
+        "trio": "confirmed",
+        "trifecta": "confirmed"
+      },
       "refunds": [],
-      "refund_status": "unconfirmed",
+      "refund_status": "no_runner_refund_indication",
       "refresh_error": null
     },
     {
