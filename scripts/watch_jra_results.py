@@ -9,6 +9,9 @@ from bs4 import BeautifulSoup
 from render_jra_prediction import render_day_snapshot
 from jra_payouts import PAYOUT_KINDS
 ROOT=Path(__file__).resolve().parents[1];JST=timezone(timedelta(hours=9))
+VENUES={'03':('fukushima','福島'),'04':('niigata','新潟'),'05':('tokyo','東京'),
+        '06':('nakayama','中山'),'07':('chukyo','中京'),'08':('kyoto','京都'),'09':('hanshin','阪神')}
+VENUE_CODES='(?:'+'|'.join(VENUES)+')'
 KINDS={'win':'win','place':'place','wide':'wide','umaren':'quinella','umatan':'exacta','trio':'trio','tierce':'trifecta','trifecta':'trifecta','wakuren':'bracket_quinella'}
 def now():return datetime.now(JST).isoformat(timespec='seconds')
 def atomic(path,d):
@@ -35,7 +38,7 @@ def parse(s,forecast,source):
     if not hd or wanted not in hd.get_text(' ',strip=True):raise ValueError('Result date mismatch')
     number=hd.select_one('.race_number img');m=re.search(r'(\d+)レース',number.get('alt','') if number else '')
     if not m or int(m[1])!=forecast['race_no']:raise ValueError('Result race number mismatch')
-    venue={'tokyo':'東京','kyoto':'京都','niigata':'新潟','fukushima':'福島'}.get(forecast.get('venue_key'))
+    venue=next((label for key,label in VENUES.values() if key==forecast.get('venue_key')),None)
     if venue and venue not in hd.get_text():raise ValueError('Result venue mismatch')
     title=hd.select_one('.race_name')
     if not title or re.sub(r'\s+','',title.get_text())!=re.sub(r'\s+','',forecast['name']):raise ValueError('Result race title mismatch')
@@ -104,15 +107,15 @@ def update(config,recheck=False):
     if menu:
         date=d['date_jst'].replace('-','')
         for token in tokens(menu):
-            m=re.search(r'^pw01srl\d{2}(03|04|05|08)\d{8}'+date+r'/',token)
+            m=re.search(r'^pw01srl\d{2}('+VENUE_CODES+r')\d{8}'+date+r'/',token)
             if not m:continue
-            key={'03':'fukushima','04':'niigata','05':'tokyo','08':'kyoto'}[m[1]]
+            key=VENUES[m[1]][0]
             if not any(k==key for k,n in wanted):continue
             try:
                 page,_=raw_fetch('accessS.html',token,d['date_jst'],key+'_menu')
                 for t in tokens(page):
-                    mm=re.search(r'^pw01sde\d{2}(03|04|05|08)\d{8}(\d{2})'+date+r'/',t)
-                    if mm:urls[({'03':'fukushima','04':'niigata','05':'tokyo','08':'kyoto'}[mm[1]],int(mm[2]))]=t
+                    mm=re.search(r'^pw01sde\d{2}('+VENUE_CODES+r')\d{8}(\d{2})'+date+r'/',t)
+                    if mm:urls[(VENUES[mm[1]][0],int(mm[2]))]=t
             except Exception as e:menu_error=str(e)
     for key,no in wanted:
         path,data=datasets[key];i=next(i for i,r in enumerate(data['races']) if r['race_no']==no);old=data['races'][i]
