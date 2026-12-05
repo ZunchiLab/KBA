@@ -36,8 +36,10 @@ def audit_race(race):
         entry=entries.get(n,{});own=entry.get('best_case',{});peer=entry.get('peer_case',{});pn=peer.get('number')
         own_id=run_key(own.get('run_id'));peer_id=run_key(peer.get('run_id'))
         refs={run_key(x) for x in entry.get('evidence_refs',[])}
-        valid=own_id in evidence_book(hs[n]) and own.get('why_relevant') and pn in adopted and pn in hs
-        valid=valid and peer_id in evidence_book(hs[pn]) and peer.get('why_prefer') and pn in entry.get('compared_with',[]) and {own_id,peer_id}<=refs
+        own_book=evidence_book(hs[n])
+        missing_evidence=not own_book and not own_id and own.get('status')=='no_completed_evidence'
+        valid=(own_id in own_book and own_id in refs or missing_evidence) and own.get('why_relevant') and pn in adopted and pn in hs
+        valid=valid and peer_id in evidence_book(hs[pn]) and peer.get('why_prefer') and pn in entry.get('compared_with',[]) and peer_id in refs
         if not valid:errors.append(('best_counterevidence_review_missing',n,'有力な除外馬の最良反証走と、採用相手の比較走を名指しし、今回条件で採用相手を優先する理由を保存する。最新凡走だけの定型文では完了にしない。'))
     dependencies={e.get('plan_id'):e for e in review.get('dependency_reviews',[])}
     all_refs={run_key(p) for h in hs.values() for p in h.get('evidence_refs',[])}|{key for h in hs.values() for key in evidence_book(h)}
