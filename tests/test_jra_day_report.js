@@ -14,8 +14,8 @@ class Element {
   append(...items) { this.children.push(...items);this.textContent+=items.map(x=>typeof x==='string'?x:x.textContent).join(''); }
   replaceChildren() { this.children=[];this.textContent=''; }
 }
-function common(d){return {schema_version:'kba.results/1',authority:d.authority,date_jst:d.date_jst,venue_key:d.venue_key,forecast_ref:{version:d.forecast_version,sha256:d.forecast_sha256},updated_at:d.updated_at,races:d.races.map(r=>({race_no:r.race,start_at:r.start_at,status:r.status,source:r.source,rows:r.rows,payouts_status:r.payouts_status||{},payouts:r.refunds||[]}))};}
-function fixture(plans=[],embeddedDigest=false,thirdVenue=false) {
+function common(d){return {schema_version:'kba.results/1',authority:d.authority,date_jst:d.date_jst,venue_key:d.venue_key,forecast_ref:{version:d.forecast_version,sha256:d.forecast_sha256},updated_at:d.updated_at,baba_code:d.explicit_baba_code,market:d.market,races:d.races.map(r=>({race_no:r.race,start_at:r.start_at,status:r.status,source:r.source,rows:r.rows,payouts_status:r.payouts_status||{},payouts:r.refunds||[]}))};}
+function fixture(plans=[],embeddedDigest=false,thirdVenue=false,liveTrends=false) {
   const venues=[{venue_key:'tokyo',label:'東京',baba_code:5},{venue_key:'kyoto',label:'京都',baba_code:8}];
   if(thirdVenue==='december')venues.splice(0,venues.length,{venue_key:'nakayama',label:'中山',baba_code:6},{venue_key:'hanshin',label:'阪神',baba_code:9},{venue_key:'chukyo',label:'中京',baba_code:7});
   else if(thirdVenue==='fukushima')venues.push({venue_key:'fukushima',label:'福島',baba_code:3});
@@ -25,6 +25,7 @@ function fixture(plans=[],embeddedDigest=false,thirdVenue=false) {
   const digest=crypto.createHash('sha256').update(forecastText).digest('hex');
   const numbers=[...new Set([1,...plans.flatMap(p=>p.tickets.flatMap(t=>t.numbers))])].sort((a,b)=>a-b);
   const config={date:forecast.date_jst,version:'v1',jsonFile:'day.json',venues,budget:{day_limit_yen:3000},races:venues.map(v=>({venue_key:v.venue_key,race:1,race_uid:v.venue_key+'-r1',start_at:new Date(now-3600000).toISOString(),horses:numbers.map(n=>({number:n,name:v.label+'馬'+(n===1?'':n),status_at_snapshot:'running'})),bet_plans:clone(plans)}))};
+  if(liveTrends)config.liveTrends=true;
   if(embeddedDigest)config.forecastSha256=embeddedDigest===true?digest:embeddedDigest;
   const results={};
   for(const v of venues)results[v.venue_key]={authority:'jra',date_jst:config.date,venue_key:v.venue_key,baba_code:v.baba_code,forecast_version:'v1',forecast_sha256:digest,updated_at:new Date(now-60000).toISOString(),refresh_interval_minutes:2,complete:false,races:[{race:1,start_at:new Date(now-3600000).toISOString(),status:'pending',rows:[],refunds:[]}]};
@@ -33,15 +34,16 @@ function fixture(plans=[],embeddedDigest=false,thirdVenue=false) {
   const cards=config.races.map(r=>{const c=new Element();c.id=r.race_uid;c.dataset={venue:r.venue_key,start:r.start_at,search:'馬',bets:'false'};c.parts={};for(const selector of ['.clock-state','.race-result-status','.payouts',...r.horses.map(h=>`.horse[data-number="${h.number}"] .horse-finish`),...r.bet_plans.map(p=>`[data-plan-result="${p.plan_id}"]`)])c.parts[selector]=new Element();c.querySelector=s=>{assert(c.parts[s],s);return c.parts[s];};return c;});
   cards.forEach(c=>nodes[c.id]=c);
   const doc={hidden:true,events:{},getElementById:id=>nodes[id],querySelectorAll:s=>s==='.race'?cards:[],createElement:()=>new Element(),addEventListener(event,fn){this.events[event]=fn;},body:new Element()};
-  const win={events:{},scrollY:0,addEventListener(event,fn){this.events[event]=fn;},scrollTo(){}};
+  const resultEvents=[];
+  const win={events:{},dispatchEvent(event){resultEvents.push(event);},scrollY:0,addEventListener(event,fn){this.events[event]=fn;},scrollTo(){}};
   const intervals=[];const requests=[];let clock=now;let apiFailure=false;const unavailable=new Set();const rawUnavailable=new Set();
   class Clock extends Date { constructor(...args){super(...(args.length?args:[clock]));}static now(){return clock;} }
-  const context={document:doc,window:win,URL,location:new URL('https://zunchilab.github.io/KBA/predictions/day.html?venue=tokyo'),history:{replaceState(){}},localStorage:{getItem:()=>null,setItem(){}},navigator:{},Date:Clock,TextEncoder,AbortController,crypto:crypto.webcrypto,setTimeout:()=>0,clearTimeout(){},setInterval:(fn,ms)=>intervals.push({fn,ms}),console,
+  const context={document:doc,window:win,CustomEvent:class {constructor(type,options){this.type=type;this.detail=options.detail;}},URL,location:new URL('https://zunchilab.github.io/KBA/predictions/day.html?venue=tokyo'),history:{replaceState(){}},localStorage:{getItem:()=>null,setItem(){}},navigator:{},Date:Clock,TextEncoder,AbortController,crypto:crypto.webcrypto,setTimeout:()=>0,clearTimeout(){},setInterval:(fn,ms)=>intervals.push({fn,ms}),console,
     fetch:async url=>{requests.push(url);if(url==='day.json')return{ok:true,text:async()=>forecastText};if(url.includes('api.github.com')){if(apiFailure)throw new Error('API unavailable');return{ok:true,json:async()=>({sha:'a'.repeat(40)})};}const key=venues.find(v=>url.includes('/'+v.venue_key+'.json'))?.venue_key;assert(key,'Unexpected URL '+url);if(unavailable.has(key)||url.includes('raw.githubusercontent.com')&&rawUnavailable.has(key))throw new Error('HTTP outage');return{ok:true,json:async()=>common(clone(results[key]))};}};
   vm.runInNewContext(script, context, {filename:'jra-day-report.js'});
   const flush=async()=>{for(let i=0;i<30;i++)await new Promise(resolve=>setImmediate(resolve));};
   const confirm=key=>{results[key].races[0].status='confirmed';results[key].races[0].rows=config.races.find(r=>r.venue_key===key).horses.map((h,i)=>({number:h.number,name:h.name,finish:i+1}));results[key].complete=true;};
-  return {nodes,cards,doc,win,results,requests,intervals,confirm,flush,click:()=>nodes['refresh-results'].events.click(),advance:ms=>clock+=ms,failAPI:()=>apiFailure=true,unavailable,rawUnavailable};
+  return {nodes,cards,doc,win,results,requests,intervals,resultEvents,confirm,flush,click:()=>nodes['refresh-results'].events.click(),advance:ms=>clock+=ms,failAPI:()=>apiFailure=true,unavailable,rawUnavailable};
 }
 let passed=0;
 async function test(name, action){await action();passed++;console.log('PASS '+name);}
@@ -75,6 +77,34 @@ async function test(name, action){await action();passed++;console.log('PASS '+na
     for(const card of f.cards)assert.equal(card.parts['.horse[data-number="1"] .horse-finish'].textContent,'1着');
     assert.match(f.nodes['result-status'].textContent,/中山: 1R確定.*阪神: 1R確定.*中京: 1R確定/);
     assert.doesNotMatch(f.nodes['result-status'].textContent,/取得に失敗/);
+  });
+  await test('an open December meeting tab applies results and odds on its automatic poll',async()=>{
+    const f=fixture([],true,'december',true);
+    f.doc.hidden=false;
+    for(const key of ['nakayama','hanshin','chukyo']){
+      f.confirm(key);
+      f.results[key].market={1:{snapshots:[{checked_at:new Date(now).toISOString(),runners:[{number:1,win:4.2}]}]}};
+      f.results[key].races[0].refunds=[{kind:'win',numbers:[1],yen_per_100:420}];
+    }
+    f.advance(120000);
+    f.intervals.find(x=>x.ms===120000).fn();
+    await f.flush();
+    for(const card of f.cards){
+      assert.equal(card.parts['.horse[data-number="1"] .horse-finish'].textContent,'1着');
+      assert.match(card.parts['.payouts'].textContent,/420円/);
+    }
+    for(const key of ['nakayama','hanshin','chukyo']){
+      const event=f.resultEvents.filter(e=>e.type==='kba:results'&&e.detail.key===key).at(-1);
+      assert.equal(event.detail.data.market[1].snapshots[0].runners[0].win,4.2);
+    }
+  });
+  await test('a conflicting venue code in a result response is rejected',async()=>{
+    const f=fixture([],true,'december');
+    f.confirm('hanshin');
+    f.results.hanshin.explicit_baba_code=6;
+    await f.click();
+    assert.notEqual(f.cards[1].parts['.horse[data-number="1"] .horse-finish'].textContent,'1着');
+    assert.match(f.nodes['result-status'].textContent,/1会場の取得に失敗/);
   });
   await test('all eight payout types are visible with ordered arrows and bracket labels',async()=>{
     const f=fixture([formationPlan(true)]);f.confirm('tokyo');
