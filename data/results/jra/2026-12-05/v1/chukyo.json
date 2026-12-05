@@ -9,16 +9,16 @@
     "sha256": "dbbfd141deb8f325178596dd7d0e651ba502afb1e707b510a01eeb7d4d9d833c",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-12-05T09:50:42+09:00",
-  "last_poll_at": "2026-12-05T09:50:42+09:00",
+  "updated_at": "2026-12-05T09:52:54+09:00",
+  "last_poll_at": "2026-12-05T09:52:54+09:00",
   "published_at": null,
   "races": [
     {
       "race_uid": "jra-2026-12-05-chukyo-r1",
       "race_no": 1,
       "start_at": "2026-12-05T09:40:00+09:00",
-      "status": "partial",
-      "official_confirmed": false,
+      "status": "confirmed",
+      "official_confirmed": true,
       "source": {
         "provider": "JRA",
         "url": "https://jra.jp/JRADB/accessS.html",
@@ -26,13 +26,13 @@
         "request_fields": {
           "cname": "pw01sde0107202604010120261205/03"
         },
-        "retrieved_at": "2026-12-05T09:50:44+09:00",
-        "raw_sha256": "051415d8d1dd80ed2cf01f9a1ea5efbe344b9492b49f7413ee640b9d8ae1855c",
-        "raw_file": "data/results/sources/jra/2026-12-05/chukyo/051415d8d1dd80ed2cf01f9a1ea5efbe344b9492b49f7413ee640b9d8ae1855c.raw.html",
+        "retrieved_at": "2026-12-05T09:52:57+09:00",
+        "raw_sha256": "364380ef49b227a8bba2119a509c42c01d99a3595e9f62cabb40d255d86e6b28",
+        "raw_file": "data/results/sources/jra/2026-12-05/chukyo/364380ef49b227a8bba2119a509c42c01d99a3595e9f62cabb40d255d86e6b28.raw.html",
         "encoding": "cp932"
       },
-      "source_checked_at": "2026-12-05T09:50:44+09:00",
-      "rows_complete": false,
+      "source_checked_at": "2026-12-05T09:52:57+09:00",
+      "rows_complete": true,
       "rows": [
         {
           "number": 6,
@@ -58,7 +58,7 @@
           "finish": 2,
           "runner_status": "finished",
           "official_status_text": "2",
-          "time": "",
+          "time": "1:25.8",
           "margin": "１ 1/2",
           "last_3f": "",
           "final_popularity": "8",
@@ -76,7 +76,7 @@
           "finish": 3,
           "runner_status": "finished",
           "official_status_text": "3",
-          "time": "",
+          "time": "1:25.9",
           "margin": "１",
           "last_3f": "",
           "final_popularity": "1",
@@ -94,7 +94,7 @@
           "finish": 4,
           "runner_status": "finished",
           "official_status_text": "4",
-          "time": "",
+          "time": "1:26.0",
           "margin": "１／２",
           "last_3f": "",
           "final_popularity": "5",
@@ -112,7 +112,7 @@
           "finish": 5,
           "runner_status": "finished",
           "official_status_text": "5",
-          "time": "",
+          "time": "1:26.1",
           "margin": "１／２",
           "last_3f": "",
           "final_popularity": "3",
@@ -122,6 +122,186 @@
           "corners": [
             8,
             7
+          ]
+        },
+        {
+          "number": 14,
+          "name": "プレシャスローズ",
+          "finish": 6,
+          "runner_status": "finished",
+          "official_status_text": "6",
+          "time": "1:26.2",
+          "margin": "１／２",
+          "last_3f": "",
+          "final_popularity": "14",
+          "final_win_odds": null,
+          "frame": 8,
+          "jockey": "石田 拓郎",
+          "corners": [
+            14,
+            13
+          ]
+        },
+        {
+          "number": 7,
+          "name": "スカイランデヴー",
+          "finish": 7,
+          "runner_status": "finished",
+          "official_status_text": "7",
+          "time": "1:26.2",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "4",
+          "final_win_odds": null,
+          "frame": 4,
+          "jockey": "原 優介",
+          "corners": [
+            2,
+            2
+          ]
+        },
+        {
+          "number": 13,
+          "name": "マヒナリヴァー",
+          "finish": 8,
+          "runner_status": "finished",
+          "official_status_text": "8",
+          "time": "1:26.5",
+          "margin": "２",
+          "last_3f": "",
+          "final_popularity": "12",
+          "final_win_odds": null,
+          "frame": 7,
+          "jockey": "荻野 琢真",
+          "corners": [
+            11,
+            11
+          ]
+        },
+        {
+          "number": 4,
+          "name": "イヴリーン",
+          "finish": 9,
+          "runner_status": "finished",
+          "official_status_text": "9",
+          "time": "1:27.0",
+          "margin": "３",
+          "last_3f": "",
+          "final_popularity": "7",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "佐々木 大輔",
+          "corners": [
+            3,
+            3
+          ]
+        },
+        {
+          "number": 9,
+          "name": "ヘスティア",
+          "finish": 10,
+          "runner_status": "finished",
+          "official_status_text": "10",
+          "time": "1:27.3",
+          "margin": "１ 3/4",
+          "last_3f": "",
+          "final_popularity": "9",
+          "final_win_odds": null,
+          "frame": 5,
+          "jockey": "鮫島 克駿",
+          "corners": [
+            11,
+            12
+          ]
+        },
+        {
+          "number": 3,
+          "name": "テーオーローズ",
+          "finish": 11,
+          "runner_status": "finished",
+          "official_status_text": "11",
+          "time": "1:27.7",
+          "margin": "２ 1/2",
+          "last_3f": "",
+          "final_popularity": "10",
+          "final_win_odds": null,
+          "frame": 2,
+          "jockey": "田口 貫太",
+          "corners": [
+            15,
+            15
+          ]
+        },
+        {
+          "number": 5,
+          "name": "トモジャハナ",
+          "finish": 12,
+          "runner_status": "finished",
+          "official_status_text": "12",
+          "time": "1:27.8",
+          "margin": "１／２",
+          "last_3f": "",
+          "final_popularity": "15",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "古川 吉洋",
+          "corners": [
+            13,
+            14
+          ]
+        },
+        {
+          "number": 1,
+          "name": "クリコキアナ",
+          "finish": 13,
+          "runner_status": "finished",
+          "official_status_text": "13",
+          "time": "1:28.0",
+          "margin": "１ 1/2",
+          "last_3f": "",
+          "final_popularity": "6",
+          "final_win_odds": null,
+          "frame": 1,
+          "jockey": "森田 誠也",
+          "corners": [
+            10,
+            9
+          ]
+        },
+        {
+          "number": 10,
+          "name": "スターペスアサミ",
+          "finish": 14,
+          "runner_status": "finished",
+          "official_status_text": "14",
+          "time": "1:28.1",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "11",
+          "final_win_odds": null,
+          "frame": 6,
+          "jockey": "太宰 啓介",
+          "corners": [
+            5,
+            5
+          ]
+        },
+        {
+          "number": 8,
+          "name": "ホワイトパンサー",
+          "finish": 15,
+          "runner_status": "finished",
+          "official_status_text": "15",
+          "time": "1:30.4",
+          "margin": "大差",
+          "last_3f": "",
+          "final_popularity": "13",
+          "final_win_odds": null,
+          "frame": 5,
+          "jockey": "今村 聖奈",
+          "corners": [
+            7,
+            9
           ]
         }
       ],
