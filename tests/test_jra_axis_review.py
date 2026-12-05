@@ -40,6 +40,27 @@ class AxisReviewTest(unittest.TestCase):
         self.assertGreaterEqual(signal['gap_top3'],.05)
         self.assertFalse(signal['calibrated'])
 
+    def test_trial_applies_positive_context_within_limit_and_excludes_duplicate_draw(self):
+        from jra_trend_trial import MAX_TREND_UTILITY, positive_trend_boost
+        strong = dict(field='frame', group=4, difference=.30, weight=.3, starts=8, placed=5)
+        same_draw = dict(strong, field='side', group='内', difference=.23)
+        weak = dict(strong, field='style', group='差し', difference=.10)
+        market = dict(strong, field='market')
+        value, factors = positive_trend_boost([strong,same_draw,weak,market])
+        self.assertEqual(value,.09)
+        self.assertEqual(factors,[strong])
+        evidence = {2:{'factors':[strong,same_draw,dict(strong,field='jockey',group='騎手') ]}}
+        args = (self.race,self.horses,self.horses,self.fresh,self.snapshot,
+                '2026-12-06T09:53:00+09:00',[1,2,3,4],self.model)
+        base = compare_axis(*args)
+        new = compare_axis(*args,evidence=evidence)
+        trial = new.pop('trend_trial')
+        self.assertEqual(new,base)
+        reinforced = next(h for h in trial['rows'] if h['number']==2)
+        self.assertEqual(reinforced['utility_add'],MAX_TREND_UTILITY)
+        self.assertGreater(reinforced['top3'],reinforced['base_top3'])
+        self.assertIsNone(compare_axis(*args[:5],'2026-12-06T09:55:00+09:00',*args[6:],evidence=evidence))
+
     def test_cutoff_and_missing_odds_exclude_comparison(self):
         for stamp in ('2026-12-06T09:55:00+09:00','2026-12-06T09:51:00+09:00'):
             self.assertIsNone(compare_axis(self.race,self.horses,self.horses,self.fresh,self.snapshot,stamp,[1],self.model))

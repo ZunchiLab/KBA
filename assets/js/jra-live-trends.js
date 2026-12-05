@@ -180,6 +180,23 @@
       note.textContent=result?'自動試行 1万回｜勝=1着・連=2着内・圏=3着内｜'+result.priceNote+' '+time(result.priceAt)+(result.statusNote.includes('前回確認')?'｜出走情報も前回確認':result.statusNote.includes('データなし')?'｜出走情報は朝版':'')+'｜未校正':'自動試行：資料不足';
     }
   }
+  function trendTrialHTML(race, trial, wasOpen){
+    if(!trial?.rows?.length)return '';
+    const plus=trial.rows.filter(h=>h.utility_add>0);
+    const gains=plus.filter(h=>h.top3>h.base_top3).sort((a,b)=>(b.top3-b.base_top3)-(a.top3-a.base_top3));
+    const best=gains[0]||plus[0];
+    if(!best)return '';
+    const fields={style:'脚質',frame:'枠',side:'内外',jockey:'騎手'};
+    const evidence=best.factors.map(f=>fields[f.field]+' '+f.group+'（'+f.placed+'/'+f.starts+'頭）').join('・');
+    const pct=n=>(100*n).toFixed(1)+'%';
+    const title='当日傾向込み・試験　'+horseName(race,best.number)+' '+pct(best.base_top3)+'→'+pct(best.top3);
+    const header=['馬','連対','3着内（通常 → 補正）','補正根拠'];
+    const rows=trial.rows.map(h=>[horseName(race,h.number),pct(h.top2),pct(h.base_top3)+' → '+pct(h.top3),
+      h.factors.map(f=>fields[f.field]+' '+f.group).join('・')||'—']);
+    return '<details class="trend-trial"'+(wasOpen?' open':'')+'><summary>'+esc(title)+'</summary>'+
+      '<p class="live-small">'+esc(evidence)+' ／ 単勝確認 '+esc(time(trial.odds_at))+
+      '。同場・同じ芝／ダートの先行レースから算出。割合は未校正のモデル内値。</p>'+table(header,rows)+'</details>';
+  }
   function renderRevision(race,body,feed){
     const target=body.querySelector('.live-revision');
     if(!target)return;
@@ -241,12 +258,13 @@
     const axisCheck=audit?.review?'<p class="live-small">◎の再確認候補 '+esc(horseName(race,audit.challenger.number))+
       '（モデル内3着内 '+(100*audit.challenger.top3).toFixed(1)+'% ／ 現在の軸 '+(100*audit.axis.top3).toFixed(1)+
       '%、未校正） · 単勝確認 '+esc(time(audit.odds_at))+'</p>':'';
-    const preservedOpen=target.querySelector('details')?.open;
+    const preservedOpen=target.querySelector('details:not(.trend-trial)')?.open;
+    const trendTrial=trendTrialHTML(race,audit?.trend_trial,target.querySelector('.trend-trial')?.open);
     target.hidden=false;
-    target.innerHTML='<div class="live-revision-title"><b>'+label+'</b><small>'+time(revision.calculated_at)+'</small></div><p class="live-small">'+esc(schedule)+'</p><p class="live-current-order">'+orderText+'</p><p>'+esc(changeText+(withdrawn.size?'／取消・除外 '+[...withdrawn].join('・')+'番':''))+'</p>'+(afterLockWithdrawals.length?'<p><b>確定後の取消・除外：'+esc(afterLockWithdrawals.join('・'))+'番</b></p>':'')+reasonDetails+axisCheck+
+    target.innerHTML='<div class="live-revision-title"><b>'+label+'</b><small>'+time(revision.calculated_at)+'</small></div><p class="live-small">'+esc(schedule)+'</p><p class="live-current-order">'+orderText+'</p><p>'+esc(changeText+(withdrawn.size?'／取消・除外 '+[...withdrawn].join('・')+'番':''))+'</p>'+(afterLockWithdrawals.length?'<p><b>確定後の取消・除外：'+esc(afterLockWithdrawals.join('・'))+'番</b></p>':'')+reasonDetails+axisCheck+trendTrial+
       '<p class="live-small">同馬場の確定 '+revision.same_surface_results.length+'R。'+(revision.trend_used?'人気帯と照合した脚質・枠・騎手の傾向も比較。':'材料不足のため馬場傾向の補正は保留。')+' <span style="color:#24744f">+ 補正</span> / <span style="color:#688b75">· 参考</span></p><h4>'+(final?'確定買い目':'直前の買い目判定')+'　'+esc(mainText)+'</h4>'+ticketText+
       '<p class="live-small">'+esc(main.reason)+(final?' 確定後は印と組合せを固定。価格未達・取消は見送り。':' 予想の補正は未校正。')+' 朝の買い目・近走指標は下に保存。</p>';
-    if(preservedOpen&&target.querySelector('details'))target.querySelector('details').open=true;
+    if(preservedOpen&&target.querySelector('details:not(.trend-trial)'))target.querySelector('details:not(.trend-trial)').open=true;
     const references=referenceTrends(race,feed,revision);
     const rankSelect=body.querySelector('.horse-sort');
     for(const horse of body.querySelectorAll('.horse')){

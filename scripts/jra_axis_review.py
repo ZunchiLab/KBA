@@ -7,6 +7,7 @@ from math import exp, isfinite, log
 from pathlib import Path
 
 from jra_simulation_features import simulation_features
+from jra_trend_trial import positive_trend_boost
 
 
 @lru_cache(maxsize=4)
@@ -57,7 +58,7 @@ def podium_rates(utilities):
     return top2, top3
 
 
-def compare_axis(race, morning, active, fresh, snapshot, calculated_at, order, model):
+def compare_axis(race, morning, active, fresh, snapshot, calculated_at, order, model, evidence=None):
     if model is None or len(active) < 3 or not order or not isinstance(race.get('distance_m'), int):
         return None
     checked = datetime.fromisoformat(snapshot['checked_at'])
@@ -88,6 +89,23 @@ def compare_axis(race, morning, active, fresh, snapshot, calculated_at, order, m
         return dict(number=active[index]['number'], morning_rank=active[index]['rank'],
                     top2=round(top2[index], 4), top3=round(top3[index], 4))
 
-    return dict(model=model['version'], odds_at=snapshot['checked_at'], calculated_at=calculated_at,
+    result = dict(model=model['version'], odds_at=snapshot['checked_at'], calculated_at=calculated_at,
                 morning_axis=morning[0]['number'], axis=describe(axis_index), challenger=describe(challenger_index),
                 gap_top3=round(gap, 4), review=gap >= .05, calibrated=False)
+
+    if not evidence:
+        return result
+    boosts = [positive_trend_boost(evidence.get(h['number'], {}).get('factors', [])) for h in active]
+    if not any(value for value, _ in boosts):
+        return result
+    applied_top2, applied_top3 = podium_rates([u + boost[0] for u, boost in zip(utilities, boosts)])
+    trial_order = sorted(range(len(active)), key=lambda i: (-applied_top3[i], i))
+    trial_rows = [
+        dict(number=active[i]['number'], top2=round(applied_top2[i], 4), top3=round(applied_top3[i], 4),
+             base_top3=round(top3[i], 4), utility_add=boosts[i][0], factors=boosts[i][1])
+        for i in trial_order
+    ]
+    result['trend_trial'] = dict(version='jra-same-day-positive-v1', odds_at=snapshot['checked_at'],
+                                 rows=trial_rows, base_leader=active[challenger_index]['number'],
+                                 trial_leader=active[trial_order[0]]['number'], calibrated=False)
+    return result
