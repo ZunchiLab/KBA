@@ -28,6 +28,9 @@
       &&horses.every(h=>Array.isArray(h.simulation?.features)&&h.simulation.features.length===14&&h.simulation.features.every(Number.isFinite));
   }
   const hasMarket=horses=>horses.every(h=>Number.isFinite(h.win)&&h.win>0);
+  const usesPrice=mode=>mode==='hybrid'||mode==='market-heavy';
+  const heavyEligible=race=>race.start_at.slice(0,10)>='2026-12-06'&&
+    ['turf','dirt'].includes(race.surface)&&Boolean(race.classText)&&race.classText!=='新馬';
   function simulate(horses,trials,seed,model=null,mode='legacy') {
     if(![1000,10000].includes(trials))throw Error('Unsupported trial count');
     const rng=random(seed);
@@ -35,8 +38,8 @@
     const counts=horses.map(()=>[0,0,0]);
     if(mode!=='legacy'&&validModel(horses,model)){
       const coef=mode==='pace'?model.coefficients:model.simple_coefficients;
-      const marketWeight=model.hybrid_market_weight;
-      const useMarket=mode==='hybrid'&&hasMarket(horses)&&marketWeight===0.5;
+      const marketWeight=mode==='market-heavy'?.9:model.hybrid_market_weight;
+      const useMarket=usesPrice(mode)&&hasMarket(horses)&&model.hybrid_market_weight===.5;
       const utilities=horses.map(h=>{const u=coef.reduce((sum,b,i)=>sum+b*h.simulation.features[i],0);return useMarket?(1-marketWeight)*u-marketWeight*Math.log(h.win):u;});
       const uniform=()=>Math.max(Number.EPSILON,rng());
       for(let run=0;run<trials;run++){
@@ -88,9 +91,11 @@
     if(liveMarket){const byNumber=new Map(priceSnapshot.runners.map(h=>[h.number,h]));horses=horses.map(h=>({...h,win:byNumber.get(h.number).win}));}
     const modelAvailable=validModel(horses,model);
     const marketAvailable=modelAvailable&&model.hybrid_market_weight===0.5&&hasMarket(horses);
-    const actualMode=modelAvailable?(requestedMode==='hybrid'&&!marketAvailable?'learned':requestedMode):'legacy';
+    const marketHeavyAvailable=marketAvailable&&heavyEligible(race);
+    const selectedMode=requestedMode==='market-heavy'&&!marketHeavyAvailable?'hybrid':requestedMode;
+    const actualMode=modelAvailable?(usesPrice(selectedMode)&&!marketAvailable?'learned':selectedMode):'legacy';
     const priceNote=liveMarket?(priceSnapshot!==snapshot?'前回確認単勝':'直近単勝'):sourceMode==='live'?'朝単勝へ代用':'朝単勝';
-    return {horses,modelAvailable,marketAvailable,actualMode,priceNote,
+    return {horses,modelAvailable,marketAvailable,marketHeavyAvailable,actualMode,priceNote,
       priceAt:liveMarket?priceSnapshot.checked_at:morningPriceAt,runnerAt:useLive?snapshot.checked_at:fixedAt,
       latestAt:snapshot?.checked_at??null,
       statusNote:sourceMode==='morning'?'朝版登録馬で比較':useLive?(snapshot!==snapshots[0]?'直近データ不完全・前回確認の出走情報':'直近取消・除外反映'):'直近の全頭照合済みデータなし・朝版登録馬',
@@ -102,7 +107,9 @@
     const slot=JSON.stringify([race.race_uid,sourceMode,requestedMode,count]);
     if(runs.get(slot)?.key===key)return runs.get(slot);
     if(info.horses.length<3||!info.horses.some(h=>['first','second','top2','top3'].some(k=>Number.isFinite(h.simulation?.[k])))){runs.delete(slot);return null;}
-    const seed=seedFor(JSON.stringify([race.race_uid,fixedAt,info.actualMode,model?.version,info.horses.map(h=>h.number)]));
+    // Share the same random draws so a comparison shows the effect of the input weights.
+    const seedMode=info.actualMode==='market-heavy'?'hybrid':info.actualMode;
+    const seed=seedFor(JSON.stringify([race.race_uid,fixedAt,seedMode,model?.version,info.horses.map(h=>h.number)]));
     const counts=simulate(info.horses,count,seed,model,info.actualMode);
     const result={...info,key,counts,trials:count,source:sourceMode,requestedMode,ranAt:new Date().toISOString()};
     runs.set(slot,result);
@@ -112,11 +119,11 @@
     const current=inputs(race,feed,fixedAt,model,source,mode);
     const saved=autoRun(race,feed,fixedAt,model,source,mode,trials);
     const fmt=stamp=>stamp?new Date(stamp).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',hour12:false}):'未取得';
-    const modeNames={hybrid:'複合モデル',learned:'独自学習',pace:'展開試験',legacy:'旧方式'};
-    const controls=(current.modelAvailable?'<div class="sim-controls">'+(current.marketAvailable?[['hybrid','複合モデル']]:[]).concat([['learned','独自学習'],['pace','展開試験'],['legacy','旧方式']]).map(([k,v])=>'<button type="button" data-sim-mode="'+k+'" aria-pressed="'+(current.actualMode===k)+'">'+v+'</button>').join('')+'</div>':'')+
+    const modeNames={hybrid:'複合モデル','market-heavy':'オッズ重視・試験',learned:'独自学習',pace:'展開試験',legacy:'旧方式'};
+    const controls=(current.modelAvailable?'<div class="sim-controls">'+(current.marketAvailable?[['hybrid','複合モデル']]:[]).concat(current.marketHeavyAvailable?[['market-heavy','オッズ重視・試験']]:[],[['learned','独自学習'],['pace','展開試験'],['legacy','旧方式']]).map(([k,v])=>'<button type="button" data-sim-mode="'+k+'" aria-pressed="'+(current.actualMode===k)+'">'+v+'</button>').join('')+'</div>':'')+
       '<div class="sim-controls">'+[['live','直近データ'],['morning','朝版比較']].map(([k,v])=>'<button type="button" data-sim-source="'+k+'" aria-pressed="'+(source===k)+'">'+v+'</button>').join('')+'</div>'+
       '<div class="sim-controls">'+[1000,10000].map(n=>'<button type="button" data-sim-trials="'+n+'" aria-pressed="'+(trials===n)+'">'+n.toLocaleString('ja-JP')+'回</button>').join('')+'</div>'+
-      '<p class="live-small">自動更新入力：'+esc(current.priceNote)+' '+fmt(current.priceAt)+' JST ／ '+esc(current.statusNote)+'。価格は複合モデルのみ使用。</p>';
+      '<p class="live-small">自動更新入力：'+esc(current.priceNote)+' '+fmt(current.priceAt)+' JST ／ '+esc(current.statusNote)+'。価格は複合・オッズ重視モードで使用。</p>';
     let output='<p>自動計算結果がありません。</p>';
     if(current.horses.length<3||!current.horses.some(h=>['first','second','top2','top3'].some(k=>Number.isFinite(h.simulation?.[k]))))output='<p>有効な出走馬・比較指数が不足しているため試行できません。</p>';
     if(saved){
@@ -130,11 +137,11 @@
       const changed=saved.priceAt!==current.priceAt||saved.runnerAt!==current.runnerAt||saved.source!==source||saved.requestedMode!==mode||saved.trials!==trials;
       output='<section class="sim-result"><p><b>実行結果 '+saved.trials.toLocaleString('ja-JP')+'回 · '+esc(modeNames[saved.actualMode])+'</b></p><p class="live-small">実行 '+fmt(saved.ranAt)+' JST ／ '+saved.horses.length+'頭<br>指数固定 '+fmt(fixedAt)+' JST ／ '+esc(saved.priceNote)+' '+fmt(saved.priceAt)+' JST<br>出走情報 '+fmt(saved.runnerAt)+' JST</p>'+(changed?'<p class="sim-stale">新しい入力または設定があります。結果を更新するには再実行してください。</p>':'')+
         '<table><thead><tr><th><button type="button" data-sim-sort="number">馬番・馬名</button></th>'+columns.map(([k,v])=>'<th><button type="button" data-sim-sort="'+k+'">'+v+(sort===k?(ascending?'↑':'↓'):'')+'</button></th>').join('')+'</tr></thead><tbody>'+
-        data.map(h=>'<tr><td>'+h.number+' '+esc(h.name)+'<small>'+esc(h.simulation?.method||'資料なし')+(saved.actualMode==='hybrid'?' · 単'+esc(h.win)+'倍':'')+'</small></td>'+columns.map(([k])=>cell(h[k])).join('')+'</tr>').join('')+'</tbody></table></section>';
+        data.map(h=>'<tr><td>'+h.number+' '+esc(h.name)+'<small>'+esc(h.simulation?.method||'資料なし')+(usesPrice(saved.actualMode)?' · 単'+esc(h.win)+'倍':'')+'</small></td>'+columns.map(([k])=>cell(h[k])).join('')+'</tr>').join('')+'</tbody></table></section>';
     }
     return '<section class="simulation-view"><style>.simulation-view table{table-layout:fixed;width:100%;font-size:.72rem}.simulation-view th button{font:inherit;padding:3px;white-space:nowrap}.simulation-view th:first-child{width:28%}.simulation-view td small{display:block;font-size:.65rem;color:#53675c}.simulation-view td b{white-space:nowrap}.sim-track{height:3px;background:#e1eae4}.sim-track i{display:block;height:100%;background:#278469}.simulation-view .sim-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.simulation-view .sim-controls button{flex:1 1 auto;padding:6px}.simulation-view .sim-controls button[aria-pressed=true],.sim-run{background:#17634c;color:white}.sim-run{width:100%;min-height:44px;font-weight:bold;border-radius:8px}.simulation-view td:first-child{overflow-wrap:anywhere}.sim-stale{background:#fff1c6;padding:8px;border-radius:6px}</style>'+
       '<h3>レースシミュレーション</h3><p class="live-small">取得済みの入力で実行。指数・印は朝版固定。直近の馬場・騎手傾向や馬体重を確率へ直接反映する効果は未検証。入力更新時に自動再計算。予想確定期限後の情報は使いません。</p>'+controls+output+
-      '<details><summary>試行方法・注意点</summary><p>学習モデルは過去の役割指数、順位、距離・休養・資料量を使用。複合モデルは独自評価と単勝オッズを等重みで合成。直近データでは未発走時点の価格と取消を使用し、発走6分前より後の取得は使用対象外。最新データが不完全なら前回の全頭照合済み情報を使用。同じ出走状態の全頭価格がなければ朝版価格を代用。試行結果は実際の確率・期待値の校正済み値ではありません。直近オッズへの適用は今後の検証対象です。</p></details></section>';
+      '<details><summary>試行方法・注意点</summary><p>学習モデルは過去の役割指数、順位、距離・休養・資料量を使用。複合モデルは独自評価と単勝オッズを等重みで合成。オッズ重視・試験は平地既走戦の比較用で、モデル内の単勝オッズの重みを90%に設定。直近データでは未発走時点の価格と取消を使用し、発走6分前より後の取得は使用対象外。最新データが不完全なら前回の全頭照合済み情報を使用。同じ出走状態の全頭価格がなければ朝版価格を代用。試行結果は実際の確率・期待値の校正済み値ではありません。直近オッズへの適用は今後の検証対象です。</p></details></section>';
   }
   function control(target,race,feed,fixedAt,model){
     if(target.dataset.simRun){return true;}

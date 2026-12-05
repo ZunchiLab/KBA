@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');
+const model=require('../data/models/jra-simulation-pace-v3.json');
+require('../assets/js/jra-race-simulation.js');
+const e=global.KbaRaceSimulation;
+const race={race_uid:'mix-new',race:7,start_at:'2026-12-06T14:00:00+09:00',surface:'dirt',classText:'1勝クラス',
+  horses:[1,2,3,4,5].map(number=>({number,win:number===1?1.5:4+number,simulation:{top3:50,features:[number===2?3:0,0,0,0,0,0,0,0,0,0,0,0,0,0]}}))};
+const time='2026-12-06T07:30:00+09:00';
+const baseline=e.autoRun(race,{},time,model);
+const research=e.autoRun(race,{},time,model,'morning','market-heavy');
+assert.equal(baseline.actualMode,'hybrid');
+assert.equal(research.actualMode,'market-heavy');
+assert.ok(research.counts[0][0] > baseline.counts[0][0]);
+for(let place=0;place<3;place++)assert.equal(research.counts.reduce((total,h)=>total+h[place],0),10000);
+assert.strictEqual(e.autoRun(race,{},time,model,'morning','market-heavy'),research);
+assert.match(e.render(race,{},time,model),/オッズ重視・試験/);
+assert.equal(e.inputs({...race,classText:'新馬'},{},time,model,'morning','market-heavy').actualMode,'hybrid');
+assert.equal(e.inputs({...race,start_at:'2026-12-05T14:00:00+09:00'},{},time,model,'morning','market-heavy').actualMode,'hybrid');
+const missing={...race,horses:race.horses.map(h=>h.number===1?{...h,win:null}:h)};
+assert.equal(e.inputs(missing,{},time,model,'morning','market-heavy').actualMode,'learned');
+console.log('PASS research blend uses odds, keeps 10,000 trials and gates on eligible fields');

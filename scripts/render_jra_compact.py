@@ -402,6 +402,7 @@ def render(d,json_name,results):
         for race in races:
             original=next(r for r in all_races if r['race_uid']==race['race_uid'])
             race['surface']=original.get('surface')
+            race['classText']=original.get('class_text')
             race['distance']=original.get('distance_m')
             if authority=='nar':race['going']=original.get('going')
             for h in race['horses']:
