@@ -9,8 +9,8 @@
     "sha256": "dbbfd141deb8f325178596dd7d0e651ba502afb1e707b510a01eeb7d4d9d833c",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-12-05T16:31:03+09:00",
-  "last_poll_at": "2026-12-05T16:31:03+09:00",
+  "updated_at": "2026-12-05T16:33:09+09:00",
+  "last_poll_at": "2026-12-05T16:33:09+09:00",
   "published_at": null,
   "races": [
     {
@@ -3849,8 +3849,8 @@
       "race_uid": "jra-2026-12-05-nakayama-r12",
       "race_no": 12,
       "start_at": "2026-12-05T16:20:00+09:00",
-      "status": "partial",
-      "official_confirmed": false,
+      "status": "confirmed",
+      "official_confirmed": true,
       "source": {
         "provider": "JRA",
         "url": "https://jra.jp/JRADB/accessS.html",
@@ -3858,13 +3858,13 @@
         "request_fields": {
           "cname": "pw01sde0106202605011220261205/F1"
         },
-        "retrieved_at": "2026-12-05T16:31:05+09:00",
-        "raw_sha256": "c8282e54d5e97cc25b0f7c89ef62b2356fabef1dce4bc459013dec25be179e08",
-        "raw_file": "data/results/sources/jra/2026-12-05/nakayama/c8282e54d5e97cc25b0f7c89ef62b2356fabef1dce4bc459013dec25be179e08.raw.html",
+        "retrieved_at": "2026-12-05T16:33:10+09:00",
+        "raw_sha256": "3af64bbfc8326b8aa9ebd2d342af818e3aced20aef3f255584a426791e527081",
+        "raw_file": "data/results/sources/jra/2026-12-05/nakayama/3af64bbfc8326b8aa9ebd2d342af818e3aced20aef3f255584a426791e527081.raw.html",
         "encoding": "cp932"
       },
-      "source_checked_at": "2026-12-05T16:31:05+09:00",
-      "rows_complete": false,
+      "source_checked_at": "2026-12-05T16:33:10+09:00",
+      "rows_complete": true,
       "rows": [
         {
           "number": 1,
@@ -3879,7 +3879,10 @@
           "final_win_odds": null,
           "frame": 1,
           "jockey": "佐藤 翔馬",
-          "corners": []
+          "corners": [
+            3,
+            3
+          ]
         },
         {
           "number": 2,
@@ -3887,14 +3890,17 @@
           "finish": 2,
           "runner_status": "finished",
           "official_status_text": "2",
-          "time": "",
+          "time": "1:07.5",
           "margin": "クビ",
           "last_3f": "",
           "final_popularity": "6",
           "final_win_odds": null,
           "frame": 1,
           "jockey": "菅原 明良",
-          "corners": []
+          "corners": [
+            1,
+            1
+          ]
         },
         {
           "number": 4,
@@ -3902,14 +3908,17 @@
           "finish": 3,
           "runner_status": "finished",
           "official_status_text": "3",
-          "time": "",
+          "time": "1:07.6",
           "margin": "クビ",
           "last_3f": "",
           "final_popularity": "1",
           "final_win_odds": null,
           "frame": 2,
           "jockey": "C.ルメール",
-          "corners": []
+          "corners": [
+            10,
+            12
+          ]
         },
         {
           "number": 3,
@@ -3917,14 +3926,17 @@
           "finish": 4,
           "runner_status": "finished",
           "official_status_text": "4",
-          "time": "",
+          "time": "1:07.6",
           "margin": "クビ",
           "last_3f": "",
           "final_popularity": "2",
           "final_win_odds": null,
           "frame": 2,
           "jockey": "R.ムーア",
-          "corners": []
+          "corners": [
+            7,
+            9
+          ]
         },
         {
           "number": 15,
@@ -3932,14 +3944,215 @@
           "finish": 5,
           "runner_status": "finished",
           "official_status_text": "5",
-          "time": "",
+          "time": "1:07.8",
           "margin": "１ 1/4",
           "last_3f": "",
           "final_popularity": "11",
           "final_win_odds": null,
           "frame": 8,
           "jockey": "横山 武史",
-          "corners": []
+          "corners": [
+            9,
+            7
+          ]
+        },
+        {
+          "number": 13,
+          "name": "アイムインディ",
+          "finish": 6,
+          "runner_status": "finished",
+          "official_status_text": "6",
+          "time": "1:07.9",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "10",
+          "final_win_odds": null,
+          "frame": 7,
+          "jockey": "大野 拓弥",
+          "corners": [
+            13,
+            13
+          ]
+        },
+        {
+          "number": 11,
+          "name": "スムースベルベット",
+          "finish": 7,
+          "runner_status": "finished",
+          "official_status_text": "7",
+          "time": "1:07.9",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "12",
+          "final_win_odds": null,
+          "frame": 6,
+          "jockey": "嶋田 純次",
+          "corners": [
+            3,
+            3
+          ]
+        },
+        {
+          "number": 7,
+          "name": "イゾラフェリーチェ",
+          "finish": 8,
+          "runner_status": "finished",
+          "official_status_text": "8",
+          "time": "1:07.9",
+          "margin": "アタマ",
+          "last_3f": "",
+          "final_popularity": "3",
+          "final_win_odds": null,
+          "frame": 4,
+          "jockey": "A.プーシャン",
+          "corners": [
+            6,
+            6
+          ]
+        },
+        {
+          "number": 8,
+          "name": "ホワイトドラゴン",
+          "finish": 9,
+          "runner_status": "finished",
+          "official_status_text": "9",
+          "time": "1:08.0",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "5",
+          "final_win_odds": null,
+          "frame": 4,
+          "jockey": "横山 和生",
+          "corners": [
+            7,
+            7
+          ]
+        },
+        {
+          "number": 6,
+          "name": "ヴィヴァクラウン",
+          "finish": 10,
+          "runner_status": "finished",
+          "official_status_text": "10",
+          "time": "1:08.1",
+          "margin": "３／４",
+          "last_3f": "",
+          "final_popularity": "13",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "木幡 巧也",
+          "corners": [
+            10,
+            9
+          ]
+        },
+        {
+          "number": 12,
+          "name": "ホウオウブースター",
+          "finish": 11,
+          "runner_status": "finished",
+          "official_status_text": "11",
+          "time": "1:08.2",
+          "margin": "１／２",
+          "last_3f": "",
+          "final_popularity": "16",
+          "final_win_odds": null,
+          "frame": 6,
+          "jockey": "長浜 鴻緒",
+          "corners": [
+            15,
+            15
+          ]
+        },
+        {
+          "number": 14,
+          "name": "トラスコンガーデン",
+          "finish": 12,
+          "runner_status": "finished",
+          "official_status_text": "12",
+          "time": "1:08.3",
+          "margin": "１／２",
+          "last_3f": "",
+          "final_popularity": "14",
+          "final_win_odds": null,
+          "frame": 7,
+          "jockey": "江田 照男",
+          "corners": [
+            10,
+            9
+          ]
+        },
+        {
+          "number": 10,
+          "name": "ジャガード",
+          "finish": 13,
+          "runner_status": "finished",
+          "official_status_text": "13",
+          "time": "1:08.4",
+          "margin": "アタマ",
+          "last_3f": "",
+          "final_popularity": "15",
+          "final_win_odds": null,
+          "frame": 5,
+          "jockey": "吉田 豊",
+          "corners": [
+            15,
+            13
+          ]
+        },
+        {
+          "number": 16,
+          "name": "ウィングブルー",
+          "finish": 14,
+          "runner_status": "finished",
+          "official_status_text": "14",
+          "time": "1:08.4",
+          "margin": "ハナ",
+          "last_3f": "",
+          "final_popularity": "4",
+          "final_win_odds": null,
+          "frame": 8,
+          "jockey": "戸崎 圭太",
+          "corners": [
+            3,
+            3
+          ]
+        },
+        {
+          "number": 5,
+          "name": "ハイヤーマーク",
+          "finish": 15,
+          "runner_status": "finished",
+          "official_status_text": "15",
+          "time": "1:08.4",
+          "margin": "ハナ",
+          "last_3f": "",
+          "final_popularity": "7",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "丹内 祐次",
+          "corners": [
+            13,
+            15
+          ]
+        },
+        {
+          "number": 9,
+          "name": "スターウェーブ",
+          "finish": 16,
+          "runner_status": "finished",
+          "official_status_text": "16",
+          "time": "1:09.0",
+          "margin": "４",
+          "last_3f": "",
+          "final_popularity": "9",
+          "final_win_odds": null,
+          "frame": 5,
+          "jockey": "三浦 皇成",
+          "corners": [
+            2,
+            2
+          ]
         }
       ],
       "payouts": [
