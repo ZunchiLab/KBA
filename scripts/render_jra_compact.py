@@ -193,8 +193,18 @@ def render(d,json_name,results):
                      '<p><b>買う組を選ぶ</b>　各レースの本線に、券種・馬番・馬名・必要オッズを表示します。見送りも予想の結論です。</p>'
                      '<p><b>相手を比べる</b>　印は距離・クラス・展開まで考えた予想順。馬連は「連対」、ワイド・三連複は「3着内」の指標で実績を見比べられます。</p>'
                      '<p><b>旧「圏内比較」</b>　直近4走までの着順を重く見た旧総合指数の内訳です。4役割は最大8走を使い、同じレース内で50を基準に比べます。55点は55％を意味しません。</p>'+diagnostic+'</details>')
-    elif d.get('presentation',{}).get('day_notice'):
+    if d.get('presentation',{}).get('day_notice'):
         parts.append('<p class="day-summary">'+E(d['presentation']['day_notice'])+'</p>')
+    forecasts = d.get('weather_review', {}).get('forecasts', [])
+    if forecasts:
+        rows = ''.join(
+            f'<li>{E(w["venue"])}周辺（{E(w["area"])}） '
+            f'午前 {E(w["rain_06_12"])}% ／ 12〜18時 {E(w["rain_12_18"])}% '
+            f'<a href="{E(w["url"])}">気象庁</a></li>' for w in forecasts
+        )
+        published = forecasts[0]['reported_at'][11:16]
+        parts.append(f'<details class="day-summary"><summary>雨の見通し（気象庁 {E(published)} JST）</summary>'
+                     f'<ul>{rows}</ul></details>')
     parts.append('<section class="result-toolbar" id="results-panel"><button id="refresh-results" type="button">結果を更新</button><details><summary>取得状況</summary><p id="result-status" role="status" aria-live="polite">'+E('保存結果を表示' if results else '発走前・結果未取得')+'</p></details></section><p id="empty-state" hidden>該当レースなし</p>')
     for v in d['venues']:
         key=v['venue_key'];vr=sorted((r for r in all_races if r['venue_key']==key),key=lambda r:r['race'])
