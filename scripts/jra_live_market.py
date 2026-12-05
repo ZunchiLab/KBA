@@ -27,7 +27,7 @@ def prices_for(raw, kind, wanted):
     return prices
 
 
-def update_market(data, races, fetch, stamp, date):
+def update_market(data, races, fetch, stamp, date, simulation_model=None):
     """Check races in the next 90 minutes every five minutes. Keep last good data."""
     market = data.setdefault('market', {})
     for race in races:
@@ -87,7 +87,7 @@ def update_market(data, races, fetch, stamp, date):
                     finalize(item,race,calculated)
                 continue
             if not item.get('final') and calculated<=cutoff:
-                snapshot['revision']=create_revision(race,data,races,snapshot,calculated.isoformat(timespec='seconds'))
+                snapshot['revision']=create_revision(race,data,races,snapshot,calculated.isoformat(timespec='seconds'),simulation_model=simulation_model)
             else:
                 snapshot['revision']=None
             item['snapshots'].append(snapshot)

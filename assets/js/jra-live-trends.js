@@ -237,9 +237,13 @@
     const ticketText=tickets.length?'<p><b>'+esc(kinds[main.kind]||main.kind)+' '+tickets.map(t=>esc(t.numbers.join('−')+' '+(t.lower===null?'価格未取得':t.lower+(t.upper!==t.lower?'〜'+t.upper:'')+'倍')+'（下限'+t.minimum+'）')).join(' / ')+'</b></p><p class="live-small">'+tickets.length+'点・'+tickets.reduce((n,t)=>n+(t.example_stake_yen||0),0).toLocaleString()+'円例</p>':'';
     const rows=changed.map(c=>[horseName(race,c.number),c.from_rank+'→'+c.to_rank,revisionReason(revision.horse_evidence.find(e=>e.number===c.number))]);
     const reasonDetails=rows.length?'<details><summary>変更理由 '+rows.length+'頭</summary>'+table(['馬','順位','根拠'],rows)+'</details>':'';
+    const audit=revision.axis_review;
+    const axisCheck=audit?.review?'<p class="live-small">◎の再確認候補 '+esc(horseName(race,audit.challenger.number))+
+      '（モデル内3着内 '+(100*audit.challenger.top3).toFixed(1)+'% ／ 現在の軸 '+(100*audit.axis.top3).toFixed(1)+
+      '%、未校正） · 単勝確認 '+esc(time(audit.odds_at))+'</p>':'';
     const preservedOpen=target.querySelector('details')?.open;
     target.hidden=false;
-    target.innerHTML='<div class="live-revision-title"><b>'+label+'</b><small>'+time(revision.calculated_at)+'</small></div><p class="live-small">'+esc(schedule)+'</p><p class="live-current-order">'+orderText+'</p><p>'+esc(changeText+(withdrawn.size?'／取消・除外 '+[...withdrawn].join('・')+'番':''))+'</p>'+(afterLockWithdrawals.length?'<p><b>確定後の取消・除外：'+esc(afterLockWithdrawals.join('・'))+'番</b></p>':'')+reasonDetails+
+    target.innerHTML='<div class="live-revision-title"><b>'+label+'</b><small>'+time(revision.calculated_at)+'</small></div><p class="live-small">'+esc(schedule)+'</p><p class="live-current-order">'+orderText+'</p><p>'+esc(changeText+(withdrawn.size?'／取消・除外 '+[...withdrawn].join('・')+'番':''))+'</p>'+(afterLockWithdrawals.length?'<p><b>確定後の取消・除外：'+esc(afterLockWithdrawals.join('・'))+'番</b></p>':'')+reasonDetails+axisCheck+
       '<p class="live-small">同馬場の確定 '+revision.same_surface_results.length+'R。'+(revision.trend_used?'人気帯と照合した脚質・枠・騎手の傾向も比較。':'材料不足のため馬場傾向の補正は保留。')+' <span style="color:#24744f">+ 補正</span> / <span style="color:#688b75">· 参考</span></p><h4>'+(final?'確定買い目':'直前の買い目判定')+'　'+esc(mainText)+'</h4>'+ticketText+
       '<p class="live-small">'+esc(main.reason)+(final?' 確定後は印と組合せを固定。価格未達・取消は見送り。':' 予想の補正は未校正。')+' 朝の買い目・近走指標は下に保存。</p>';
     if(preservedOpen&&target.querySelector('details'))target.querySelector('details').open=true;

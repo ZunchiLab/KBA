@@ -128,9 +128,11 @@ def update(config,recheck=False):
             else:data['races'][i]=fresh
         except Exception as e:old['refresh_error']=dict(at=stamp,reason=str(e))
     if d.get('presentation',{}).get('live_trends'):
+        from jra_axis_review import forecast_model
         from jra_live_market import update_market
+        model=forecast_model(ROOT,d)
         for key,(path,data) in datasets.items():
-            update_market(data,[r for r in d['races'] if r['venue_key']==key],raw_fetch,stamp,d['date_jst'])
+            update_market(data,[r for r in d['races'] if r['venue_key']==key],raw_fetch,stamp,d['date_jst'],simulation_model=model)
     for key,(path,data) in datasets.items():
         before=json.loads(path.read_text(encoding='utf-8')) if path.exists() else None
         data['last_poll_at']=stamp

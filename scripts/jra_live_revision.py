@@ -1,6 +1,7 @@
 """Conservative, experimental race-day changes to a frozen JRA forecast."""
 from datetime import datetime
 from math import log
+from jra_axis_review import compare_axis
 
 VERSION = 'race-day-review-v1'
 
@@ -76,7 +77,7 @@ def trend_signal(rows, field, value, min_count, min_races, strength):
                 placed=hits,expected_placed=round(expected,2),difference=round(difference,3),weight=weight)
 
 
-def create_revision(race, data, races, snapshot, calculated_at):
+def create_revision(race, data, races, snapshot, calculated_at, simulation_model=None):
     """Save only prospective, timestamped rankings. The morning forecast is immutable."""
     cutoff = _stamp(calculated_at)
     if cutoff >= _stamp(race['start_at']) or _stamp(snapshot['checked_at']) > cutoff:
@@ -151,10 +152,12 @@ def create_revision(race, data, races, snapshot, calculated_at):
         if retained and all(t.get('lower') is not None and t['lower']>=t['minimum'] for t in retained):
             live_tickets = retained
     decision = '条件達成' if live_tickets else '見送り'
+    axis_review = compare_axis(race, morning, active, fresh, snapshot, calculated_at, order, simulation_model) if eligible and market_valid else None
     return dict(version=VERSION,calculated_at=calculated_at,source_checked_at=snapshot['checked_at'],
                 mode='市場参考' if market_mode else '試験的な順位補正' if eligible else '比較保留',
                 order=order,marks=marks,withdrawn=removed,changes=changes,horse_evidence=list(evidence.values()),
                 same_surface_results=result_sources,trend_used=enough_results,market_comparable=market_valid,
+                **({'axis_review': axis_review} if axis_review is not None else {}),
                 main_review=dict(decision=decision,kind=main['kind'] if main else None,tickets=live_tickets,
                                  reason='朝に比較した組合せの範囲で修正印の軸・候補と現在価格を確認。' if live_tickets else '朝の本線がない、または修正印・候補・全点価格条件を満たす構成なし。'),
                 limitations='順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。')
