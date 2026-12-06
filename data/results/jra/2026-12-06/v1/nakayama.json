@@ -9,8 +9,8 @@
     "sha256": "1563e6020f7e2c6e7e0dbd7d7285895ff19178ff44695484a8971dc02d9a3331",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-12-06T11:02:33+09:00",
-  "last_poll_at": "2026-12-06T11:02:33+09:00",
+  "updated_at": "2026-12-06T11:06:47+09:00",
+  "last_poll_at": "2026-12-06T11:06:47+09:00",
   "published_at": null,
   "races": [
     {
@@ -26923,9 +26923,322 @@
             },
             "limitations": "順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。"
           }
+        },
+        {
+          "checked_at": "2026-12-06T11:06:49+09:00",
+          "page_time": "発走時刻： 11時20分",
+          "runners": [
+            {
+              "number": 1,
+              "win": 8.7,
+              "status": "出走",
+              "body": "478(-8)",
+              "jockey": "小野寺 祐太"
+            },
+            {
+              "number": 2,
+              "win": 3.7,
+              "status": "出走",
+              "body": "542(+2)",
+              "jockey": "上野 翔"
+            },
+            {
+              "number": 3,
+              "win": 1.8,
+              "status": "出走",
+              "body": "474(+4)",
+              "jockey": "高田 潤"
+            },
+            {
+              "number": 4,
+              "win": 82.8,
+              "status": "出走",
+              "body": "498(+22)",
+              "jockey": "五十嵐 雄祐"
+            },
+            {
+              "number": 5,
+              "win": 8.1,
+              "status": "出走",
+              "body": "472(-2)",
+              "jockey": "小坂 忠士"
+            },
+            {
+              "number": 6,
+              "win": 34.1,
+              "status": "出走",
+              "body": "488(+2)",
+              "jockey": "小牧 加矢太"
+            },
+            {
+              "number": 7,
+              "win": 28.5,
+              "status": "出走",
+              "body": "488(+4)",
+              "jockey": "伴 啓太"
+            },
+            {
+              "number": 8,
+              "win": 24.0,
+              "status": "出走",
+              "body": "488(-2)",
+              "jockey": "中村 将之"
+            },
+            {
+              "number": 9,
+              "win": 108.3,
+              "status": "出走",
+              "body": "512(-3)",
+              "jockey": "大江原 圭"
+            },
+            {
+              "number": 10,
+              "win": 12.4,
+              "status": "出走",
+              "body": "490(+8)",
+              "jockey": "▲水沼 元輝"
+            }
+          ],
+          "tickets": [],
+          "source": {
+            "provider": "JRA",
+            "url": "https://jra.jp/JRADB/accessO.html",
+            "method": "POST",
+            "request_fields": {
+              "cname": "pw151ouS306202605020420261206Z/20"
+            },
+            "retrieved_at": "2026-12-06T11:06:49+09:00",
+            "raw_sha256": "b3c6fc89b1a7bf079767548b3145fa488468774e3685ace2c2114447c2e2eb05",
+            "raw_file": "data/results/sources/jra/2026-12-06/nakayama_market/b3c6fc89b1a7bf079767548b3145fa488468774e3685ace2c2114447c2e2eb05.raw.html",
+            "encoding": "cp932"
+          },
+          "revision": {
+            "version": "race-day-review-v1",
+            "calculated_at": "2026-12-06T11:06:49+09:00",
+            "source_checked_at": "2026-12-06T11:06:49+09:00",
+            "mode": "比較保留",
+            "order": [
+              2,
+              5,
+              3,
+              1,
+              10,
+              7,
+              4,
+              6,
+              8,
+              9
+            ],
+            "marks": {
+              "2": "暫定◎",
+              "5": "暫定○",
+              "3": "暫定▲",
+              "1": "暫定△",
+              "10": "無印",
+              "7": "無印",
+              "4": "無印",
+              "6": "無印",
+              "8": "無印",
+              "9": "無印"
+            },
+            "withdrawn": [],
+            "changes": [],
+            "horse_evidence": [
+              {
+                "number": 2,
+                "morning_rank": 1,
+                "base_rank": 1,
+                "correction": 0,
+                "comparison_value": 1,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.831,
+                    "morning_odds": 3.1,
+                    "latest_odds": 3.7,
+                    "weight": 0
+                  }
+                ],
+                "rank": 1
+              },
+              {
+                "number": 5,
+                "morning_rank": 2,
+                "base_rank": 2,
+                "correction": 0,
+                "comparison_value": 2,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.576,
+                    "morning_odds": 4.7,
+                    "latest_odds": 8.1,
+                    "weight": 0
+                  }
+                ],
+                "rank": 2
+              },
+              {
+                "number": 3,
+                "morning_rank": 3,
+                "base_rank": 3,
+                "correction": 0,
+                "comparison_value": 3,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 2.26,
+                    "morning_odds": 4.1,
+                    "latest_odds": 1.8,
+                    "weight": 0
+                  }
+                ],
+                "rank": 3
+              },
+              {
+                "number": 1,
+                "morning_rank": 4,
+                "base_rank": 4,
+                "correction": 0,
+                "comparison_value": 4,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.719,
+                    "morning_odds": 6.3,
+                    "latest_odds": 8.7,
+                    "weight": 0
+                  }
+                ],
+                "rank": 4
+              },
+              {
+                "number": 10,
+                "morning_rank": 5,
+                "base_rank": 5,
+                "correction": 0,
+                "comparison_value": 5,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.904,
+                    "morning_odds": 11.3,
+                    "latest_odds": 12.4,
+                    "weight": 0
+                  }
+                ],
+                "rank": 5
+              },
+              {
+                "number": 7,
+                "morning_rank": 6,
+                "base_rank": 6,
+                "correction": 0,
+                "comparison_value": 6,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.561,
+                    "morning_odds": 16.1,
+                    "latest_odds": 28.5,
+                    "weight": 0
+                  }
+                ],
+                "rank": 6
+              },
+              {
+                "number": 4,
+                "morning_rank": 7,
+                "base_rank": 7,
+                "correction": 0,
+                "comparison_value": 7,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.64,
+                    "morning_odds": 53.4,
+                    "latest_odds": 82.8,
+                    "weight": 0
+                  }
+                ],
+                "rank": 7
+              },
+              {
+                "number": 6,
+                "morning_rank": 8,
+                "base_rank": 8,
+                "correction": 0,
+                "comparison_value": 8,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.431,
+                    "morning_odds": 14.8,
+                    "latest_odds": 34.1,
+                    "weight": 0
+                  }
+                ],
+                "rank": 8
+              },
+              {
+                "number": 8,
+                "morning_rank": 9,
+                "base_rank": 9,
+                "correction": 0,
+                "comparison_value": 9,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.566,
+                    "morning_odds": 13.7,
+                    "latest_odds": 24.0,
+                    "weight": 0
+                  }
+                ],
+                "rank": 9
+              },
+              {
+                "number": 9,
+                "morning_rank": 10,
+                "base_rank": 10,
+                "correction": 0,
+                "comparison_value": 10,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.625,
+                    "morning_odds": 68.2,
+                    "latest_odds": 108.3,
+                    "weight": 0
+                  }
+                ],
+                "rank": 10
+              }
+            ],
+            "same_surface_results": [],
+            "trend_used": false,
+            "market_comparable": true,
+            "main_review": {
+              "decision": "見送り",
+              "kind": null,
+              "tickets": [],
+              "reason": "朝の本線がない、または修正印・候補・全点価格条件を満たす構成なし。"
+            },
+            "limitations": "順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。"
+          }
         }
       ],
-      "attempted_at": "2026-12-06T11:00:28+09:00",
+      "attempted_at": "2026-12-06T11:06:48+09:00",
       "error": null
     },
     "5": {
@@ -28621,9 +28934,432 @@
             },
             "limitations": "順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。"
           }
+        },
+        {
+          "checked_at": "2026-12-06T11:06:50+09:00",
+          "page_time": "発走時刻： 12時10分",
+          "runners": [
+            {
+              "number": 1,
+              "win": 32.7,
+              "status": "出走",
+              "body": "",
+              "jockey": "丹内 祐次"
+            },
+            {
+              "number": 2,
+              "win": 41.4,
+              "status": "出走",
+              "body": "",
+              "jockey": "▲遠藤 汰月"
+            },
+            {
+              "number": 3,
+              "win": 3.2,
+              "status": "出走",
+              "body": "",
+              "jockey": "松岡 正海"
+            },
+            {
+              "number": 4,
+              "win": 42.9,
+              "status": "出走",
+              "body": "",
+              "jockey": "柴田 大知"
+            },
+            {
+              "number": 5,
+              "win": 82.7,
+              "status": "出走",
+              "body": "",
+              "jockey": "木幡 育也"
+            },
+            {
+              "number": 6,
+              "win": 4.1,
+              "status": "出走",
+              "body": "",
+              "jockey": "◇小林 美駒"
+            },
+            {
+              "number": 7,
+              "win": 8.8,
+              "status": "出走",
+              "body": "",
+              "jockey": "武藤 雅"
+            },
+            {
+              "number": 8,
+              "win": 67.8,
+              "status": "出走",
+              "body": "",
+              "jockey": "▲水沼 元輝"
+            },
+            {
+              "number": 9,
+              "win": 13.3,
+              "status": "出走",
+              "body": "",
+              "jockey": "佐々木 大輔"
+            },
+            {
+              "number": 10,
+              "win": 11.5,
+              "status": "出走",
+              "body": "",
+              "jockey": "横山 琉人"
+            },
+            {
+              "number": 11,
+              "win": 5.7,
+              "status": "出走",
+              "body": "",
+              "jockey": "津村 明秀"
+            },
+            {
+              "number": 12,
+              "win": 6.8,
+              "status": "出走",
+              "body": "",
+              "jockey": "横山 武史"
+            }
+          ],
+          "tickets": [],
+          "source": {
+            "provider": "JRA",
+            "url": "https://jra.jp/JRADB/accessO.html",
+            "method": "POST",
+            "request_fields": {
+              "cname": "pw151ouS306202605020520261206Z/D5"
+            },
+            "retrieved_at": "2026-12-06T11:06:50+09:00",
+            "raw_sha256": "98b94154f7531b52e8690d08e2b53f0e4ffedaba09982f932ecc10a981d06c48",
+            "raw_file": "data/results/sources/jra/2026-12-06/nakayama_market/98b94154f7531b52e8690d08e2b53f0e4ffedaba09982f932ecc10a981d06c48.raw.html",
+            "encoding": "cp932"
+          },
+          "revision": {
+            "version": "race-day-review-v1",
+            "calculated_at": "2026-12-06T11:06:50+09:00",
+            "source_checked_at": "2026-12-06T11:06:50+09:00",
+            "mode": "市場参考",
+            "order": [
+              3,
+              6,
+              11,
+              12,
+              7,
+              10,
+              9,
+              1,
+              2,
+              4,
+              8,
+              5
+            ],
+            "marks": {
+              "3": "◎",
+              "6": "○",
+              "11": "▲",
+              "12": "△",
+              "7": "△",
+              "10": "無印",
+              "9": "無印",
+              "1": "無印",
+              "2": "無印",
+              "4": "無印",
+              "8": "無印",
+              "5": "無印"
+            },
+            "withdrawn": [],
+            "changes": [
+              {
+                "number": 3,
+                "from_rank": 10,
+                "to_rank": 1
+              },
+              {
+                "number": 6,
+                "from_rank": 12,
+                "to_rank": 2
+              },
+              {
+                "number": 11,
+                "from_rank": 7,
+                "to_rank": 3
+              },
+              {
+                "number": 12,
+                "from_rank": 1,
+                "to_rank": 4
+              },
+              {
+                "number": 7,
+                "from_rank": 6,
+                "to_rank": 5
+              },
+              {
+                "number": 10,
+                "from_rank": 2,
+                "to_rank": 6
+              },
+              {
+                "number": 9,
+                "from_rank": 3,
+                "to_rank": 7
+              },
+              {
+                "number": 1,
+                "from_rank": 5,
+                "to_rank": 8
+              },
+              {
+                "number": 4,
+                "from_rank": 8,
+                "to_rank": 10
+              },
+              {
+                "number": 8,
+                "from_rank": 4,
+                "to_rank": 11
+              },
+              {
+                "number": 5,
+                "from_rank": 11,
+                "to_rank": 12
+              }
+            ],
+            "horse_evidence": [
+              {
+                "number": 12,
+                "morning_rank": 1,
+                "base_rank": 1,
+                "correction": 0,
+                "comparison_value": 1,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.913,
+                    "morning_odds": 6.2,
+                    "latest_odds": 6.8,
+                    "weight": 0
+                  }
+                ],
+                "rank": 4
+              },
+              {
+                "number": 10,
+                "morning_rank": 2,
+                "base_rank": 2,
+                "correction": 0,
+                "comparison_value": 2,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.002,
+                    "morning_odds": 11.5,
+                    "latest_odds": 11.5,
+                    "weight": 0
+                  }
+                ],
+                "rank": 6
+              },
+              {
+                "number": 9,
+                "morning_rank": 3,
+                "base_rank": 3,
+                "correction": 0,
+                "comparison_value": 3,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.235,
+                    "morning_odds": 16.4,
+                    "latest_odds": 13.3,
+                    "weight": 0
+                  }
+                ],
+                "rank": 7
+              },
+              {
+                "number": 8,
+                "morning_rank": 4,
+                "base_rank": 4,
+                "correction": 0,
+                "comparison_value": 4,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.043,
+                    "morning_odds": 70.6,
+                    "latest_odds": 67.8,
+                    "weight": 0
+                  }
+                ],
+                "rank": 11
+              },
+              {
+                "number": 1,
+                "morning_rank": 5,
+                "base_rank": 5,
+                "correction": 0,
+                "comparison_value": 5,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.143,
+                    "morning_odds": 37.3,
+                    "latest_odds": 32.7,
+                    "weight": 0
+                  }
+                ],
+                "rank": 8
+              },
+              {
+                "number": 7,
+                "morning_rank": 6,
+                "base_rank": 6,
+                "correction": 0,
+                "comparison_value": 6,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.059,
+                    "morning_odds": 9.3,
+                    "latest_odds": 8.8,
+                    "weight": 0
+                  }
+                ],
+                "rank": 5
+              },
+              {
+                "number": 11,
+                "morning_rank": 7,
+                "base_rank": 7,
+                "correction": 0,
+                "comparison_value": 7,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.125,
+                    "morning_odds": 6.4,
+                    "latest_odds": 5.7,
+                    "weight": 0
+                  }
+                ],
+                "rank": 3
+              },
+              {
+                "number": 4,
+                "morning_rank": 8,
+                "base_rank": 8,
+                "correction": 0,
+                "comparison_value": 8,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.13,
+                    "morning_odds": 48.4,
+                    "latest_odds": 42.9,
+                    "weight": 0
+                  }
+                ],
+                "rank": 10
+              },
+              {
+                "number": 2,
+                "morning_rank": 9,
+                "base_rank": 9,
+                "correction": 0,
+                "comparison_value": 9,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.043,
+                    "morning_odds": 43.1,
+                    "latest_odds": 41.4,
+                    "weight": 0
+                  }
+                ],
+                "rank": 9
+              },
+              {
+                "number": 3,
+                "morning_rank": 10,
+                "base_rank": 10,
+                "correction": 0,
+                "comparison_value": 10,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.845,
+                    "morning_odds": 2.7,
+                    "latest_odds": 3.2,
+                    "weight": 0
+                  }
+                ],
+                "rank": 1
+              },
+              {
+                "number": 5,
+                "morning_rank": 11,
+                "base_rank": 11,
+                "correction": 0,
+                "comparison_value": 11,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.061,
+                    "morning_odds": 87.6,
+                    "latest_odds": 82.7,
+                    "weight": 0
+                  }
+                ],
+                "rank": 12
+              },
+              {
+                "number": 6,
+                "morning_rank": 12,
+                "base_rank": 12,
+                "correction": 0,
+                "comparison_value": 12,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.1,
+                    "morning_odds": 4.5,
+                    "latest_odds": 4.1,
+                    "weight": 0
+                  }
+                ],
+                "rank": 2
+              }
+            ],
+            "same_surface_results": [],
+            "trend_used": false,
+            "market_comparable": true,
+            "main_review": {
+              "decision": "見送り",
+              "kind": null,
+              "tickets": [],
+              "reason": "朝の本線がない、または修正印・候補・全点価格条件を満たす構成なし。"
+            },
+            "limitations": "順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。"
+          }
         }
       ],
-      "attempted_at": "2026-12-06T11:00:28+09:00",
+      "attempted_at": "2026-12-06T11:06:49+09:00",
       "error": null
     }
   }
