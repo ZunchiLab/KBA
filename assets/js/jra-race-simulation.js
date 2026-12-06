@@ -115,6 +115,9 @@
     runs.set(slot,result);
     return result;
   }
+  function finishMetrics([first,second,third]){
+    return {first,second,third,top2:first+second,top3:first+second+third};
+  }
   function render(race,feed,fixedAt,model=null){
     const current=inputs(race,feed,fixedAt,model,source,mode);
     const saved=autoRun(race,feed,fixedAt,model,source,mode,trials);
@@ -127,10 +130,7 @@
     let output='<p>自動計算結果がありません。</p>';
     if(current.horses.length<3||!current.horses.some(h=>['first','second','top2','top3'].some(k=>Number.isFinite(h.simulation?.[k]))))output='<p>有効な出走馬・比較指数が不足しているため試行できません。</p>';
     if(saved){
-      const data=saved.horses.map((h,i)=>{
-        const [first,second,third]=saved.counts[i];
-        return {...h,first,second,third,top2:first+second,top3:first+second+third};
-      });
+      const data=saved.horses.map((h,i)=>({...h,...finishMetrics(saved.counts[i])}));
       data.sort((a,b)=>(ascending?1:-1)*(a[sort]-b[sort])||a.number-b.number);
       const cell=n=>'<td><b>'+(100*n/saved.trials).toFixed(1)+'%</b><small>'+n.toLocaleString('ja-JP')+'回</small><div class="sim-track"><i style="width:'+100*n/saved.trials+'%"></i></div></td>';
       const columns=[['first','1着'],['second','2着'],['third','3着'],['top2','連対'],['top3','3着内']];
@@ -151,6 +151,6 @@
     if(target.dataset.simSort){const next=target.dataset.simSort;ascending=next===sort?!ascending:next==='number';sort=next;return true;}
     return false;
   }
-  globalThis.KbaRaceSimulation={simulate,seedFor,render,control,validModel,inputs,autoRun};
+  globalThis.KbaRaceSimulation={simulate,seedFor,render,control,validModel,inputs,autoRun,finishMetrics};
 })();
 

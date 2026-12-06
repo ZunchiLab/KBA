@@ -14,3 +14,29 @@ for(const e of list.children)e.dataset.market=({1:9.5,2:2.1,3:4.4,4:null,5:4.4,6
 for(const [key,expected] of Object.entries({first:[2,3,5,1,4,6],second:[1,3,5,2,4,6],top2:[3,2,5,1,4,6],top3:[5,2,1,3,4,6],score:[2,5,3,1,4,6],number:[1,2,3,4,5,6],rank:[1,2,3,4,5,6],market:[2,3,5,1,4,6]})){
  select.value=key;select.events.change();assert.deepEqual(list.children.map(e=>Number(e.dataset.number)),expected,key);assert.equal(list.children.length,6);assert.equal(opened.open,true);assert.equal(ids['day-forecast'].textContent,initial);console.log('PASS '+key+' sorting, ties, nulls, withdrawn, details and frozen data');
 }
+
+require('../assets/js/jra-race-simulation.js');
+const finishMetrics=global.KbaRaceSimulation.finishMetrics;
+const simulationCounts={1:[60,10,15],2:[20,55,15],3:[20,35,40],5:[0,0,0],6:[100,100,100]};
+for(const horse of list.children){
+ const counts=simulationCounts[horse.dataset.number];
+ if(counts)for(const [key,value] of Object.entries(finishMetrics(counts)))horse.dataset['sim'+key[0].toUpperCase()+key.slice(1)]=String(value);
+}
+for(const [key,order] of Object.entries({
+ simFirst:[1,2,3,5,4,6],simSecond:[2,3,1,5,4,6],simThird:[3,1,2,5,4,6],
+ simTop2:[2,1,3,5,4,6],simTop3:[3,2,1,5,4,6],
+})){
+ select.value=key;
+ select.events.change();
+ assert.deepEqual(list.children.map(h=>Number(h.dataset.number)),order,key);
+ assert.equal(opened.open,true);
+}
+assert.equal(select.value,'simTop3');
+opened.dataset.simTop3='100';
+select.events.change();
+assert.deepEqual(list.children.map(h=>Number(h.dataset.number)),[1,3,2,5,4,6]);
+select.value='rank';
+select.events.change();
+assert.deepEqual(list.children.map(h=>Number(h.dataset.number)),[1,2,3,4,5,6]);
+assert.equal(ids['day-forecast'].textContent,initial);
+console.log('PASS five simulation sort orders, missing and zero results, refreshed values and switching back to marks');

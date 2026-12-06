@@ -127,6 +127,12 @@ def render(d,json_name,results):
     buy_first=d.get('presentation',{}).get('buy_first',False)
     nar_live=d.get('authority')=='nar' and d.get('presentation',{}).get('nar_live',False)
     field_view=d.get('presentation',{}).get('field_view',False)
+    simulation_sort=''
+    if authority=='jra' and d.get('presentation',{}).get('live_trends'):
+        simulation_sort='<optgroup label="シミュレーション順" data-simulation-sort>'+''.join(
+            f'<option value="sim{key}">試行 {label}</option>'
+            for key,label in [('First','1着'),('Second','2着'),('Third','3着'),('Top2','連対'),('Top3','3着内')]
+        )+'</optgroup>'
     index_guide=buy_first and d.get('presentation',{}).get('index_guide',False)
     order_view=buy_first and d.get('presentation',{}).get('purchase_order',False)
     excluded=[r for r in d.get('excluded_races',[]) if r.get('card_only')]
@@ -305,7 +311,7 @@ def render(d,json_name,results):
                     options[6]=('top3','3着内順（ワイド・三連複）')
                 if authority=='nar':
                     options=[option for option in options if option[0]!='score']
-                control='<select class="horse-sort" aria-label="指標の並べ替え">'+''.join('<option value="'+k+'">'+v+'</option>' for k,v in options)+'</select>'
+                control='<select class="horse-sort" aria-label="全頭の並べ替え">'+''.join('<option value="'+k+'">'+v+'</option>' for k,v in options)+simulation_sort+'</select>'
                 labels='<span class="role-scores"><span>1着</span><span>2着</span><span>連対</span><span>3着内</span></span>'
                 relative_view=nar_live or any(h.get('role_indices',{}).get('version')=='jra-role-relative-v2' for h in r['horses'])
                 legend='同一レース・同一役割の相対実績比較（基準50）。確率ではありません。2着＝ちょうど2着、連対＝2着以内。参考と資料量は馬名の下に表示。' if relative_view else '2着＝ちょうど2着、連対＝2着以内。0〜100の実績比較・確率ではありません。~は条件替わり等の参考。'
@@ -320,8 +326,8 @@ def render(d,json_name,results):
                     horse_heading='全頭の買い順' if a['purchase_order']['mode']=='purchase' else '全頭の参考順'
                     legend='馬名を開くと順位の理由が読めます。' + (' 新馬の実績順位は父・厩舎・騎手の参考。' if debut_view else ' 連対・3着内は実績順位。同点は同順位。')
                 parts.append('<div class="row horse-toolbar role-toolbar"><h3>'+horse_heading.replace('近走指数','役割別指数')+'</h3>'+control+toggle+'</div><p class="role-legend">'+E(legend)+'</p><p class="race-result-status">'+E(res.get('note','結果待ち') if res else '結果待ち')+'</p><div class="horse-columns role-columns"><span>印 / 馬番・馬名</span>'+labels+'<span>着順</span></div><div class="all-horses role-horses">')
-            elif field_view:
-                control='<select class="horse-sort" aria-label="全頭の並べ替え"><option value="rank">印順</option><option value="number">馬番順</option><option value="market">保存単勝順</option></select>'
+            elif field_view or simulation_sort:
+                control='<select class="horse-sort" aria-label="全頭の並べ替え"><option value="rank">印順</option><option value="number">馬番順</option><option value="market">保存単勝順</option>'+simulation_sort+'</select>'
                 parts.append('<div class="row horse-toolbar role-toolbar"><h3>全頭の印と評価</h3>'+control+'</div><p class="race-result-status">'+E(res.get('note','結果待ち') if res else '結果待ち')+'</p><div class="horse-columns"><span>印 / 馬番・馬名・騎手</span><span>指数</span><span>着順</span></div><div class="all-horses">')
             else:
                 parts.append('<div class="row horse-toolbar"><h3>'+horse_heading+'</h3><button class="sort-horses" type="button">馬番順</button></div><p class="race-result-status">'+E(res.get('note','結果待ち') if res else '結果待ち')+'</p><div class="horse-columns"><span>印 / 馬番・馬名</span><span>'+('市場参考' if market_reference else '指数')+'</span><span>着順</span></div><div class="all-horses">')
@@ -339,7 +345,7 @@ def render(d,json_name,results):
                 if history:
                     history_html='<details><summary>公式掲載戦歴の確認範囲</summary><p>'+E(history.get('summary',history.get('scope','確認範囲は原文を参照')))+'</p><a href="'+E(history['source']['url'])+'">' +authority_label+'公式掲載履歴</a><p>確認 '+E(history['source']['retrieved_at'])+'。掲載範囲外の経験は断定しません。</p></details>'
                 attrs='';role_detail='';score_html=f'<b class="{score_class}">{E(score)}</b>'
-                if field_view and not role_view:
+                if (field_view or simulation_sort) and not role_view:
                     inactive=h['status_at_snapshot'] in ('withdrawn','excluded')
                     attrs=f' data-rank="{h["rank"] or ""}" data-market="{E(h.get("market",{}).get("win") or "")}" data-inactive="{str(inactive).lower()}"'
                 if role_view:

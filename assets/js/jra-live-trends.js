@@ -161,23 +161,31 @@
     const engine=globalThis.KbaRaceSimulation;
     if(!engine?.autoRun)return;
     const result=engine.autoRun(race,feed,config.fixedAt,config.simulationModel);
-    const values=new Map((result?.horses||[]).map((h,i)=>[h.number,result.counts[i]]));
+    const values=new Map((result?.horses||[]).map((h,i)=>[h.number,engine.finishMetrics(result.counts[i])]));
+    const metrics={first:'1着',second:'2着',third:'3着',top2:'連',top3:'圏'};
+    const options=body.querySelector('[data-simulation-sort]');
+    if(options)options.disabled=!result;
+    for(const button of body.querySelectorAll('.field-sort-sim button'))button.disabled=!result;
     for(const horse of body.querySelectorAll('.horse')){
+      const counts=values.get(Number(horse.dataset.number));
+      for(const key of Object.keys(metrics)){
+        const field='sim'+key[0].toUpperCase()+key.slice(1);
+        if(counts)horse.dataset[field]=String(counts[key]);
+        else delete horse.dataset[field];
+      }
       const label=horse.querySelector('.horse-label');if(!label)continue;
       let line=label.querySelector('.inline-simulation');
-      const counts=values.get(Number(horse.dataset.number));
       if(!counts){line?.remove();continue;}
       if(!line){line=document.createElement('span');line.className='inline-simulation';label.append(line);}
       const pct=n=>(100*n/result.trials).toFixed(1)+'%';
-      const [first,second,third]=counts;
-      line.textContent='試行 勝 '+pct(first)+' · 連 '+pct(first+second)+' · 圏 '+pct(first+second+third);
+      line.textContent=Object.entries(metrics).map(([key,label])=>label+' '+pct(counts[key])).join(' · ');
       line.title='10,000回のモデル内割合（未校正）／'+result.priceNote+' '+time(result.priceAt)+'。詳細はシミュレーションタブ';
     }
     const toolbar=body.querySelector('.horse-toolbar');
     if(toolbar){
       let note=body.querySelector('.inline-sim-note');
       if(!note){note=document.createElement('p');note.className='inline-sim-note';toolbar.after(note);}
-      note.textContent=result?'自動試行 1万回｜勝=1着・連=2着内・圏=3着内｜'+result.priceNote+' '+time(result.priceAt)+(result.statusNote.includes('前回確認')?'｜出走情報も前回確認':result.statusNote.includes('データなし')?'｜出走情報は朝版':'')+'｜未校正':'自動試行：資料不足';
+      note.textContent=result?'自動試行 1万回｜連=2着内・圏=3着内｜'+result.priceNote+' '+time(result.priceAt)+(result.statusNote.includes('前回確認')?'｜出走情報も前回確認':result.statusNote.includes('データなし')?'｜出走情報は朝版':'')+'｜未校正':'自動試行：資料不足';
     }
   }
   function trendTrialHTML(race, trial, wasOpen){
@@ -212,8 +220,10 @@
     target.classList.toggle('live-final',Boolean(final));
     const revision=revisionFor(race,feed);
     const odds=oddsSnapshot(race,feed);
+    const rankSelect=body.querySelector('.horse-sort');
     for(const horse of body.querySelectorAll('.horse'))renderHorseOdds(horse,race,odds);
     if(!revision){
+      if(rankSelect?.value.startsWith('sim'))rankSelect.dispatchEvent(new Event('change'));
       body.querySelectorAll('.horse-trend-badges').forEach(el=>el.remove());
       target.hidden=false;
       target.innerHTML='<div class="live-revision-title"><b>'+phase+'</b><small>朝版</small></div><p class="live-small">'+esc(schedule)+'</p>';
@@ -266,7 +276,6 @@
       '<p class="live-small">'+esc(main.reason)+(final?' 確定後は印と組合せを固定。価格未達・取消は見送り。':' 予想の補正は未校正。')+' 朝の買い目・近走指標は下に保存。</p>';
     if(preservedOpen&&target.querySelector('details:not(.trend-trial)'))target.querySelector('details:not(.trend-trial)').open=true;
     const references=referenceTrends(race,feed,revision);
-    const rankSelect=body.querySelector('.horse-sort');
     for(const horse of body.querySelectorAll('.horse')){
       const n=Number(horse.dataset.number);
       const newRank=ordered.indexOf(n)+1;

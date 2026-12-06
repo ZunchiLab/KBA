@@ -116,13 +116,15 @@
   document.querySelectorAll('.horse-sort').forEach(select=>select.addEventListener('change',()=>{
     const card=select.closest('.race');const list=card.querySelector('.all-horses');const key=select.value;
     if(config.buyFirst&&['first','second','top2','top3'].includes(key))card.querySelector('.show-indices').checked=true;
+    const reverse=select.dataset.ascending==='true'?-1:1;
+    const textOrder=key==='name'||key==='jockey';
     const number=e=>Number(e.dataset.number);
-    const value=e=>{const raw=e.dataset[key];return raw===undefined||raw===''?null:Number(raw);};
+    const value=e=>{const raw=e.dataset[key];return raw===undefined||raw===''?null:textOrder?raw:Number(raw);};
     [...list.children].sort((a,b)=>{
       const inactive=Number(a.dataset.inactive==='true')-Number(b.dataset.inactive==='true');if(inactive)return inactive;
-      if(key==='number')return number(a)-number(b);
+      if(key==='number')return reverse*(number(a)-number(b));
       const av=value(a),bv=value(b);if(av===null||bv===null){if(av!==bv)return av===null?1:-1;}
-      else if(av!==bv)return ['rank','market'].includes(key)?av-bv:bv-av;
+      else if(av!==bv)return reverse*(textOrder?av.localeCompare(bv,'ja'):['rank','market'].includes(key)?av-bv:bv-av);
       const ar=Number(a.dataset.rank)||999,br=Number(b.dataset.rank)||999;return ar-br||number(a)-number(b);
     }).forEach(h=>list.append(h));
   }));

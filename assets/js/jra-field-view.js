@@ -5,31 +5,55 @@
  document.head.append(style);
  for(const race of cfg.races){
   const card=document.getElementById(race.race_uid), box=card?.querySelector('.field-pick');
-  if(!box)continue;
+  if(!card)continue;
   const jumps=document.querySelector('.race-jumps a[data-race-uid="'+race.race_uid+'"]');
-  if(jumps&&box.dataset.star==='True')jumps.append('★');
+  if(jumps&&box?.dataset.star==='True')jumps.append('★');
   for(const h of race.horses){
-   const el=card.querySelector('.horse[data-number="'+h.number+'"] .horse-label');
+   const horse=card.querySelector('.horse[data-number="'+h.number+'"]');
+   if(!horse)continue;
+   horse.dataset.name=h.name;
+   horse.dataset.jockey=h.jockey||'';
+   const el=horse.querySelector('.horse-label');
    if(el&&!el.querySelector('.jockey-name')){const line=document.createElement('span');line.className='jockey-name';line.textContent=' '+(h.jockey||'騎手未確認');el.append(line)}
   }
   const select=card.querySelector('.horse-sort');
   if(!select)continue;
   const bar=document.createElement('div');bar.className='field-sort';select.after(bar);select.hidden=true;
-  const available=new Set([...select.options].map(option=>option.value));
-  for(const [key,label] of Object.entries({rank:'印順',number:'馬番',first:'1着',second:'2着',top2:'連対',top3:'3着内',market:'人気',jockey:'騎手',name:'馬名'})){
-   if(!available.has(key)&&key!=='jockey'&&key!=='name')continue;
-   const b=document.createElement('button');b.textContent=label;bar.append(b);
-   b.onclick=()=>{const reverse=b.dataset.asc==='true';for(const x of bar.children){x.dataset.asc='false';x.setAttribute('aria-pressed','false')}b.setAttribute('aria-pressed','true');b.dataset.asc=String(!reverse);
-    const list=card.querySelector('.all-horses');
-    if(key==='jockey'||key==='name'){const lookup=new Map(race.horses.map(h=>[h.number,h[key]]));[...list.children].sort((a,b)=>String(lookup.get(+a.dataset.number)||'').localeCompare(String(lookup.get(+b.dataset.number)||''),'ja')).forEach(x=>list.append(x))}
-    else{select.value=key;select.dispatchEvent(new Event('change'))}
-    const rows=[...list.children];
-    const active=rows.filter(x=>x.dataset.inactive!=='true');
-    const inactive=rows.filter(x=>x.dataset.inactive==='true');
-    if(reverse)active.reverse();
-    for(const row of [...active,...inactive])list.append(row);
+  const available=new Map([...select.options].map(option=>[option.value,option]));
+  const buttons=new Map();
+  let clicked;
+  function addButton(group,option,label,simulation=false){
+   const button=document.createElement('button');
+   button.type='button';button.textContent=label;
+   if(simulation){
+    button.setAttribute('aria-label',option.textContent+'順');
+    button.disabled=option.parentElement.disabled;
+   }
+   group.append(button);buttons.set(option.value,button);
+   button.onclick=()=>{
+    select.dataset.ascending=String(!simulation&&select.value===option.value&&clicked===option.value&&select.dataset.ascending!=='true');
+    clicked=option.value;
+    select.value=option.value;select.dispatchEvent(new Event('change'));
    };
   }
+  for(const [key,label] of Object.entries({rank:'印順',number:'馬番',first:'1着',second:'2着',top2:'連対',top3:'3着内',market:'人気',jockey:'騎手',name:'馬名'})){
+   let option=available.get(key);
+   if(!option&&(key==='jockey'||key==='name')){
+    option=new Option(label,key);
+    select.append(option);
+   }
+   if(option)addButton(bar,option,label);
+  }
+  const simulationOptions=select.querySelector('[data-simulation-sort]');
+  if(simulationOptions){
+   const group=document.createElement('div');group.className='field-sort field-sort-sim';
+   group.setAttribute('role','group');group.setAttribute('aria-label','シミュレーション順');
+   const label=document.createElement('span');label.textContent='試行順';group.append(label);
+   card.querySelector('.horse-toolbar').after(group);
+   for(const option of simulationOptions.children)addButton(group,option,option.textContent.replace('試行 ',''),true);
+  }
+  const sync=()=>{for(const [key,button] of buttons)button.setAttribute('aria-pressed',String(select.value===key));};
+  select.addEventListener('change',sync);sync();
  }
  document.addEventListener('click',e=>{
   const th=e.target.closest('.live-panel th');if(!th)return;
