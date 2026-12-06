@@ -9,8 +9,8 @@
     "sha256": "1563e6020f7e2c6e7e0dbd7d7285895ff19178ff44695484a8971dc02d9a3331",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-12-06T14:31:42+09:00",
-  "last_poll_at": "2026-12-06T14:31:42+09:00",
+  "updated_at": "2026-12-06T14:33:52+09:00",
+  "last_poll_at": "2026-12-06T14:33:52+09:00",
   "published_at": null,
   "races": [
     {
@@ -67046,9 +67046,146 @@
             },
             "limitations": "順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。"
           }
+        },
+        {
+          "checked_at": "2026-12-06T14:33:54+09:00",
+          "page_time": "発走時刻： 14時35分",
+          "runners": [
+            {
+              "number": 1,
+              "win": 30.7,
+              "status": "出走",
+              "body": "456(+2)",
+              "jockey": "鮫島 克駿"
+            },
+            {
+              "number": 2,
+              "win": 15.9,
+              "status": "出走",
+              "body": "488(-8)",
+              "jockey": "高杉 吏麒"
+            },
+            {
+              "number": 3,
+              "win": 33.9,
+              "status": "出走",
+              "body": "456(0)",
+              "jockey": "吉村 誠之助"
+            },
+            {
+              "number": 4,
+              "win": 9.8,
+              "status": "出走",
+              "body": "472(-6)",
+              "jockey": "川又 賢治"
+            },
+            {
+              "number": 5,
+              "win": 18.0,
+              "status": "出走",
+              "body": "458(-4)",
+              "jockey": "幸 英明"
+            },
+            {
+              "number": 6,
+              "win": 1.4,
+              "status": "出走",
+              "body": "472(-6)",
+              "jockey": "北村 友一"
+            },
+            {
+              "number": 7,
+              "win": 57.9,
+              "status": "出走",
+              "body": "472(-2)",
+              "jockey": "田口 貫太"
+            },
+            {
+              "number": 8,
+              "win": 8.3,
+              "status": "出走",
+              "body": "440(-10)",
+              "jockey": "松若 風馬"
+            },
+            {
+              "number": 9,
+              "win": 70.5,
+              "status": "出走",
+              "body": "468(0)",
+              "jockey": "富田 暁"
+            },
+            {
+              "number": 10,
+              "win": 7.8,
+              "status": "出走",
+              "body": "484(+6)",
+              "jockey": "西村 淳也"
+            }
+          ],
+          "tickets": [
+            {
+              "kind": "wide",
+              "numbers": [
+                1,
+                6
+              ],
+              "lower": 6.0,
+              "upper": 6.7,
+              "minimum": 2.4,
+              "example_stake_yen": 100,
+              "source": {
+                "provider": "JRA",
+                "url": "https://jra.jp/JRADB/accessO.html",
+                "method": "POST",
+                "request_fields": {
+                  "cname": "pw155ouS309202605021020261206Z/8C"
+                },
+                "retrieved_at": "2026-12-06T14:33:55+09:00",
+                "raw_sha256": "b98ed9ba7d5f48e2f07bb18fff018b1313beda666350996f213fffb82f4ba214",
+                "raw_file": "data/results/sources/jra/2026-12-06/hanshin_market/b98ed9ba7d5f48e2f07bb18fff018b1313beda666350996f213fffb82f4ba214.raw.html",
+                "encoding": "cp932"
+              }
+            },
+            {
+              "kind": "wide",
+              "numbers": [
+                4,
+                6
+              ],
+              "lower": 2.6,
+              "upper": 2.9,
+              "minimum": 2.4,
+              "example_stake_yen": 100,
+              "source": {
+                "provider": "JRA",
+                "url": "https://jra.jp/JRADB/accessO.html",
+                "method": "POST",
+                "request_fields": {
+                  "cname": "pw155ouS309202605021020261206Z/8C"
+                },
+                "retrieved_at": "2026-12-06T14:33:55+09:00",
+                "raw_sha256": "b98ed9ba7d5f48e2f07bb18fff018b1313beda666350996f213fffb82f4ba214",
+                "raw_file": "data/results/sources/jra/2026-12-06/hanshin_market/b98ed9ba7d5f48e2f07bb18fff018b1313beda666350996f213fffb82f4ba214.raw.html",
+                "encoding": "cp932"
+              }
+            }
+          ],
+          "source": {
+            "provider": "JRA",
+            "url": "https://jra.jp/JRADB/accessO.html",
+            "method": "POST",
+            "request_fields": {
+              "cname": "pw151ouS309202605021020261206Z/7C"
+            },
+            "retrieved_at": "2026-12-06T14:33:54+09:00",
+            "raw_sha256": "2762be4e92121f728d1ed053043875d5ada0f355129748f1a20fe53798729474",
+            "raw_file": "data/results/sources/jra/2026-12-06/hanshin_market/2762be4e92121f728d1ed053043875d5ada0f355129748f1a20fe53798729474.raw.html",
+            "encoding": "cp932"
+          },
+          "revision": null
         }
       ],
-      "attempted_at": "2026-12-06T14:27:29+09:00",
+      "attempted_at": "2026-12-06T14:33:54+09:00",
       "error": null,
       "final": {
         "policy": "ipat-close-minus-five-v1",
