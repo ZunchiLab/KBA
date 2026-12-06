@@ -152,7 +152,7 @@ def create_revision(race, data, races, snapshot, calculated_at, simulation_model
         if retained and all(t.get('lower') is not None and t['lower']>=t['minimum'] for t in retained):
             live_tickets = retained
     decision = '条件達成' if live_tickets else '見送り'
-    axis_review = compare_axis(race, morning, active, fresh, snapshot, calculated_at, order, simulation_model, evidence=evidence) if eligible and market_valid else None
+    axis_review = compare_axis(race, morning, active, fresh, snapshot, calculated_at, order, simulation_model, evidence=evidence,plan=main) if eligible and market_valid else None
     return dict(version=VERSION,calculated_at=calculated_at,source_checked_at=snapshot['checked_at'],
                 mode='市場参考' if market_mode else '試験的な順位補正' if eligible else '比較保留',
                 order=order,marks=marks,withdrawn=removed,changes=changes,horse_evidence=list(evidence.values()),

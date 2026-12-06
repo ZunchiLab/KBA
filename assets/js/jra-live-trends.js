@@ -262,6 +262,12 @@
       if(badge){badge.textContent=(final?'確定':'直前')+(ready?'・価格達成':'・見送り');badge.classList.toggle('buy',ready);badge.classList.toggle('skip',!ready);}
     }
     const ticketText=tickets.length?'<p><b>'+esc(kinds[main.kind]||main.kind)+' '+tickets.map(t=>esc(t.numbers.join('−')+' '+(t.lower===null?'価格未取得':t.lower+(t.upper!==t.lower?'〜'+t.upper:'')+'倍')+'（下限'+t.minimum+'）')).join(' / ')+'</b></p><p class="live-small">'+tickets.length+'点・'+tickets.reduce((n,t)=>n+(t.example_stake_yen||0),0).toLocaleString()+'円例</p>':'';
+    const copyText=ready&&!afterStart
+      ? config.date+' '+race.venue+race.race+'R '+(kinds[main.kind]||main.kind)+' '+tickets.map(t=>
+          t.numbers.join('–')+' '+t.example_stake_yen+'円例（下限'+t.minimum+'倍）'
+        ).join(' ／ ')
+      : '';
+    const copyButton=copyText?'<button type="button" class="copy-live-plan" data-copy-text="'+esc(copyText)+'">この買い目をコピー</button><span class="live-copy-status" role="status"></span>':'';
     const rows=changed.map(c=>[horseName(race,c.number),c.from_rank+'→'+c.to_rank,revisionReason(revision.horse_evidence.find(e=>e.number===c.number))]);
     const reasonDetails=rows.length?'<details><summary>変更理由 '+rows.length+'頭</summary>'+table(['馬','順位','根拠'],rows)+'</details>':'';
     const audit=revision.axis_review;
@@ -271,8 +277,10 @@
     const preservedOpen=target.querySelector('details:not(.trend-trial)')?.open;
     const trendTrial=trendTrialHTML(race,audit?.trend_trial,target.querySelector('.trend-trial')?.open);
     target.hidden=false;
-    target.innerHTML='<div class="live-revision-title"><b>'+label+'</b><small>'+time(revision.calculated_at)+'</small></div><p class="live-small">'+esc(schedule)+'</p><p class="live-current-order">'+orderText+'</p><p>'+esc(changeText+(withdrawn.size?'／取消・除外 '+[...withdrawn].join('・')+'番':''))+'</p>'+(afterLockWithdrawals.length?'<p><b>確定後の取消・除外：'+esc(afterLockWithdrawals.join('・'))+'番</b></p>':'')+reasonDetails+axisCheck+trendTrial+
-      '<p class="live-small">同馬場の確定 '+revision.same_surface_results.length+'R。'+(revision.trend_used?'人気帯と照合した脚質・枠・騎手の傾向も比較。':'材料不足のため馬場傾向の補正は保留。')+' <span style="color:#24744f">+ 補正</span> / <span style="color:#688b75">· 参考</span></p><h4>'+(final?'確定買い目':'直前の買い目判定')+'　'+esc(mainText)+'</h4>'+ticketText+
+    target.innerHTML='<div class="live-revision-title"><b>'+label+'</b><small>'+time(revision.calculated_at)+'</small></div><p class="live-small">'+esc(schedule)+'</p>'+
+      '<h4>'+(final?'確定買い目':'直前の買い目判定')+'　'+esc(mainText)+'</h4>'+ticketText+copyButton+
+      '<p class="live-current-order">'+orderText+'</p><p>'+esc(changeText+(withdrawn.size?'／取消・除外 '+[...withdrawn].join('・')+'番':''))+'</p>'+(afterLockWithdrawals.length?'<p><b>確定後の取消・除外：'+esc(afterLockWithdrawals.join('・'))+'番</b></p>':'')+reasonDetails+axisCheck+trendTrial+
+      '<p class="live-small">同馬場の確定 '+revision.same_surface_results.length+'R。'+(revision.trend_used?'人気帯と照合した脚質・枠・騎手の傾向も比較。':'材料不足のため馬場傾向の補正は保留。')+' <span style="color:#24744f">+ 補正</span> / <span style="color:#688b75">· 参考</span></p>'+
       '<p class="live-small">'+esc(main.reason)+(final?' 確定後は印と組合せを固定。価格未達・取消は見送り。':' 予想の補正は未校正。')+' 朝の買い目・近走指標は下に保存。</p>';
     if(preservedOpen&&target.querySelector('details:not(.trend-trial)'))target.querySelector('details:not(.trend-trial)').open=true;
     const references=referenceTrends(race,feed,revision);
@@ -494,7 +502,17 @@
       if(visible)panel.innerHTML=view==='simulation'?globalThis.KbaRaceSimulation.render(r,feeds[r.venue_key],config.fixedAt,config.simulationModel):view==='trends'?trend(r,feeds[r.venue_key]):market(r,feeds[r.venue_key],view==='history');
     }
   }
-  document.addEventListener('click',e=>{
+  document.addEventListener('click',async e=>{
+    const copy=e.target.closest('.copy-live-plan');
+    if(copy){
+      const status=copy.nextElementSibling;
+      if(Date.parse(copy.closest('.race').dataset.start)<=Date.now()){
+        status.textContent=' 発走時刻を経過しました。';return;
+      }
+      try{await navigator.clipboard.writeText(copy.dataset.copyText);status.textContent=' コピーしました。';}
+      catch(_){status.textContent=' コピーできませんでした。表示された買い目をご確認ください。';}
+      return;
+    }
     const sim=e.target.closest('[data-sim-trials],[data-sim-sort],[data-sim-mode],[data-sim-source],[data-sim-run]');
     if(sim){const r=current();if(globalThis.KbaRaceSimulation?.control(sim,r,r&&feeds[r.venue_key],config.fixedAt,config.simulationModel)){render();return;}}
     const button=e.target.closest('[data-live-view],[data-live-surface]');

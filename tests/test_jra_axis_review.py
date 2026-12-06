@@ -1,11 +1,13 @@
 import json
+from collections import defaultdict
+from datetime import datetime
 import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from jra_axis_review import compare_axis, podium_rates, forecast_model
+from jra_axis_review import compare_axis, formation_comparison, formation_rivals, podium_rates, forecast_model, two_ticket_alternatives
 from jra_live_revision import create_revision
 
 
@@ -75,3 +77,40 @@ class AxisReviewTest(unittest.TestCase):
         self.assertEqual(forecast_model(ROOT,dict(date_jst=date,simulation_model=meta))['version'], self.model['version'])
         self.assertIsNone(forecast_model(ROOT,dict(date_jst='2026-12-05',simulation_model=meta)))
         self.assertIsNone(forecast_model(ROOT,dict(date_jst=date,simulation_model={**meta,'sha256':'wrong'})))
+
+    def test_formation_union_and_unverified_quote(self):
+        def prices(pair, stamp):
+            return dict(kind='wide',numbers=pair,lower=4,source=dict(retrieved_at=stamp))
+
+        early='2026-12-06T09:52:00+09:00'
+        late='2026-12-06T09:55:00+09:00'
+        plan=dict(kind='wide',tickets=[dict(numbers=pair,minimum_odds=2.4,example_stake_yen=100)
+                                      for pair in [(1,2),(1,3)]])
+        alternatives=two_ticket_alternatives(plan,[1,2,3,4])
+        self.assertEqual(len(alternatives),4)
+        snapshot=dict(tickets=[prices((1,2),early),prices((1,3),early)],
+                      comparison_quotes=[prices((1,4),early),prices((2,3),late)])
+        outcomes=defaultdict(float)
+        podium_rates([0,0,0,0],outcomes)
+        result=formation_comparison(plan,alternatives,snapshot,{n:n-1 for n in range(1,5)},outcomes,datetime.fromisoformat(early))
+
+        # An outcome with both tickets paid is counted once for plan coverage.
+        self.assertEqual(result['baseline']['share'],.75)
+        self.assertEqual(result['best_priced']['share'],.75)
+        for candidate in result['candidates']:
+            if (2,3) in candidate['pairs']:
+                self.assertFalse(candidate['price_ok'])
+                self.assertIsNone(candidate['prices'][1]['lower'])
+        self.assertEqual(result['decision'],'比較用')
+
+    def test_same_course_form_is_checked_outside_morning_top_five(self):
+        race = dict(self.race,venue='中京')
+        run = dict(iso_date='2025-12-07',venue='中京',surface='ダ',distance=1800,
+                   resolved_class='GⅠ',finish=3,run_id='same-course')
+        field = self.horses+[dict(number=5,past=[]),dict(number=6,past=[run]),
+                             dict(number=7,past=[dict(run,venue='阪神')]),
+                             dict(number=8,past=[dict(run,iso_date='2026-12-06')])]
+        order, refs = formation_rivals(race,field,{'kind':'wide'})
+        self.assertEqual(order,[1,2,3,4,5,6])
+        self.assertEqual([r['run_id'] for r in refs],['same-course'])
+        self.assertEqual(formation_rivals(race,field,{'kind':'quinella'})[0],[1,2,3,4,5])
