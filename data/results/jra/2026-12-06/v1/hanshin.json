@@ -9,8 +9,8 @@
     "sha256": "1563e6020f7e2c6e7e0dbd7d7285895ff19178ff44695484a8971dc02d9a3331",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-12-06T13:12:15+09:00",
-  "last_poll_at": "2026-12-06T13:12:15+09:00",
+  "updated_at": "2026-12-06T13:14:27+09:00",
+  "last_poll_at": "2026-12-06T13:14:27+09:00",
   "published_at": null,
   "races": [
     {
@@ -2081,16 +2081,263 @@
       "race_uid": "jra-2026-12-06-hanshin-r7",
       "race_no": 7,
       "start_at": "2026-12-06T13:01:00+09:00",
-      "status": "pending",
-      "official_confirmed": false,
-      "source": null,
-      "source_checked_at": null,
-      "rows_complete": false,
-      "rows": [],
-      "payouts": [],
-      "payouts_status": {},
+      "status": "confirmed",
+      "official_confirmed": true,
+      "source": {
+        "provider": "JRA",
+        "url": "https://jra.jp/JRADB/accessS.html",
+        "method": "POST",
+        "request_fields": {
+          "cname": "pw01sde0109202605020720261206/36"
+        },
+        "retrieved_at": "2026-12-06T13:14:30+09:00",
+        "raw_sha256": "4db3a6657daf45cb9419a0c9bae6d11f3dfb348dac9cdb335f764a0ac01d81fa",
+        "raw_file": "data/results/sources/jra/2026-12-06/hanshin/4db3a6657daf45cb9419a0c9bae6d11f3dfb348dac9cdb335f764a0ac01d81fa.raw.html",
+        "encoding": "cp932"
+      },
+      "source_checked_at": "2026-12-06T13:14:30+09:00",
+      "rows_complete": true,
+      "rows": [
+        {
+          "number": 4,
+          "name": "ノリヤンモーニン",
+          "finish": 1,
+          "runner_status": "finished",
+          "official_status_text": "1",
+          "time": "1:10.0",
+          "margin": "レコード",
+          "last_3f": "35.6",
+          "final_popularity": "1",
+          "final_win_odds": null,
+          "frame": 4,
+          "jockey": "浜中 俊",
+          "corners": [
+            1,
+            1
+          ]
+        },
+        {
+          "number": 2,
+          "name": "スクワミッシュ",
+          "finish": 2,
+          "runner_status": "finished",
+          "official_status_text": "2",
+          "time": "1:10.7",
+          "margin": "４",
+          "last_3f": "35.6",
+          "final_popularity": "4",
+          "final_win_odds": null,
+          "frame": 2,
+          "jockey": "北村 友一",
+          "corners": [
+            5,
+            4
+          ]
+        },
+        {
+          "number": 6,
+          "name": "ジゼルアリーナ",
+          "finish": 3,
+          "runner_status": "finished",
+          "official_status_text": "3",
+          "time": "1:10.8",
+          "margin": "クビ",
+          "last_3f": "36.0",
+          "final_popularity": "7",
+          "final_win_odds": null,
+          "frame": 6,
+          "jockey": "国分 優作",
+          "corners": [
+            3,
+            2
+          ]
+        },
+        {
+          "number": 3,
+          "name": "フィリップヴィル",
+          "finish": 4,
+          "runner_status": "finished",
+          "official_status_text": "4",
+          "time": "1:10.8",
+          "margin": "アタマ",
+          "last_3f": "35.6",
+          "final_popularity": "2",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "M.デムーロ",
+          "corners": [
+            6,
+            4
+          ]
+        },
+        {
+          "number": 5,
+          "name": "ロングテールテット",
+          "finish": 5,
+          "runner_status": "finished",
+          "official_status_text": "5",
+          "time": "1:11.1",
+          "margin": "２",
+          "last_3f": "35.8",
+          "final_popularity": "5",
+          "final_win_odds": null,
+          "frame": 5,
+          "jockey": "宮内 勇樹",
+          "corners": [
+            6,
+            7
+          ]
+        },
+        {
+          "number": 1,
+          "name": "アワードリームス",
+          "finish": 6,
+          "runner_status": "finished",
+          "official_status_text": "6",
+          "time": "1:12.1",
+          "margin": "６",
+          "last_3f": "37.4",
+          "final_popularity": "3",
+          "final_win_odds": null,
+          "frame": 1,
+          "jockey": "西村 淳也",
+          "corners": [
+            2,
+            2
+          ]
+        },
+        {
+          "number": 7,
+          "name": "モーモーコネクト",
+          "finish": 7,
+          "runner_status": "finished",
+          "official_status_text": "7",
+          "time": "1:13.5",
+          "margin": "８",
+          "last_3f": "38.6",
+          "final_popularity": "6",
+          "final_win_odds": null,
+          "frame": 7,
+          "jockey": "大畑 雅章",
+          "corners": [
+            3,
+            4
+          ]
+        }
+      ],
+      "payouts": [
+        {
+          "kind": "win",
+          "number_type": "horse",
+          "numbers": [
+            4
+          ],
+          "yen_per_100": 160,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            4
+          ],
+          "yen_per_100": 110,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            2
+          ],
+          "yen_per_100": 240,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            4
+          ],
+          "yen_per_100": 300,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            4,
+            6
+          ],
+          "yen_per_100": 740,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            6
+          ],
+          "yen_per_100": 2260,
+          "popularity": null
+        },
+        {
+          "kind": "quinella",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            4
+          ],
+          "yen_per_100": 690,
+          "popularity": null
+        },
+        {
+          "kind": "exacta",
+          "number_type": "horse",
+          "numbers": [
+            4,
+            2
+          ],
+          "yen_per_100": 1080,
+          "popularity": null
+        },
+        {
+          "kind": "trio",
+          "number_type": "horse",
+          "numbers": [
+            2,
+            4,
+            6
+          ],
+          "yen_per_100": 5840,
+          "popularity": null
+        },
+        {
+          "kind": "trifecta",
+          "number_type": "horse",
+          "numbers": [
+            4,
+            2,
+            6
+          ],
+          "yen_per_100": 14250,
+          "popularity": null
+        }
+      ],
+      "payouts_status": {
+        "win": "confirmed",
+        "place": "confirmed",
+        "bracket_quinella": "pending",
+        "quinella": "confirmed",
+        "wide": "confirmed",
+        "exacta": "confirmed",
+        "trio": "confirmed",
+        "trifecta": "confirmed"
+      },
       "refunds": [],
-      "refund_status": "unconfirmed",
+      "refund_status": "no_runner_refund_indication",
       "refresh_error": null
     },
     {
