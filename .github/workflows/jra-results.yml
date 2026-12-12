@@ -19,10 +19,10 @@ on:
       - assets/js/jra-race-simulation.js
       - data/results/jra-targets.json
   workflow_dispatch:
-  # December 6 meeting; an active job polls every two minutes.
+  # December 12 meeting; an active job polls every two minutes.
   # A bounded worker dispatches its successor before the hosted-runner limit; cron is a backup.
   schedule:
-    - cron: '7 0-8 6 12 *'
+    - cron: '7 0-8 12 12 *'
 
 permissions:
   contents: write
