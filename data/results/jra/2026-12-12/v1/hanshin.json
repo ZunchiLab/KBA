@@ -9,8 +9,8 @@
     "sha256": "46a525af379f506fd5e2fc8dca3e5ac2e9932a3a0e28e2d40ae99af291e3dfb8",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-12-12T12:17:02+09:00",
-  "last_poll_at": "2026-12-12T12:17:02+09:00",
+  "updated_at": "2026-12-12T12:19:14+09:00",
+  "last_poll_at": "2026-12-12T12:19:14+09:00",
   "published_at": null,
   "races": [
     {
@@ -1509,8 +1509,8 @@
       "race_uid": "jra-2026-12-12-hanshin-r5",
       "race_no": 5,
       "start_at": "2026-12-12T12:05:00+09:00",
-      "status": "partial",
-      "official_confirmed": false,
+      "status": "confirmed",
+      "official_confirmed": true,
       "source": {
         "provider": "JRA",
         "url": "https://jra.jp/JRADB/accessS.html",
@@ -1518,13 +1518,13 @@
         "request_fields": {
           "cname": "pw01sde0109202605030520261212/A5"
         },
-        "retrieved_at": "2026-12-12T12:17:05+09:00",
-        "raw_sha256": "d2f34222c18c3b464a6fb1a66fe3d581b2307592cac79c26a5e1db0fd93a6a75",
-        "raw_file": "data/results/sources/jra/2026-12-12/hanshin/d2f34222c18c3b464a6fb1a66fe3d581b2307592cac79c26a5e1db0fd93a6a75.raw.html",
+        "retrieved_at": "2026-12-12T12:19:17+09:00",
+        "raw_sha256": "732eb31bfa41b438f1414229ad860747537ee9c5d0a93425af5bfccd3dfb8737",
+        "raw_file": "data/results/sources/jra/2026-12-12/hanshin/732eb31bfa41b438f1414229ad860747537ee9c5d0a93425af5bfccd3dfb8737.raw.html",
         "encoding": "cp932"
       },
-      "source_checked_at": "2026-12-12T12:17:05+09:00",
-      "rows_complete": false,
+      "source_checked_at": "2026-12-12T12:19:17+09:00",
+      "rows_complete": true,
       "rows": [
         {
           "number": 10,
@@ -1547,7 +1547,7 @@
           "finish": 2,
           "runner_status": "finished",
           "official_status_text": "2",
-          "time": "",
+          "time": "1:22.0",
           "margin": "クビ",
           "last_3f": "",
           "final_popularity": "5",
@@ -1562,7 +1562,7 @@
           "finish": 3,
           "runner_status": "finished",
           "official_status_text": "3",
-          "time": "",
+          "time": "1:22.3",
           "margin": "１ 3/4",
           "last_3f": "",
           "final_popularity": "2",
@@ -1577,7 +1577,7 @@
           "finish": 4,
           "runner_status": "finished",
           "official_status_text": "4",
-          "time": "",
+          "time": "1:22.4",
           "margin": "１／２",
           "last_3f": "",
           "final_popularity": "8",
@@ -1592,13 +1592,163 @@
           "finish": 5,
           "runner_status": "finished",
           "official_status_text": "5",
-          "time": "",
+          "time": "1:22.5",
           "margin": "１",
           "last_3f": "",
           "final_popularity": "4",
           "final_win_odds": null,
           "frame": 5,
           "jockey": "武 豊",
+          "corners": []
+        },
+        {
+          "number": 2,
+          "name": "キズミザノリッチ",
+          "finish": 6,
+          "runner_status": "finished",
+          "official_status_text": "6",
+          "time": "1:22.7",
+          "margin": "１ 1/4",
+          "last_3f": "",
+          "final_popularity": "13",
+          "final_win_odds": null,
+          "frame": 2,
+          "jockey": "吉田 隼人",
+          "corners": []
+        },
+        {
+          "number": 8,
+          "name": "ゴルゴンドルチェ",
+          "finish": 7,
+          "runner_status": "finished",
+          "official_status_text": "7",
+          "time": "1:22.8",
+          "margin": "３／４",
+          "last_3f": "",
+          "final_popularity": "10",
+          "final_win_odds": null,
+          "frame": 5,
+          "jockey": "小崎 綾也",
+          "corners": []
+        },
+        {
+          "number": 13,
+          "name": "ルナシェール",
+          "finish": 8,
+          "runner_status": "finished",
+          "official_status_text": "8",
+          "time": "1:22.9",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "9",
+          "final_win_odds": null,
+          "frame": 7,
+          "jockey": "菱田 裕二",
+          "corners": []
+        },
+        {
+          "number": 4,
+          "name": "ドラゴングレイス",
+          "finish": 9,
+          "runner_status": "finished",
+          "official_status_text": "9",
+          "time": "1:22.9",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "1",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "川田 将雅",
+          "corners": []
+        },
+        {
+          "number": 5,
+          "name": "ホウオウブリッジ",
+          "finish": 10,
+          "runner_status": "finished",
+          "official_status_text": "10",
+          "time": "1:23.2",
+          "margin": "１ 3/4",
+          "last_3f": "",
+          "final_popularity": "12",
+          "final_win_odds": null,
+          "frame": 3,
+          "jockey": "高倉 稜",
+          "corners": []
+        },
+        {
+          "number": 14,
+          "name": "スペシャルボックス",
+          "finish": 11,
+          "runner_status": "finished",
+          "official_status_text": "11",
+          "time": "1:23.4",
+          "margin": "１ 1/4",
+          "last_3f": "",
+          "final_popularity": "3",
+          "final_win_odds": null,
+          "frame": 8,
+          "jockey": "田口 貫太",
+          "corners": []
+        },
+        {
+          "number": 1,
+          "name": "フランデレン",
+          "finish": 12,
+          "runner_status": "finished",
+          "official_status_text": "12",
+          "time": "1:23.5",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "7",
+          "final_win_odds": null,
+          "frame": 1,
+          "jockey": "今村 聖奈",
+          "corners": []
+        },
+        {
+          "number": 15,
+          "name": "テンルミネスレディ",
+          "finish": 13,
+          "runner_status": "finished",
+          "official_status_text": "13",
+          "time": "1:23.7",
+          "margin": "１ 1/4",
+          "last_3f": "",
+          "final_popularity": "6",
+          "final_win_odds": null,
+          "frame": 8,
+          "jockey": "松若 風馬",
+          "corners": []
+        },
+        {
+          "number": 6,
+          "name": "マーガレットレガロ",
+          "finish": 14,
+          "runner_status": "finished",
+          "official_status_text": "14",
+          "time": "1:23.9",
+          "margin": "１ 1/4",
+          "last_3f": "",
+          "final_popularity": "11",
+          "final_win_odds": null,
+          "frame": 4,
+          "jockey": "角田 大和",
+          "corners": []
+        },
+        {
+          "number": 3,
+          "name": "キーチラティーニ",
+          "finish": 15,
+          "runner_status": "finished",
+          "official_status_text": "15",
+          "time": "1:23.9",
+          "margin": "ハナ",
+          "last_3f": "",
+          "final_popularity": "15",
+          "final_win_odds": null,
+          "frame": 2,
+          "jockey": "国分 恭介",
           "corners": []
         }
       ],
@@ -32010,9 +32160,511 @@
             },
             "limitations": "順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。"
           }
+        },
+        {
+          "checked_at": "2026-12-12T12:19:19+09:00",
+          "page_time": "発走時刻： 13時35分",
+          "runners": [
+            {
+              "number": 1,
+              "win": 6.7,
+              "status": "出走",
+              "body": "",
+              "jockey": "松若 風馬"
+            },
+            {
+              "number": 2,
+              "win": 9.6,
+              "status": "出走",
+              "body": "",
+              "jockey": "菱田 裕二"
+            },
+            {
+              "number": 3,
+              "win": 3.6,
+              "status": "出走",
+              "body": "",
+              "jockey": "坂井 瑠星"
+            },
+            {
+              "number": 4,
+              "win": 3.0,
+              "status": "出走",
+              "body": "",
+              "jockey": "◇今村 聖奈"
+            },
+            {
+              "number": 5,
+              "win": 10.1,
+              "status": "出走",
+              "body": "",
+              "jockey": "田口 貫太"
+            },
+            {
+              "number": 6,
+              "win": 19.4,
+              "status": "出走",
+              "body": "",
+              "jockey": "▲和田 陽希"
+            },
+            {
+              "number": 7,
+              "win": 12.1,
+              "status": "出走",
+              "body": "",
+              "jockey": "国分 恭介"
+            },
+            {
+              "number": 8,
+              "win": 26.3,
+              "status": "出走",
+              "body": "",
+              "jockey": "古川 吉洋"
+            },
+            {
+              "number": 9,
+              "win": 33.3,
+              "status": "出走",
+              "body": "",
+              "jockey": "北村 友一"
+            },
+            {
+              "number": 10,
+              "win": 68.8,
+              "status": "出走",
+              "body": "",
+              "jockey": "▲大久保 友雅"
+            },
+            {
+              "number": 11,
+              "win": 11.5,
+              "status": "出走",
+              "body": "",
+              "jockey": "幸 英明"
+            }
+          ],
+          "tickets": [
+            {
+              "kind": "wide",
+              "numbers": [
+                1,
+                2
+              ],
+              "lower": 7.4,
+              "upper": 8.5,
+              "minimum": 2.4,
+              "example_stake_yen": 100,
+              "source": {
+                "provider": "JRA",
+                "url": "https://jra.jp/JRADB/accessO.html",
+                "method": "POST",
+                "request_fields": {
+                  "cname": "pw155ouS309202605030820261212Z/BB"
+                },
+                "retrieved_at": "2026-12-12T12:19:20+09:00",
+                "raw_sha256": "a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78",
+                "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78.raw.html",
+                "encoding": "cp932"
+              }
+            },
+            {
+              "kind": "wide",
+              "numbers": [
+                2,
+                3
+              ],
+              "lower": 6.9,
+              "upper": 7.8,
+              "minimum": 2.4,
+              "example_stake_yen": 100,
+              "source": {
+                "provider": "JRA",
+                "url": "https://jra.jp/JRADB/accessO.html",
+                "method": "POST",
+                "request_fields": {
+                  "cname": "pw155ouS309202605030820261212Z/BB"
+                },
+                "retrieved_at": "2026-12-12T12:19:20+09:00",
+                "raw_sha256": "a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78",
+                "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78.raw.html",
+                "encoding": "cp932"
+              }
+            }
+          ],
+          "source": {
+            "provider": "JRA",
+            "url": "https://jra.jp/JRADB/accessO.html",
+            "method": "POST",
+            "request_fields": {
+              "cname": "pw151ouS309202605030820261212Z/AB"
+            },
+            "retrieved_at": "2026-12-12T12:19:19+09:00",
+            "raw_sha256": "864989ab1f03168e8c301b66d80c818eec92ed6d2c08d834eb9aff839507fcd5",
+            "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/864989ab1f03168e8c301b66d80c818eec92ed6d2c08d834eb9aff839507fcd5.raw.html",
+            "encoding": "cp932"
+          },
+          "comparison_quotes": [
+            {
+              "kind": "wide",
+              "numbers": [
+                1,
+                3
+              ],
+              "lower": 2.8,
+              "source": {
+                "provider": "JRA",
+                "url": "https://jra.jp/JRADB/accessO.html",
+                "method": "POST",
+                "request_fields": {
+                  "cname": "pw155ouS309202605030820261212Z/BB"
+                },
+                "retrieved_at": "2026-12-12T12:19:20+09:00",
+                "raw_sha256": "a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78",
+                "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78.raw.html",
+                "encoding": "cp932"
+              }
+            },
+            {
+              "kind": "wide",
+              "numbers": [
+                2,
+                4
+              ],
+              "lower": 8.6,
+              "source": {
+                "provider": "JRA",
+                "url": "https://jra.jp/JRADB/accessO.html",
+                "method": "POST",
+                "request_fields": {
+                  "cname": "pw155ouS309202605030820261212Z/BB"
+                },
+                "retrieved_at": "2026-12-12T12:19:20+09:00",
+                "raw_sha256": "a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78",
+                "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78.raw.html",
+                "encoding": "cp932"
+              }
+            },
+            {
+              "kind": "wide",
+              "numbers": [
+                2,
+                5
+              ],
+              "lower": 21.7,
+              "source": {
+                "provider": "JRA",
+                "url": "https://jra.jp/JRADB/accessO.html",
+                "method": "POST",
+                "request_fields": {
+                  "cname": "pw155ouS309202605030820261212Z/BB"
+                },
+                "retrieved_at": "2026-12-12T12:19:20+09:00",
+                "raw_sha256": "a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78",
+                "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78.raw.html",
+                "encoding": "cp932"
+              }
+            }
+          ],
+          "revision": {
+            "version": "race-day-review-v1",
+            "calculated_at": "2026-12-12T12:19:20+09:00",
+            "source_checked_at": "2026-12-12T12:19:19+09:00",
+            "mode": "試験的な順位補正",
+            "order": [
+              2,
+              3,
+              1,
+              4,
+              5,
+              11,
+              9,
+              7,
+              8,
+              6,
+              10
+            ],
+            "marks": {
+              "2": "◎",
+              "3": "○",
+              "1": "▲",
+              "4": "△",
+              "5": "無印",
+              "11": "無印",
+              "9": "無印",
+              "7": "無印",
+              "8": "無印",
+              "6": "無印",
+              "10": "無印"
+            },
+            "withdrawn": [],
+            "changes": [],
+            "horse_evidence": [
+              {
+                "number": 2,
+                "morning_rank": 1,
+                "base_rank": 1,
+                "correction": 0,
+                "comparison_value": 1,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.969,
+                    "morning_odds": 9.4,
+                    "latest_odds": 9.6,
+                    "weight": 0
+                  }
+                ],
+                "rank": 1
+              },
+              {
+                "number": 3,
+                "morning_rank": 2,
+                "base_rank": 2,
+                "correction": 0.35,
+                "comparison_value": 1.65,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.21,
+                    "morning_odds": 4.4,
+                    "latest_odds": 3.6,
+                    "weight": 0.35
+                  }
+                ],
+                "rank": 2
+              },
+              {
+                "number": 1,
+                "morning_rank": 3,
+                "base_rank": 3,
+                "correction": 0,
+                "comparison_value": 3,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.99,
+                    "morning_odds": 6.7,
+                    "latest_odds": 6.7,
+                    "weight": 0
+                  }
+                ],
+                "rank": 3
+              },
+              {
+                "number": 4,
+                "morning_rank": 4,
+                "base_rank": 4,
+                "correction": 0,
+                "comparison_value": 4,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.957,
+                    "morning_odds": 2.9,
+                    "latest_odds": 3.0,
+                    "weight": 0
+                  }
+                ],
+                "rank": 4
+              },
+              {
+                "number": 5,
+                "morning_rank": 5,
+                "base_rank": 5,
+                "correction": 0,
+                "comparison_value": 5,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.882,
+                    "morning_odds": 9.0,
+                    "latest_odds": 10.1,
+                    "weight": 0
+                  }
+                ],
+                "rank": 5
+              },
+              {
+                "number": 11,
+                "morning_rank": 6,
+                "base_rank": 6,
+                "correction": 0,
+                "comparison_value": 6,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.085,
+                    "morning_odds": 12.6,
+                    "latest_odds": 11.5,
+                    "weight": 0
+                  }
+                ],
+                "rank": 6
+              },
+              {
+                "number": 9,
+                "morning_rank": 7,
+                "base_rank": 7,
+                "correction": -0.35,
+                "comparison_value": 7.35,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.827,
+                    "morning_odds": 27.8,
+                    "latest_odds": 33.3,
+                    "weight": -0.35
+                  }
+                ],
+                "rank": 7
+              },
+              {
+                "number": 7,
+                "morning_rank": 8,
+                "base_rank": 8,
+                "correction": 0,
+                "comparison_value": 8,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.876,
+                    "morning_odds": 10.7,
+                    "latest_odds": 12.1,
+                    "weight": 0
+                  }
+                ],
+                "rank": 8
+              },
+              {
+                "number": 8,
+                "morning_rank": 9,
+                "base_rank": 9,
+                "correction": 0,
+                "comparison_value": 9,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.994,
+                    "morning_odds": 26.4,
+                    "latest_odds": 26.3,
+                    "weight": 0
+                  }
+                ],
+                "rank": 9
+              },
+              {
+                "number": 6,
+                "morning_rank": 10,
+                "base_rank": 10,
+                "correction": 0,
+                "comparison_value": 10,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 1.016,
+                    "morning_odds": 19.9,
+                    "latest_odds": 19.4,
+                    "weight": 0
+                  }
+                ],
+                "rank": 10
+              },
+              {
+                "number": 10,
+                "morning_rank": 11,
+                "base_rank": 11,
+                "correction": -0.35,
+                "comparison_value": 11.35,
+                "factors": [
+                  {
+                    "field": "market",
+                    "group": "単勝支持率の変化",
+                    "ratio": 0.758,
+                    "morning_odds": 52.7,
+                    "latest_odds": 68.8,
+                    "weight": -0.35
+                  }
+                ],
+                "rank": 11
+              }
+            ],
+            "same_surface_results": [
+              {
+                "race_no": 3,
+                "retrieved_at": "2026-12-12T10:55:57+09:00",
+                "raw_sha256": "54da2d0f4988dd8f4eab6fd772660a3726fdf58f071e00196b4f8a4574602c1e"
+              }
+            ],
+            "trend_used": false,
+            "market_comparable": true,
+            "main_review": {
+              "decision": "条件達成",
+              "kind": "wide",
+              "tickets": [
+                {
+                  "kind": "wide",
+                  "numbers": [
+                    1,
+                    2
+                  ],
+                  "lower": 7.4,
+                  "upper": 8.5,
+                  "minimum": 2.4,
+                  "example_stake_yen": 100,
+                  "source": {
+                    "provider": "JRA",
+                    "url": "https://jra.jp/JRADB/accessO.html",
+                    "method": "POST",
+                    "request_fields": {
+                      "cname": "pw155ouS309202605030820261212Z/BB"
+                    },
+                    "retrieved_at": "2026-12-12T12:19:20+09:00",
+                    "raw_sha256": "a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78",
+                    "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78.raw.html",
+                    "encoding": "cp932"
+                  }
+                },
+                {
+                  "kind": "wide",
+                  "numbers": [
+                    2,
+                    3
+                  ],
+                  "lower": 6.9,
+                  "upper": 7.8,
+                  "minimum": 2.4,
+                  "example_stake_yen": 100,
+                  "source": {
+                    "provider": "JRA",
+                    "url": "https://jra.jp/JRADB/accessO.html",
+                    "method": "POST",
+                    "request_fields": {
+                      "cname": "pw155ouS309202605030820261212Z/BB"
+                    },
+                    "retrieved_at": "2026-12-12T12:19:20+09:00",
+                    "raw_sha256": "a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78",
+                    "raw_file": "data/results/sources/jra/2026-12-12/hanshin_market/a0f298463b0dd4dc42d37567418768b4d7500698f483fd43dc2b0d0095f7ef78.raw.html",
+                    "encoding": "cp932"
+                  }
+                }
+              ],
+              "reason": "朝に比較した組合せの範囲で修正印の軸・候補と現在価格を確認。"
+            },
+            "limitations": "順位の限定的な補正。補正幅・閾値は未校正、的中率向上は未検証。市場と当日傾向には相関がある。全頭の調教・状態は未評価。"
+          }
         }
       ],
-      "attempted_at": "2026-12-12T12:12:47+09:00",
+      "attempted_at": "2026-12-12T12:19:18+09:00",
       "error": null
     }
   }
