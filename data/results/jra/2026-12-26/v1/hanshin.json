@@ -9,8 +9,8 @@
     "sha256": "3f7b7a5727a8f8331baa6aecb34f56c98dd3e751a913b91cb20f7df019e0606e",
     "hash_method": "utf8-no-bom-lf-sha256"
   },
-  "updated_at": "2026-12-26T14:11:23+09:00",
-  "last_poll_at": "2026-12-26T14:11:23+09:00",
+  "updated_at": "2026-12-26T14:13:29+09:00",
+  "last_poll_at": "2026-12-26T14:13:29+09:00",
   "published_at": null,
   "races": [
     {
@@ -3090,16 +3090,231 @@
       "race_uid": "jra-2026-12-26-hanshin-r9",
       "race_no": 9,
       "start_at": "2026-12-26T14:05:00+09:00",
-      "status": "pending",
+      "status": "partial",
       "official_confirmed": false,
-      "source": null,
-      "source_checked_at": null,
+      "source": {
+        "provider": "JRA",
+        "url": "https://jra.jp/JRADB/accessS.html",
+        "method": "POST",
+        "request_fields": {
+          "cname": "pw01sde0109202605070920261226/93"
+        },
+        "retrieved_at": "2026-12-26T14:13:31+09:00",
+        "raw_sha256": "4b90040f7a09e69e3f8843f074773d861d618a4d49b7540ad5a0e16b0f7c394d",
+        "raw_file": "data/results/sources/jra/2026-12-26/hanshin/4b90040f7a09e69e3f8843f074773d861d618a4d49b7540ad5a0e16b0f7c394d.raw.html",
+        "encoding": "cp932"
+      },
+      "source_checked_at": "2026-12-26T14:13:31+09:00",
       "rows_complete": false,
-      "rows": [],
-      "payouts": [],
-      "payouts_status": {},
+      "rows": [
+        {
+          "number": 15,
+          "name": "タイニーワンダー",
+          "finish": 1,
+          "runner_status": "finished",
+          "official_status_text": "1",
+          "time": "1:22.9",
+          "margin": "",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 8,
+          "jockey": "田山 旺佑",
+          "corners": []
+        },
+        {
+          "number": 14,
+          "name": "パンサーズ",
+          "finish": 2,
+          "runner_status": "finished",
+          "official_status_text": "2",
+          "time": "",
+          "margin": "アタマ",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 7,
+          "jockey": "松若 風馬",
+          "corners": []
+        },
+        {
+          "number": 9,
+          "name": "ジェイエルキャリア",
+          "finish": 3,
+          "runner_status": "finished",
+          "official_status_text": "3",
+          "time": "",
+          "margin": "３／４",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 5,
+          "jockey": "丸山 元気",
+          "corners": []
+        },
+        {
+          "number": 1,
+          "name": "ポッドリプル",
+          "finish": 4,
+          "runner_status": "finished",
+          "official_status_text": "4",
+          "time": "",
+          "margin": "１／２",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 1,
+          "jockey": "荻野 極",
+          "corners": []
+        },
+        {
+          "number": 4,
+          "name": "スターオブロンドン",
+          "finish": 5,
+          "runner_status": "finished",
+          "official_status_text": "5",
+          "time": "",
+          "margin": "クビ",
+          "last_3f": "",
+          "final_popularity": "",
+          "final_win_odds": null,
+          "frame": 2,
+          "jockey": "古川 奈穂",
+          "corners": []
+        }
+      ],
+      "payouts": [
+        {
+          "kind": "win",
+          "number_type": "horse",
+          "numbers": [
+            15
+          ],
+          "yen_per_100": 460,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            15
+          ],
+          "yen_per_100": 170,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            14
+          ],
+          "yen_per_100": 140,
+          "popularity": null
+        },
+        {
+          "kind": "place",
+          "number_type": "horse",
+          "numbers": [
+            9
+          ],
+          "yen_per_100": 240,
+          "popularity": null
+        },
+        {
+          "kind": "bracket_quinella",
+          "number_type": "bracket",
+          "numbers": [
+            7,
+            8
+          ],
+          "yen_per_100": 540,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            14,
+            15
+          ],
+          "yen_per_100": 300,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            9,
+            15
+          ],
+          "yen_per_100": 1020,
+          "popularity": null
+        },
+        {
+          "kind": "wide",
+          "number_type": "horse",
+          "numbers": [
+            9,
+            14
+          ],
+          "yen_per_100": 640,
+          "popularity": null
+        },
+        {
+          "kind": "quinella",
+          "number_type": "horse",
+          "numbers": [
+            14,
+            15
+          ],
+          "yen_per_100": 580,
+          "popularity": null
+        },
+        {
+          "kind": "exacta",
+          "number_type": "horse",
+          "numbers": [
+            15,
+            14
+          ],
+          "yen_per_100": 1230,
+          "popularity": null
+        },
+        {
+          "kind": "trio",
+          "number_type": "horse",
+          "numbers": [
+            9,
+            14,
+            15
+          ],
+          "yen_per_100": 2670,
+          "popularity": null
+        },
+        {
+          "kind": "trifecta",
+          "number_type": "horse",
+          "numbers": [
+            15,
+            14,
+            9
+          ],
+          "yen_per_100": 10810,
+          "popularity": null
+        }
+      ],
+      "payouts_status": {
+        "win": "confirmed",
+        "place": "confirmed",
+        "bracket_quinella": "confirmed",
+        "quinella": "confirmed",
+        "wide": "confirmed",
+        "exacta": "confirmed",
+        "trio": "confirmed",
+        "trifecta": "confirmed"
+      },
       "refunds": [],
-      "refund_status": "unconfirmed",
+      "refund_status": "no_runner_refund_indication",
       "refresh_error": null
     },
     {
